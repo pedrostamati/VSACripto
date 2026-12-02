@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vsa-orderflow-v13-0';
+const CACHE_NAME = 'vsa-orderflow-v13-2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -17,7 +17,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = event.request.url;
-  if (event.request.method !== 'GET' || url.includes('binance.com') || url.includes('telegram.org') || url.includes('github.com') || url.includes('deribit.com') || url.includes('coinbase.com') || url.includes('kraken.com') || url.includes('bybit.com') || url.includes('alternative.me') || url.includes('dolarapi.com')) {
+  if (event.request.method !== 'GET' || url.includes('binance.com') || url.includes('telegram.org') || url.includes('github.com') || url.includes('deribit.com') || url.includes('coinbase.com') || url.includes('kraken.com') || url.includes('bybit.com') || url.includes('alternative.me') || url.includes('dolarapi.com') || url.includes('llama.fi') || url.includes('mempool.space')) {
     return;
   }
   event.respondWith(
