@@ -53,7 +53,7 @@ public static class Program
             Cash = cfg.PaperTrading.InitialCapital
         });
 
-        Console.WriteLine($"[VSA & Orderflow v13.0 .NET] Mercado={cfg.Market.ToUpperInvariant()} | Pares={cfg.Symbols.Count} | Favoritas={cfg.Favorites.Count} | TFs={string.Join(",", cfg.Timeframes)} | FiltroHTF={cfg.HardRegimeFilter} | DepthWS={cfg.OrderBookAlerts}");
+        Console.WriteLine($"[VSA & Orderflow v13.2 .NET] Mercado={cfg.Market.ToUpperInvariant()} | Pares={cfg.Symbols.Count} | Favoritas={cfg.Favorites.Count} | TFs={string.Join(",", cfg.Timeframes)} | FiltroHTF={cfg.HardRegimeFilter} | DepthWS={cfg.OrderBookAlerts}");
 
         if (testNotify)
         {
@@ -102,7 +102,7 @@ public static class Program
 
         SaveJson(statePath, state);
         SaveJson(paperPath, paper);
-        Console.WriteLine($"[VSA & Orderflow v13.0 .NET] Finalizado. {BuildPaperAuditSummary(paper)}");
+        Console.WriteLine($"[VSA & Orderflow v13.2 .NET] Finalizado. {BuildPaperAuditSummary(paper)}");
         return 0;
     }
 
@@ -395,7 +395,7 @@ public static class Program
             {
                 if (!pos.Sym.Equals(sym, StringComparison.OrdinalIgnoreCase)) continue;
                 pos.LastPrice = px;
-                // v13.0: Gestión dinámica Breakeven 1R + Trailing Stop ATR (solo ajusta a favor, nunca afloja)
+                // v13.2: Gestión dinámica Breakeven 1R + Trailing Stop ATR (solo ajusta a favor, nunca afloja)
                 if (pos.PeakPrice <= 0) pos.PeakPrice = pos.Entry;
                 if (pos.Side > 0 && px > pos.PeakPrice) pos.PeakPrice = px;
                 else if (pos.Side < 0 && px < pos.PeakPrice) pos.PeakPrice = px;
@@ -536,6 +536,7 @@ public static class Program
                         : "";
                     var cbPrem = await FetchCoinbasePremiumPctAsync(sym, px, ct);
                     string cbLine = cbPrem.HasValue ? $"\n🌐 Coinbase Premium: {cbPrem.Value:+0.000;-0.000}%" : "";
+                    string ocLine = await FetchStablecoinFlowLineAsync(ct);
                     string obLine = LiveBooks.TryGetValue(sym, out var ob)
                         ? $"\n📚 Libro Top 20: OBI {ob.Obi * 100:+0.0;-0.0}% · BidWall {QuantEngine.FormatPrice(ob.BidWallPrice)} · AskWall {QuantEngine.FormatPrice(ob.AskWallPrice)}"
                         : "";
@@ -559,9 +560,9 @@ public static class Program
                         $"Regla: {hit.Code} {hit.Name}\n" +
                         $"Régimen HTF ({htf.ToUpperInvariant()}): {hit.HtfRegime.Label} ({hit.HtfRegime.SpreadPct * 100:+0.00;-0.00}%) · Hurst: {(double.IsFinite(hit.Hurst) ? hit.Hurst.ToString("0.00", CultureInfo.InvariantCulture) : "—")}\n" +
                         $"{evLine}\n" +
-                        $"Ref: {QuantEngine.FormatPrice(px)} · SL: {QuantEngine.FormatPrice(sl)} · Obj {rrMult:0.0}R: {QuantEngine.FormatPrice(tp)}{microLine}{cbLine}{obLine}{paperNote}{BuildPlainStrategyGuidance(hit.Code, hit.Name, hit.Bias, isCand)}";
+                        $"Ref: {QuantEngine.FormatPrice(px)} · SL: {QuantEngine.FormatPrice(sl)} · Obj {rrMult:0.0}R: {QuantEngine.FormatPrice(tp)}{microLine}{cbLine}{ocLine}{obLine}{paperNote}{BuildPlainStrategyGuidance(hit.Code, hit.Name, hit.Bias, isCand)}";
 
-                    Console.WriteLine($"[SEÑAL CONFIRMADA v13.0] {sym} {tf} {hit.Code}");
+                    Console.WriteLine($"[SEÑAL CONFIRMADA v13.2] {sym} {tf} {hit.Code}");
                     await SendTelegramAsync(tgToken, tgChat, msg);
                 }
                 catch (Exception ex)
@@ -623,6 +624,32 @@ public static class Program
                (wPnl / baseCap * 100.0 <= -Math.Abs(pcfg.MaxWeeklyLossPct));
     }
 
+
+    private static async Task<string> FetchStablecoinFlowLineAsync(CancellationToken ct)
+    {
+        try
+        {
+            using var resp = await Http.GetAsync("https://stablecoins.llama.fi/stablecoins?includePrices=false", ct);
+            if (!resp.IsSuccessStatusCode) return "";
+            using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
+            if (!doc.RootElement.TryGetProperty("peggedAssets", out var arr)) return "";
+            double now = 0, p1d = 0, p7d = 0;
+            foreach (var a in arr.EnumerateArray())
+            {
+                if (!a.TryGetProperty("pegType", out var pt) || pt.GetString() != "peggedUSD") continue;
+                double c0 = a.TryGetProperty("circulating", out var cEl) && cEl.TryGetProperty("peggedUSD", out var v0) ? v0.GetDouble() : 0;
+                double c1 = a.TryGetProperty("circulatingPrevDay", out var d1El) && d1El.TryGetProperty("peggedUSD", out var v1) ? v1.GetDouble() : c0;
+                double c7 = a.TryGetProperty("circulatingPrevWeek", out var d7El) && d7El.TryGetProperty("peggedUSD", out var v7) ? v7.GetDouble() : c0;
+                now += c0; p1d += c1; p7d += c7;
+            }
+            if (now <= 0) return "";
+            double f1 = (now - p1d) / 1e6, f7 = (now - p7d) / 1e6;
+            string note = f7 >= 1500 ? "entrada fuerte de liquidez (alcista)" : f7 <= -1500 ? "salida fuerte de liquidez (defensivo)" : "liquidez estable";
+            return $"\n⛓️ On-Chain Stablecoins (DeFiLlama): 24h {f1:+0;-0}M · 7d {f7:+0;-0}M USD ({note})";
+        }
+        catch { return ""; }
+    }
+
     private static async Task<double?> FetchCoinbasePremiumPctAsync(string sym, double binancePx, CancellationToken ct)
     {
         if (binancePx <= 0 || !sym.EndsWith("USDT", StringComparison.OrdinalIgnoreCase)) return null;
@@ -630,7 +657,7 @@ public static class Program
         try
         {
             using var req = new HttpRequestMessage(HttpMethod.Get, $"https://api.exchange.coinbase.com/products/{baseAsset}-USD/ticker");
-            req.Headers.UserAgent.ParseAdd("VsaOrderflow/13.0");
+            req.Headers.UserAgent.ParseAdd("VsaOrderflow/13.2");
             using var resp = await Http.SendAsync(req, ct);
             if (!resp.IsSuccessStatusCode) return null;
             using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
