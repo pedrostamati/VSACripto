@@ -53,7 +53,7 @@ public static class Program
             Cash = cfg.PaperTrading.InitialCapital
         });
 
-        Console.WriteLine($"[VSA & Orderflow v13.2 .NET] Mercado={cfg.Market.ToUpperInvariant()} | Pares={cfg.Symbols.Count} | Favoritas={cfg.Favorites.Count} | TFs={string.Join(",", cfg.Timeframes)} | FiltroHTF={cfg.HardRegimeFilter} | DepthWS={cfg.OrderBookAlerts}");
+        Console.WriteLine($"[VSA & Orderflow v15.1 .NET] Mercado={cfg.Market.ToUpperInvariant()} | Pares={cfg.Symbols.Count} | Favoritas={cfg.Favorites.Count} | TFs={string.Join(",", cfg.Timeframes)} | FiltroHTF={cfg.HardRegimeFilter} | DepthWS={cfg.OrderBookAlerts}");
 
         if (testNotify)
         {
@@ -102,7 +102,7 @@ public static class Program
 
         SaveJson(statePath, state);
         SaveJson(paperPath, paper);
-        Console.WriteLine($"[VSA & Orderflow v13.2 .NET] Finalizado. {BuildPaperAuditSummary(paper)}");
+        Console.WriteLine($"[VSA & Orderflow v15.1 .NET] Finalizado. {BuildPaperAuditSummary(paper)}");
         return 0;
     }
 
@@ -395,7 +395,7 @@ public static class Program
             {
                 if (!pos.Sym.Equals(sym, StringComparison.OrdinalIgnoreCase)) continue;
                 pos.LastPrice = px;
-                // v13.2: Gestión dinámica Breakeven 1R + Trailing Stop ATR (solo ajusta a favor, nunca afloja)
+                // v15.1: Gestión dinámica Breakeven 1R + Trailing Stop ATR (solo ajusta a favor, nunca afloja)
                 if (pos.PeakPrice <= 0) pos.PeakPrice = pos.Entry;
                 if (pos.Side > 0 && px > pos.PeakPrice) pos.PeakPrice = px;
                 else if (pos.Side < 0 && px < pos.PeakPrice) pos.PeakPrice = px;
@@ -461,6 +461,7 @@ public static class Program
         AppConfig cfg, MonitorState state, PaperState paper,
         string tgToken, string tgChat, CancellationToken ct)
     {
+        await CheckDailyBriefingAsync(cfg, state, paper, tgToken, tgChat, ct);
         if (!cfg.SigAlertOn) return;
         string market = cfg.Market.Equals("futures", StringComparison.OrdinalIgnoreCase) ? "futures" : "spot";
         double costSide = market == "futures" ? 0.0006 : 0.0012;
@@ -562,7 +563,7 @@ public static class Program
                         $"{evLine}\n" +
                         $"Ref: {QuantEngine.FormatPrice(px)} · SL: {QuantEngine.FormatPrice(sl)} · Obj {rrMult:0.0}R: {QuantEngine.FormatPrice(tp)}{microLine}{cbLine}{ocLine}{obLine}{paperNote}{BuildPlainStrategyGuidance(hit.Code, hit.Name, hit.Bias, isCand)}";
 
-                    Console.WriteLine($"[SEÑAL CONFIRMADA v13.2] {sym} {tf} {hit.Code}");
+                    Console.WriteLine($"[SEÑAL CONFIRMADA v15.1] {sym} {tf} {hit.Code}");
                     await SendTelegramAsync(tgToken, tgChat, msg);
                 }
                 catch (Exception ex)
@@ -625,6 +626,49 @@ public static class Program
     }
 
 
+
+    private static async Task CheckDailyBriefingAsync(AppConfig cfg, MonitorState state, PaperState paper, string tgToken, string tgChat, CancellationToken ct)
+    {
+        if (!cfg.DailyReportEnabled) return;
+        var nowUtc = DateTimeOffset.UtcNow;
+        string today = nowUtc.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        if (state.LastDailyReportDate == today || nowUtc.Hour < Math.Clamp(cfg.DailyReportHourUtc, 0, 23)) return;
+
+        string ocLine = await FetchStablecoinFlowLineAsync(ct);
+        string breadthLine = "";
+        try
+        {
+            using var resp = await Http.GetAsync("https://api.binance.com/api/v3/ticker/24hr", ct);
+            if (resp.IsSuccessStatusCode)
+            {
+                using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
+                int up = 0, tot = 0;
+                foreach (var el in doc.RootElement.EnumerateArray())
+                {
+                    string? sym = el.TryGetProperty("symbol", out var sEl) ? sEl.GetString() : null;
+                    if (sym == null || !sym.EndsWith("USDT", StringComparison.Ordinal)) continue;
+                    double qv = el.TryGetProperty("quoteVolume", out var qEl) && double.TryParse(qEl.GetString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var qVal) ? qVal : 0;
+                    if (qv < 20_000_000) continue;
+                    double chg = el.TryGetProperty("priceChangePercent", out var cEl) && double.TryParse(cEl.GetString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var cVal) ? cVal : 0;
+                    tot++; if (chg > 0) up++;
+                }
+                if (tot >= 10)
+                {
+                    double pct = (double)up / tot * 100.0;
+                    string mode = pct >= 62 ? "RISK-ON (alcista)" : pct <= 38 ? "RISK-OFF (defensivo)" : "NEUTRAL";
+                    breadthLine = $"\n🌡️ Amplitud Global ({tot} pares líquidos): {pct:0}% en verde · {mode}";
+                }
+            }
+        }
+        catch { }
+
+        var nextFomc = FomcDatesUtc.FirstOrDefault(d => d > nowUtc);
+        string fomcLine = nextFomc != default ? $"\n📅 Próximo FOMC: {nextFomc:yyyy-MM-dd HH:mm} UTC (en {(int)(nextFomc - nowUtc).TotalHours}h)" : "";
+        string msg = $"☀️ REPORTE DIARIO VSA & ORDERFLOW v15.1 ({today}){breadthLine}{ocLine}{fomcLine}\n{BuildPaperAuditSummary(paper)}\n🎯 Recordatorio: priorizá señales en Killzone Londres/NY y respetá tu Kill Switch diario.";
+        await SendTelegramAsync(tgToken, tgChat, msg);
+        state.LastDailyReportDate = today;
+    }
+
     private static async Task<string> FetchStablecoinFlowLineAsync(CancellationToken ct)
     {
         try
@@ -657,7 +701,7 @@ public static class Program
         try
         {
             using var req = new HttpRequestMessage(HttpMethod.Get, $"https://api.exchange.coinbase.com/products/{baseAsset}-USD/ticker");
-            req.Headers.UserAgent.ParseAdd("VsaOrderflow/13.2");
+            req.Headers.UserAgent.ParseAdd("VsaOrderflow/15.1");
             using var resp = await Http.SendAsync(req, ct);
             if (!resp.IsSuccessStatusCode) return null;
             using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
