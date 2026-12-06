@@ -313,22 +313,6 @@ jobs:
               private lateinit var webView: WebView
               private lateinit var swipeRefresh: SwipeRefreshLayout
               private val localAppUrl = "file:///android_asset/index.html"
-              private var filePathCallback: ValueCallback<Array<Uri>>? = null
-              private val fileChooserLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
-                  val cb = filePathCallback
-                  filePathCallback = null
-                  if (cb == null) return@registerForActivityResult
-                  val uris: Array<Uri>? = if (res.resultCode == Activity.RESULT_OK) {
-                      val data = res.data
-                      val single = data?.data
-                      when {
-                          single != null -> arrayOf(single)
-                          data?.clipData != null -> Array(data.clipData!!.itemCount) { i -> data.clipData!!.getItemAt(i).uri }
-                          else -> null
-                      }
-                  } else null
-                  cb.onReceiveValue(uris)
-              }
 
               @SuppressLint("SetJavaScriptEnabled")
               override fun onCreate(savedInstanceState: Bundle?) {
@@ -356,27 +340,7 @@ jobs:
                           cacheMode = WebSettings.LOAD_DEFAULT
                           mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                       }
-                      webChromeClient = object : WebChromeClient() {
-                          override fun onShowFileChooser(
-                              webView: WebView?,
-                              filePathCallback: ValueCallback<Array<Uri>>?,
-                              fileChooserParams: FileChooserParams?
-                          ): Boolean {
-                              this@MainActivity.filePathCallback?.onReceiveValue(null)
-                              this@MainActivity.filePathCallback = filePathCallback
-                              return try {
-                                  val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                                      addCategory(Intent.CATEGORY_OPENABLE)
-                                      type = "*/*"
-                                  }
-                                  fileChooserLauncher.launch(intent)
-                                  true
-                              } catch (_: Exception) {
-                                  this@MainActivity.filePathCallback = null
-                                  false
-                              }
-                          }
-                      }
+                      webChromeClient = WebChromeClient()
                       webViewClient = object : WebViewClient() {
                           override fun onPageFinished(view: WebView?, url: String?) {
                               swipeRefresh.isRefreshing = false
@@ -440,6 +404,22 @@ jobs:
               private lateinit var swipeRefresh: SwipeRefreshLayout
               private val localAppUrl = "file:///android_asset/index.html"
               private var bridgeJs = ""
+              private var filePathCallback: ValueCallback<Array<Uri>>? = null
+              private val fileChooserLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
+                  val cb = filePathCallback
+                  filePathCallback = null
+                  if (cb == null) return@registerForActivityResult
+                  val uris: Array<Uri>? = if (res.resultCode == Activity.RESULT_OK) {
+                      val data = res.data
+                      val single = data?.data
+                      when {
+                          single != null -> arrayOf(single)
+                          data?.clipData != null -> Array(data.clipData!!.itemCount) { i -> data.clipData!!.getItemAt(i).uri }
+                          else -> null
+                      }
+                  } else null
+                  cb.onReceiveValue(uris)
+              }
 
               @SuppressLint("SetJavaScriptEnabled", "JavascriptInterface")
               override fun onCreate(savedInstanceState: Bundle?) {
@@ -473,7 +453,27 @@ jobs:
                           cacheMode = WebSettings.LOAD_DEFAULT
                           mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                       }
-                      webChromeClient = WebChromeClient()
+                      webChromeClient = object : WebChromeClient() {
+                          override fun onShowFileChooser(
+                              webView: WebView?,
+                              filePathCallback: ValueCallback<Array<Uri>>?,
+                              fileChooserParams: FileChooserParams?
+                          ): Boolean {
+                              this@MainActivity.filePathCallback?.onReceiveValue(null)
+                              this@MainActivity.filePathCallback = filePathCallback
+                              return try {
+                                  val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                                      addCategory(Intent.CATEGORY_OPENABLE)
+                                      type = "*/*"
+                                  }
+                                  fileChooserLauncher.launch(intent)
+                                  true
+                              } catch (_: Exception) {
+                                  this@MainActivity.filePathCallback = null
+                                  false
+                              }
+                          }
+                      }
                       webViewClient = object : WebViewClient() {
                           override fun onPageFinished(view: WebView?, url: String?) {
                               swipeRefresh.isRefreshing = false
