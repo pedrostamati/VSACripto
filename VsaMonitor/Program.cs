@@ -53,7 +53,7 @@ public static class Program
             Cash = cfg.PaperTrading.InitialCapital
         });
 
-        Console.WriteLine($"[VSA & Orderflow v15.1 .NET] Mercado={cfg.Market.ToUpperInvariant()} | Pares={cfg.Symbols.Count} | Favoritas={cfg.Favorites.Count} | TFs={string.Join(",", cfg.Timeframes)} | FiltroHTF={cfg.HardRegimeFilter} | DepthWS={cfg.OrderBookAlerts}");
+        Console.WriteLine($"[VSA & Orderflow v15.3 .NET] Mercado={cfg.Market.ToUpperInvariant()} | Pares={cfg.Symbols.Count} | Favoritas={cfg.Favorites.Count} | TFs={string.Join(",", cfg.Timeframes)} | FiltroHTF={cfg.HardRegimeFilter} | DepthWS={cfg.OrderBookAlerts}");
 
         if (testNotify)
         {
@@ -102,7 +102,7 @@ public static class Program
 
         SaveJson(statePath, state);
         SaveJson(paperPath, paper);
-        Console.WriteLine($"[VSA & Orderflow v15.1 .NET] Finalizado. {BuildPaperAuditSummary(paper)}");
+        Console.WriteLine($"[VSA & Orderflow v15.3 .NET] Finalizado. {BuildPaperAuditSummary(paper)}");
         return 0;
     }
 
@@ -395,7 +395,7 @@ public static class Program
             {
                 if (!pos.Sym.Equals(sym, StringComparison.OrdinalIgnoreCase)) continue;
                 pos.LastPrice = px;
-                // v15.1: Gestión dinámica Breakeven 1R + Trailing Stop ATR (solo ajusta a favor, nunca afloja)
+                // v15.3: Gestión dinámica Breakeven 1R + Trailing Stop ATR (solo ajusta a favor, nunca afloja)
                 if (pos.PeakPrice <= 0) pos.PeakPrice = pos.Entry;
                 if (pos.Side > 0 && px > pos.PeakPrice) pos.PeakPrice = px;
                 else if (pos.Side < 0 && px < pos.PeakPrice) pos.PeakPrice = px;
@@ -563,7 +563,7 @@ public static class Program
                         $"{evLine}\n" +
                         $"Ref: {QuantEngine.FormatPrice(px)} · SL: {QuantEngine.FormatPrice(sl)} · Obj {rrMult:0.0}R: {QuantEngine.FormatPrice(tp)}{microLine}{cbLine}{ocLine}{obLine}{paperNote}{BuildPlainStrategyGuidance(hit.Code, hit.Name, hit.Bias, isCand)}";
 
-                    Console.WriteLine($"[SEÑAL CONFIRMADA v15.1] {sym} {tf} {hit.Code}");
+                    Console.WriteLine($"[SEÑAL CONFIRMADA v15.3] {sym} {tf} {hit.Code}");
                     await SendTelegramAsync(tgToken, tgChat, msg);
                 }
                 catch (Exception ex)
@@ -664,7 +664,7 @@ public static class Program
 
         var nextFomc = FomcDatesUtc.FirstOrDefault(d => d > nowUtc);
         string fomcLine = nextFomc != default ? $"\n📅 Próximo FOMC: {nextFomc:yyyy-MM-dd HH:mm} UTC (en {(int)(nextFomc - nowUtc).TotalHours}h)" : "";
-        string msg = $"☀️ REPORTE DIARIO VSA & ORDERFLOW v15.1 ({today}){breadthLine}{ocLine}{fomcLine}\n{BuildPaperAuditSummary(paper)}\n🎯 Recordatorio: priorizá señales en Killzone Londres/NY y respetá tu Kill Switch diario.";
+        string msg = $"☀️ REPORTE DIARIO VSA & ORDERFLOW v15.3 ({today}){breadthLine}{ocLine}{fomcLine}\n{BuildPaperAuditSummary(paper)}\n🎯 Recordatorio: priorizá señales en Killzone Londres/NY y respetá tu Kill Switch diario.";
         await SendTelegramAsync(tgToken, tgChat, msg);
         state.LastDailyReportDate = today;
     }
@@ -701,7 +701,7 @@ public static class Program
         try
         {
             using var req = new HttpRequestMessage(HttpMethod.Get, $"https://api.exchange.coinbase.com/products/{baseAsset}-USD/ticker");
-            req.Headers.UserAgent.ParseAdd("VsaOrderflow/15.1");
+            req.Headers.UserAgent.ParseAdd("VsaOrderflow/15.3");
             using var resp = await Http.SendAsync(req, ct);
             if (!resp.IsSuccessStatusCode) return null;
             using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
