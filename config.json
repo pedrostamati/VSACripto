@@ -1,5 +1,5 @@
 {
-  "version": "13.2",
+  "version": "15.1",
   "market": "futures",
   "favorites": [
     "BTCUSDT",
@@ -50,5 +50,7 @@
     "macroGuard": false
   },
   "priceAlerts": [],
-  "edgeBook": null
+  "edgeBook": null,
+  "dailyReportEnabled": true,
+  "dailyReportHourUtc": 12
 }
