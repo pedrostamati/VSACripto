@@ -1,7 +1,7 @@
 {
-  "name": "VSA & Orderflow v15.1 · Institutional Pro Suite",
+  "name": "VSA & Orderflow v15.3 · Institutional Pro Suite",
   "short_name": "VSA Orderflow",
-  "description": "Terminal cuantitativa v15.1: 70 reglas, Edge Lab OOS + Brier Score, Multi-Exchange Spot/Perps, Opciones Deribit, Liquidaciones, Footprint WebSocket y Kill Switch.",
+  "description": "Terminal cuantitativa v15.3: 70 reglas, Edge Lab OOS + Brier Score, Multi-Exchange Spot/Perps, Opciones Deribit, Liquidaciones, Footprint WebSocket y Kill Switch.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090d16",
