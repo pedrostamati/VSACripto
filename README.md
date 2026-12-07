@@ -1,16 +1,41 @@
-# VSA & Orderflow v12.3 · Ultimate Guided & Live Suite
+# VSA & Orderflow v15.5 · Anticipo validado
 
-Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) pensada para ser clara, explicativa y en tiempo real con APIs públicas gratis.
+Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
 
-## Novedades de v12.3
-1. **Cotización fija siempre visible (`Sticky Quote Bar`):** al bajar en cualquier pestaña, la cotización en vivo, variación 24h, estado de APIs (`APIs X/8`) y el botón **`? Ayuda`** acompañan al menú superior.
-2. **Explicación completa en pantalla de «Ranking Cross-Sectional»:** guía desplegable que detalla RS vs BTC, Funding Carry, Inversa de Volatilidad, Score Z y cómo usar los filtros (con exclusión ampliada de stablecoins como `RLUSD`, `USDE`, `USD1`, `PYUSD`, `BFUSD` y `U`).
-3. **Estrategias y Alarmas mucho mejor explicadas:** tanto la alarma emergente en pantalla como los mensajes de Telegram (web y backend C#) detallan **Qué está pasando**, **Qué significa** y **Qué hacer paso a paso**.
-4. **Glosario e Interfaz Interactiva (`? Ayuda` / Tap-to-Explain):** más de 40 definiciones claras; activando **`? Ayuda`** podés tocar cualquier menú, botón, métrica o palabra para ver al instante qué es, qué hace y cómo usarla, o buscar cualquier término en el glosario.
-5. **Monitor de Carga y Salud de APIs de todos los Exchanges:** controla en vivo Binance Spot, Binance Futuros, WebSocket, Coinbase, Kraken, Bybit, Deribit y Fear & Greed con latencia en `ms`, barra de progreso y acceso en 1 toque desde la barra fija.
-6. **Radar Institucional Pro automático + botón manual:** carga automáticamente al abrir la app, al cambiar de par, al volver a la pestaña y cada 90 segundos, conservando el botón manual **Actualizar Pro**.
-7. **Lectura Rápida en 5 Segundos (`#cQuickRead`):** semáforo ejecutivo al tope del Radar combinando tendencia HTF, flujo Spot/Perps y calendario Macro.
+## Qué cambió en v15.5 y por qué
 
-## Despliegue rápido
-- **Servidor web (`fanatics.com.ar/cripto/`):** reemplazá `index.html`, `sw.js` y `manifest.json` (si ya tenés los íconos).
-- **GitHub (`pedrostamati/VSACripto`):** subí los archivos respetando carpetas (`VsaMonitor/` y `.github/workflows/`), sin pisar tu `config.json` si ya tenés alertas guardadas. **Actions** detecta `v12.3` solo y compila tu APK firmado.
+Antes de tocar el código se corrió el motor original de v15.4 en Node sobre velas reales de Binance spot
+(45 pares, 1h / 4h / 1d, hasta 8 años) con validación fuera de muestra:
+
+| Qué se midió | Resultado |
+|---|---|
+| Anticipo de v15.4 (dirección a 6 velas) | Brier Skill −1,1 % a −2,5 % (peor que la tasa base), AUC ≈ 0,49–0,51. Cuando decía 60 % de suba, subía ~47 %. |
+| Edge Lab del backup (46 pares × 4 TF) | 0 de 234 reglas validadas; 104 «en contra», sobre todo por costos en 15m/1h. |
+| Aprendizaje adaptativo (franja 🧠) | Fuga de etiquetas: mostraba BSS +1,3 % a +2,6 % y «fiable» en 51–70 % de los casos. Corregido: −4,9 % a −6,1 %, «fiable» en 0 %. |
+| Modelos direccionales nuevos (40 variables, walk-forward purgado) | Tampoco superaron a la tasa base. |
+| Volatilidad (HAR-RV) | R² fuera de muestra 33–58 % a 6–24 velas (agrupado) contra 20–44 % del EWMA. Por par le gana al EWMA en 43–45 de 45 pares (1h y 4h). |
+| Momentum diario, regla fija 2 de 3 (24/60/120 días) | BTC 2018–2026: Sharpe 0,99 contra 0,52 de comprar y mantener, caída máxima −50 % contra −77 %. Mejoró el Sharpe en el 80 % de 45 monedas. |
+
+### Interfaz (index.html)
+1. **Anticipo v2** (pestaña Radar, nueva tarjeta): tamaño del próximo movimiento con HAR-RV en walk-forward y bandas conformales
+   adaptativas (cobertura medida), probabilidad de movimiento mayor a lo normal, régimen de varias semanas de BTC y del par,
+   prueba de honestidad de la dirección y **marcador en vivo** que guarda cada pronóstico y lo puntúa cuando vence (exporta CSV).
+2. **Anticipo clásico**: banner con su habilidad medida en la serie; chip «sin ventaja medida»; calibración ajustada con el 70 % viejo
+   y validada en el 30 % reciente (antes se ajustaba y medía sobre la misma muestra). Se quitó «techo práctico 70 %».
+3. **Aprendizaje adaptativo**: sin fuga de etiquetas (cada muestra espera h velas antes de entrenar), evaluación sin solape contra la
+   climatología conocida en cada momento y exigencia de t ≥ 1,65.
+4. **7 pilares**: marcado como heurística sin validar; cada alarma entra al marcador en vivo; el aviso por Telegram lo dice.
+
+### Backend C# (VsaMonitor)
+1. Filtro de régimen del EdgeBook igual al del Laboratorio web (antes permitía reversión contra tendencia y todo en lateral).
+2. `requireValidatedEdge` (config): solo alerta reglas validadas por el Laboratorio. Viene en `true` en este `config.json`.
+3. Endpoints públicos `data-api.binance.vision` / `data-stream.binance.vision` primero: desde ubicaciones con HTTP 451
+   (como suelen ser los runners de GitHub en EE. UU.) `api.binance.com`, `fapi` y `stream.binance.com` no responden.
+4. `config.json` pasa a **spot** con apalancamiento 1, igual que los ajustes de la web (la operatoria real es spot). Para volver a futuros: `"market": "futures"`.
+
+## Novedades de v15.4
+1. **Reloj de Sesiones Globales & Killzones + Estacionalidad Horaria (`#cSessions` en Radar).**
+2. **Comparador Multi-Cripto hasta 12 monedas en paralelo (`#cCompare` en Edge).**
+3. **Escáner Multi-Par de Imanes de Liquidez y S1/R1 (`#cMagScan` en Escáner).**
+4. **Reporte Diario Automático por Telegram (Backend C# `.NET 8`).**
+5. **Glosario ampliado** + 70 reglas, Edge Lab OOS + Brier Score, Mapa de Liquidez, S/R, On-Chain, Multi-Moneda e historial de alarmas.
