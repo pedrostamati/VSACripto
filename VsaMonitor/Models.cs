@@ -5,7 +5,11 @@ namespace VsaMonitor;
 public sealed class AppConfig
 {
     [JsonPropertyName("version")]
-    public string Version { get; set; } = "15.4";
+    public string Version { get; set; } = "15.5";
+
+    /// <summary>v15.5: si es true, el monitor solo alerta reglas validadas por el Laboratorio (EdgeBook exportado).</summary>
+    [JsonPropertyName("requireValidatedEdge")]
+    public bool RequireValidatedEdge { get; set; } = false;
 
     [JsonPropertyName("market")]
     public string Market { get; set; } = "spot";

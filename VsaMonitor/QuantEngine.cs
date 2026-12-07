@@ -759,10 +759,10 @@ public static class QuantEngine
 
     private static bool RuleAllowedByRegime(int bias, string cat, RegimeResult htfRegime, bool hardRegime, bool strictLateral)
     {
+        // v15.5: mismo filtro que el Laboratorio web (regimeAllows/labAllowed), que es con el que se validaron las reglas.
+        // Antes permitía reversión contra la tendencia y TODO en lateral: alertaba casos que el laboratorio nunca validó.
         if (!hardRegime || !htfRegime.Ready) return true;
-        bool isRev = cat is "PROFILE" or "ADAPTIVE";
-        if (htfRegime.Direction == 0) return !strictLateral || isRev;
-        return bias == htfRegime.Direction || isRev;
+        return RegimeAllows(bias, htfRegime, cat, strictLateral);
     }
 
     private static BarFeature[] BuildFeatures(IReadOnlyList<Candle> closed, string tf)

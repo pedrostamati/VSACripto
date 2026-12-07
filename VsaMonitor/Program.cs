@@ -19,15 +19,18 @@ public static class Program
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(15) };
     private static readonly JsonSerializerOptions JsonOpts = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
 
+    // v15.5: data-api.binance.vision primero. Es el endpoint público de datos de mercado de Binance (mismo formato) y
+    // responde desde ubicaciones donde api.binance.com/fapi devuelven HTTP 451 (p. ej. runners de GitHub en EE. UU.).
     private static readonly string[] SpotHosts =
     {
+        "https://data-api.binance.vision",
         "https://api.binance.com",
         "https://api-gcp.binance.com",
         "https://api1.binance.com",
         "https://api2.binance.com",
-        "https://api3.binance.com",
-        "https://data-api.binance.vision"
+        "https://api3.binance.com"
     };
+    private static readonly string[] SpotWsBases = { "wss://data-stream.binance.vision", "wss://stream.binance.com:9443" };
     private static readonly string[] FuturesHosts = { "https://fapi.binance.com" };
 
     private static readonly ConcurrentDictionary<string, double> LivePrices = new(StringComparer.OrdinalIgnoreCase);
@@ -53,7 +56,7 @@ public static class Program
             Cash = cfg.PaperTrading.InitialCapital
         });
 
-        Console.WriteLine($"[VSA & Orderflow v15.4 .NET] Mercado={cfg.Market.ToUpperInvariant()} | Pares={cfg.Symbols.Count} | Favoritas={cfg.Favorites.Count} | TFs={string.Join(",", cfg.Timeframes)} | FiltroHTF={cfg.HardRegimeFilter} | DepthWS={cfg.OrderBookAlerts}");
+        Console.WriteLine($"[VSA & Orderflow v15.5 .NET] Mercado={cfg.Market.ToUpperInvariant()} | Pares={cfg.Symbols.Count} | Favoritas={cfg.Favorites.Count} | TFs={string.Join(",", cfg.Timeframes)} | FiltroHTF={cfg.HardRegimeFilter} | DepthWS={cfg.OrderBookAlerts}");
 
         if (testNotify)
         {
@@ -102,7 +105,7 @@ public static class Program
 
         SaveJson(statePath, state);
         SaveJson(paperPath, paper);
-        Console.WriteLine($"[VSA & Orderflow v15.4 .NET] Finalizado. {BuildPaperAuditSummary(paper)}");
+        Console.WriteLine($"[VSA & Orderflow v15.5 .NET] Finalizado. {BuildPaperAuditSummary(paper)}");
         return 0;
     }
 
@@ -125,15 +128,16 @@ public static class Program
 
         bool isFutures = cfg.Market.Equals("futures", StringComparison.OrdinalIgnoreCase);
         string streams = string.Join("/", favs.Select(s => $"{s}@depth20@1000ms"));
-        var wsUri = new Uri(isFutures
-            ? $"wss://fstream.binance.com/stream?streams={streams}"
-            : $"wss://stream.binance.com:9443/stream?streams={streams}");
+        int wsTry = 0;
 
         int backoffMs = 1500;
         var buffer = new byte[65536];
 
         while (!ct.IsCancellationRequested)
         {
+            var wsUri = new Uri(isFutures
+                ? $"wss://fstream.binance.com/stream?streams={streams}"
+                : $"{SpotWsBases[wsTry++ % SpotWsBases.Length]}/stream?streams={streams}");
             using var ws = new ClientWebSocket();
             ws.Options.KeepAliveInterval = TimeSpan.FromSeconds(20);
             try
@@ -291,9 +295,7 @@ public static class Program
         string tgToken, string tgChat, CancellationToken ct)
     {
         bool isFutures = cfg.Market.Equals("futures", StringComparison.OrdinalIgnoreCase);
-        var wsUri = new Uri(isFutures
-            ? "wss://fstream.binance.com/ws/!ticker@arr"
-            : "wss://stream.binance.com:9443/ws/!ticker@arr");
+        int wsTry = 0;
 
         var watchedSymbols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var s in cfg.Symbols) watchedSymbols.Add(s);
@@ -306,6 +308,9 @@ public static class Program
 
         while (!ct.IsCancellationRequested)
         {
+            var wsUri = new Uri(isFutures
+                ? "wss://fstream.binance.com/ws/!ticker@arr"
+                : $"{SpotWsBases[wsTry++ % SpotWsBases.Length]}/ws/!ticker@arr");
             using var ws = new ClientWebSocket();
             ws.Options.KeepAliveInterval = TimeSpan.FromSeconds(20);
             try
@@ -507,6 +512,11 @@ public static class Program
 
                     bool useBook = cfg.EdgeBook != null && cfg.EdgeBook.Edges.Count > 0 &&
                                    cfg.EdgeBook.Market.Equals(market, StringComparison.OrdinalIgnoreCase);
+                    // v15.5: con requireValidatedEdge solo se alerta lo que el Laboratorio validó fuera de muestra (EdgeBook).
+                    // La evaluación por par (BH sobre la misma historia, sin tramo fuera de muestra) queda apagada: en el
+                    // laboratorio de 46 pares ninguna regla pasó la validación, así que sus «respaldos» por par son en su
+                    // mayoría falsos positivos.
+                    if (cfg.RequireValidatedEdge && !useBook) continue;
 
                     var hit = useBook
                         ? QuantEngine.EvaluateWithEdgeBook(closed, htfRegime, sym, tf, cfg.EdgeBook!, cfg.SigAlert)
@@ -638,7 +648,7 @@ public static class Program
         string breadthLine = "";
         try
         {
-            using var resp = await Http.GetAsync("https://api.binance.com/api/v3/ticker/24hr", ct);
+            using var resp = await Http.GetAsync("https://data-api.binance.vision/api/v3/ticker/24hr", ct);
             if (resp.IsSuccessStatusCode)
             {
                 using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
