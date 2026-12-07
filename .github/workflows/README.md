@@ -1,6 +1,11 @@
-# VSA & Orderflow v15.5.1 · Anticipo validado
+# VSA & Orderflow v15.5.2 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.2 (mediciones estables y orden de fichas)
+1. **Mediciones ancladas al reloj**: la prueba de dirección, la cobertura de las bandas, los reentrenos del modelo de volatilidad y la ventana del modelo adaptativo eligen sus velas por número absoluto de vela (`round(t / duración)`), no por posición dentro de la ventana descargada. Antes, cada vela nueva corría la «fase» del muestreo y las métricas saltaban sin que cambiara el mercado: en 13 velas seguidas de BTC 1h la tasa base variaba 3,5 puntos y el Brier Skill 1,65 puntos; ahora 0 y 0,26 puntos. Los resultados sobre 45 pares no cambian (HAR gana en 44 de 45; cobertura mediana del 80 % entre 77,6 % y 80,3 %; adaptativo fiable en 0 de 180 casos).
+2. **Orden de fichas a prueba de renombres**: la clave de cada ficha sin `id` ignora la versión entre paréntesis del título. Al pasar «Cómo se calcula todo esto (v6.0…)» a «(v15.5…)», la ficha dejó de reconocerse y saltó arriba de todo en Radar. El orden guardado se migra solo, también al importar un backup.
+3. **Backup**: el orden de fichas importado se aplica en el momento (antes recién al reabrir la app).
 
 ## v15.5.1 (correcciones sobre lo visto en el celular)
 1. **Pilar 7 de los 7 pilares**: sumaba 12 puntos de VENTA con el modelo adaptativo sin ventaja (su probabilidad era la tasa base del mes, bajista). Ahora solo suma si el modelo tiene ventaja medida; sin datos tampoco suma (antes daba 12 a ambos lados).

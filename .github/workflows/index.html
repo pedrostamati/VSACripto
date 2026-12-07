@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>VSA &amp; Orderflow v15.5.1 · Anticipo validado &amp; Quant Suite</title>
+  <title>VSA &amp; Orderflow v15.5.2 · Anticipo validado &amp; Quant Suite</title>
   <meta name="description" content="Terminal cuantitativa VSA &amp; Orderflow v15.5 (Anticipo v2: volatilidad HAR con cobertura medida, régimen diario y marcador en vivo): 70 reglas, Edge Lab OOS con Brier Score, Anticipo calibrado, Ranking Cross-Sectional, Paper Trading y alertas 24/7.">
   <meta name="theme-color" content="#090d16">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -936,7 +936,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
     <div class="brand">
       <svg class="logo-img" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><defs><linearGradient id="vsaLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="36" height="36" rx="9" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/><rect x="7" y="19" width="4" height="10" rx="1.5" fill="#38bdf8"/><rect x="13" y="13" width="4" height="16" rx="1.5" fill="url(#vsaLg)"/><rect x="19" y="16" width="4" height="13" rx="1.5" fill="#10b981"/><rect x="25" y="8" width="4" height="21" rx="1.5" fill="#34d399"/><path d="M7 14 L15 9 L21 12 L28 6" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="brand-txt">
-        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.1</span></div>
+        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.2</span></div>
         <div class="brand-s">Anticipo validado · volatilidad · régimen · marcador en vivo</div>
       </div>
     </div>
@@ -1273,7 +1273,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 </div>
 
   <script>
-/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-07.v15.5.1 (Anticipo v2 validado) */
+/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-07.v15.5.2 (Anticipo v2 validado) */
 /* ============================================================================
    VSA & ORDERFLOW · NÚCLEO CUANTITATIVO (v3.0)
    Corre igual en el navegador y en Node.js (pruebas). No toca el DOM ni la red.
@@ -3161,6 +3161,10 @@ function quantile(sorted, q) {
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
 }
 
+// número absoluto de vela (desde 1970) para anclar muestreos al reloj y no a la posición dentro de la ventana
+function absBar(t, tfMs) { return Math.round(t / (tfMs || 36e5)); }
+function inferTf(c) { var n = c.length; return n > 2 ? Math.max(6e4, c[n - 1].t - c[n - 2].t) : 36e5; }
+
 // ─── HAR-RV: features causales en la vela i (solo velas ≤ i) ───
 var HAR_K = [1, 6, 24, 120];
 function harPrep(c, tfMs) {
@@ -3211,7 +3215,11 @@ function harForecast(c, opts) {
     if (rows.length < 300) return;
     var minTrain = opts.minTrain || Math.max(250, Math.floor(rows.length * 0.35)), step = opts.step || Math.max(40, Math.floor(rows.length / 25));
     var oos = []; // {i, yhat, y, ewb, z}
-    for (var s = rows[0] + minTrain; s <= n - 1 - h; s += step) {
+    // v15.5.2: los reentrenos caen siempre en las mismas velas del reloj (número absoluto de vela múltiplo de step).
+    // Antes dependían de dónde empezaba la ventana, que se corre una vela por vez: las métricas oscilaban sin motivo.
+    var s0 = rows[0] + minTrain;
+    while (s0 <= n - 1 - h && absBar(c[s0].t, tfMs) % step !== 0) s0++;
+    for (var s = s0; s <= n - 1 - h; s += step) {
       var Xt = [], Yt = [], eb = 0, ebn = 0;
       for (var q = 0; q < rows.length; q++) {
         var j = rows[q]; if (j > s - h - 1) break;            // purga: la etiqueta termina antes de s
@@ -3238,7 +3246,8 @@ function harForecast(c, opts) {
     var zArr = oos.map(function (o) { return o.z; });
     var absR = oos.map(function (o) { return Math.abs(o.ret); }).sort(function (a, b) { return a - b; }), medMove = quantile(absR, 0.5);
     function cdfPos(sorted, v) { var lo = 0, hi = sorted.length; while (lo < hi) { var md = (lo + hi) >> 1; if (sorted[md] <= v) lo = md + 1; else hi = md; } return lo / sorted.length; }
-    for (i = Math.max(half, 100 + h); i < oos.length; i += 2) {
+    for (i = Math.max(half, 100 + h); i < oos.length; i++) {
+      if (absBar(c[oos[i].i].t, tfMs) % 2) continue;            // muestreo 1 de cada 2 anclado al reloj
       var e = i - h, win = zArr.slice(Math.max(0, e - W), e).sort(function (a, b) { return a - b; });
       if (win.length < 100) continue;
       nB++; if (zArr[i] <= quantile(win, 0.8)) cov80++;
@@ -3315,9 +3324,10 @@ function tsmomRule(d, cost) {
 // fcAt(i) → pUp ∈ (0,1) o NaN, usando SOLO velas ≤ i. Se evalúa cada h velas (sin solape).
 function dirSkill(c, h, fcAt, opts) {
   opts = opts || {};
-  var n = c.length, from = opts.from || 300, cost = isNum(opts.cost) ? opts.cost : 0.0024;
+  var n = c.length, from = opts.from || 300, cost = isNum(opts.cost) ? opts.cost : 0.0024, tfMs = opts.tfMs || inferTf(c);
   var ev = [];
-  for (var i = from; i + h < n; i += h) {
+  for (var i = from; i + h < n; i++) {
+    if (absBar(c[i].t, tfMs) % h !== 0) continue;                // v15.5.2: mismas velas evaluadas aunque la ventana avance
     var p = fcAt(i); if (!isNum(p)) continue;
     var ret = Math.log(c[i + h].c / c[i].c);
     ev.push({ i: i, p: p, y: ret > 0 ? 1 : 0, ret: ret });
@@ -3395,7 +3405,7 @@ function trackStats(list) {
   return by;
 }
 
-var API = { v: '15.5', ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
+var API = { v: '15.5.2', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
   tsmomRule: tsmomRule, TS_L: TS_L, dirSkill: dirSkill, trackKey: trackKey, trackResolve: trackResolve, trackStats: trackStats };
 root.VSA2 = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3405,7 +3415,7 @@ root.VSA2 = API;
    ============================================================================ */
 (function (root) {
 'use strict';
-var VSA_BUILD = 'v15.5.1';
+var VSA_BUILD = 'v15.5.2';
 if (typeof window !== 'undefined' && window.__vsaDidBoot && window.__vsaBuild !== VSA_BUILD) {
   window.__vsaBuild = VSA_BUILD;
   try { location.reload(); } catch (eR) {}
@@ -5923,7 +5933,23 @@ function getCardKey(card, idx) {
   if (card.id) return 'id:' + card.id;
   var hd = card.querySelector ? (card.querySelector('.card-title') || card.querySelector('.qr-title') || card.querySelector('summary')) : null;
   var txt = hd ? String(hd.textContent || '').trim().slice(0, 32) : ('card_' + idx);
-  return 't:' + txt.toLowerCase().replace(/\s+/g, '_');
+  return normCardKey('t:' + txt.toLowerCase().replace(/\s+/g, '_'));
+}
+// v15.5.2: se quita la versión entre paréntesis («_(v6.0_…», «_(v15.5…») para que el orden y el plegado guardados
+// sigan valiendo cuando cambia el número de versión en un título.
+function normCardKey(k) { return String(k || '').replace(/_?\(v\d.*$/i, ''); }
+function migrateCardKeys() {
+  var changed = false;
+  try {
+    Object.keys(S.cardOrder || {}).forEach(function (v) {
+      if (!Array.isArray(S.cardOrder[v])) return;
+      var seen = {}, out = [];
+      S.cardOrder[v].forEach(function (k) { var n = normCardKey(k); if (n !== k) changed = true; if (seen[n]) { changed = true; return; } seen[n] = 1; out.push(n); });
+      S.cardOrder[v] = out;
+    });
+    var nc = {}; Object.keys(S.collapsed || {}).forEach(function (k) { var n = normCardKey(k); if (n !== k) changed = true; nc[n] = S.collapsed[k]; }); S.collapsed = nc;
+  } catch (_) {}
+  return changed;
 }
 
 function decorateCollapsibleCards() {
@@ -6024,6 +6050,7 @@ try {
 function saveCardOrder() {
   try { localStorage.setItem(VSA_ORDER_KEY, JSON.stringify(S.cardOrder)); } catch (_) {}
 }
+if (migrateCardKeys()) { saveCardOrder(); saveCollapsedState(); }
 
 // --- 1. DETECTOR DE CONFLUENCIA ALCISTA INMINENTE (6 PILARES INDEPENDIENTES) ---
 function computeBullishIgnition(an, mx, mac, ticker, micro) {
@@ -6114,7 +6141,7 @@ function applySavedCardOrderForView(view) {
   var cards = Array.prototype.slice.call(view.children).filter(function (el) { return el.classList && el.classList.contains('card'); });
   var map = {};
   cards.forEach(function (c, i) { map[getCardKey(c, i)] = c; });
-  saved.forEach(function (k) { if (map[k]) view.appendChild(map[k]); });
+  saved.forEach(function (k) { var c = map[k] || map[normCardKey(k)]; if (c) view.appendChild(c); });
 }
 
 function persistViewOrder(view) {
@@ -6771,7 +6798,11 @@ function forecastAdaptiveOnline(an, horizon) {
 
   var dim = 7, w = [0, 0, 0, 0, 0, 0, 0], lr = 0.045, l2 = 0.08, j;
   var lastI = an.n - 1;
-  var startIdx = Math.max(an.start || 40, an.n - 900);
+  // v15.5.2: ventana anclada al reloj (empieza en una vela múltiplo de 300 y abarca entre 900 y 1199 velas) y evaluación
+  // en velas fijas: así los números no cambian de fase cada vez que entra una vela nueva.
+  var tfMs = an.n > 2 ? Math.max(6e4, an.c[lastI].t - an.c[lastI - 1].t) : 36e5, absK = function (t) { return Math.round(t / tfMs); };
+  var k0 = Math.floor((absK(an.c[lastI].t) - 900) / 300) * 300, startIdx = Math.max(an.start || 40, 0);
+  while (startIdx < lastI && absK(an.c[startIdx].t) < k0) startIdx++;
   var warmup = Math.min(120, Math.floor((lastI - startIdx) * 0.3));
   var queue = [], oosN = 0, oosBrier = 0, oosClim = 0, strongN = 0, strongHit = 0, strongRef = 0, upKnown = 0, nKnown = 0, gains = [];
   for (var i = startIdx; i <= lastI; i++) {
@@ -6796,7 +6827,7 @@ function forecastAdaptiveOnline(an, horizon) {
     if (!x) continue;
     var z = 0; for (j = 0; j < dim; j++) z += w[j] * x[j];
     var p = sigmoidClip(z);
-    if (i + h <= lastI) queue.push({ i: i, x: x, p: p, ev: (i - startIdx >= warmup) && ((i - startIdx) % h === 0) });
+    if (i + h <= lastI) queue.push({ i: i, x: x, p: p, ev: (i - startIdx >= warmup) && (absK(an.c[i].t) % h === 0) });
   }
   var xNow = extractCausalFeatureVec(an, lastI);
   if (!xNow || oosN < 20) return null;
@@ -8969,6 +9000,7 @@ function applyBackupJsonText(rawText) {
       if (typeof a2SaveTrk === 'function') a2SaveTrk();
     }
     if (bk.collapsed && typeof bk.collapsed === 'object') { S.collapsed = bk.collapsed; if (typeof saveCollapsedState === 'function') saveCollapsedState(); }
+    if (typeof migrateCardKeys === 'function') { migrateCardKeys(); if (typeof saveCardOrder === 'function') saveCardOrder(); if (typeof saveCollapsedState === 'function') saveCollapsedState(); }
     if (bk.currency && bk.currency.code && typeof window !== 'undefined' && window.__vsaCur) {
       window.__vsaCur.code = bk.currency.code;
       if (isNum(bk.currency.arsRate) && bk.currency.arsRate > 0) window.__vsaCur.arsRate = bk.currency.arsRate;
@@ -8985,6 +9017,8 @@ function applyBackupJsonText(rawText) {
     try { applyTheme(); applyFont(); fillSymbols(); closeSheet(); } catch (_) {}
     if (typeof render === 'function') try { render('all'); } catch (_) {}
     if (typeof decorateCollapsibleCards === 'function') decorateCollapsibleCards();
+    // v15.5.2: el orden de fichas del backup se aplica en el momento (antes recién al reabrir la app)
+    if (typeof decorateDraggableCards === 'function') try { document.querySelectorAll('.view').forEach(function (v) { delete v.dataset.orderApplied; }); decorateDraggableCards(); } catch (_) {}
     toast('Backup restaurado correctamente ✓', 3200);
     return true;
   } catch (err) {
@@ -11900,7 +11934,7 @@ function a2Skill(tf) {
         v = V2.dirSkill(an.c, 6, function (i) {
           var fc = V.forecastNow(an, { i: i, htfDir: reg ? reg.dir[i] : 0 });
           return fc && fc.horizons && fc.horizons[2] ? fc.horizons[2].pUp : NaN;
-        }, { from: Math.max(300, an.start + 60), cost: costRT() });
+        }, { from: Math.max(300, an.start + 60), cost: costRT(), tfMs: V.TFMAP[tf].ms });
       } catch (e) { v = null; }
       S.a2.skill[tf] = { key: key, v: v };
     });
