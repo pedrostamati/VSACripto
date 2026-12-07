@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>VSA &amp; Orderflow v15.5 · Anticipo validado &amp; Quant Suite</title>
+  <title>VSA &amp; Orderflow v15.5.1 · Anticipo validado &amp; Quant Suite</title>
   <meta name="description" content="Terminal cuantitativa VSA &amp; Orderflow v15.5 (Anticipo v2: volatilidad HAR con cobertura medida, régimen diario y marcador en vivo): 70 reglas, Edge Lab OOS con Brier Score, Anticipo calibrado, Ranking Cross-Sectional, Paper Trading y alertas 24/7.">
   <meta name="theme-color" content="#090d16">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -936,7 +936,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
     <div class="brand">
       <svg class="logo-img" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><defs><linearGradient id="vsaLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="36" height="36" rx="9" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/><rect x="7" y="19" width="4" height="10" rx="1.5" fill="#38bdf8"/><rect x="13" y="13" width="4" height="16" rx="1.5" fill="url(#vsaLg)"/><rect x="19" y="16" width="4" height="13" rx="1.5" fill="#10b981"/><rect x="25" y="8" width="4" height="21" rx="1.5" fill="#34d399"/><path d="M7 14 L15 9 L21 12 L28 6" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="brand-txt">
-        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5</span></div>
+        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.1</span></div>
         <div class="brand-s">Anticipo validado · volatilidad · régimen · marcador en vivo</div>
       </div>
     </div>
@@ -1079,16 +1079,17 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
       <div class="card" id="cPlan"></div>
       <div class="card" id="cMtf"></div>
       <details class="card method">
-        <summary>Cómo se calcula todo esto (v6.0 · sin trampas)</summary>
+        <summary>Cómo se calcula todo esto (v15.5 · sin trampas)</summary>
         <div class="method-body">
           <p><b>Solo velas cerradas y cero sesgo de futuro.</b> Cada regla se evalúa sobre velas cerradas (reloj del servidor de Binance). Perfil de volumen (60 velas previas), VWAP anclado, medias, ATR, régimen de volatilidad y puntajes z usan estrictamente datos previos. Entrada siempre en la apertura de la vela siguiente.</p>
+          <p><b>Novedades v15.5 (Anticipo validado):</b> se midió el motor sobre 45 pares de Binance spot y la dirección a horas o días no le ganó a la tasa base con ningún modelo, mientras que la volatilidad sí se anticipa. Por eso el <b>Anticipo v2</b> muestra el rango del próximo movimiento con un modelo HAR-RV reentrenado en walk-forward y bandas calibradas con errores fuera de muestra, el régimen de varias semanas con una regla fija de momentum diario, la prueba de habilidad direccional del nowcast en cada par y un <b>marcador en vivo</b> que puntúa cada pronóstico cuando vence. Se corrigió una fuga de etiquetas en el aprendizaje adaptativo (entrenaba con resultados que todavía no existían), la calibración del Anticipo ahora se valida en el tramo más reciente, y los 7 pilares y el plan operativo avisan cuando no tienen evidencia.</p>
           <p><b>Qué mejoró en v3.0 para encontrar más oportunidades reales:</b></p>
           <p>1) <b>Permutación adaptativa en 2 etapas:</b> En v2.1, con K=300 era matemáticamente imposible superar Benjamini-Hochberg cuando había más de 30 pruebas (p mínimo = 0,00332 &gt; 0,10/80 = 0,00125). Ahora se corren 200 corrimientos iniciales y cualquier candidata con p ≤ 0,08 se refina automáticamente con 2.000 permutaciones independientes (p mínimo = 0,0005), multiplicando la potencia sin perder rigor ni velocidad.</p>
           <p>2) <b>Multi-horizonte honesto (1, 3, 6, 12 y 24 velas):</b> En modo «Auto», el radar y el escáner buscan el mejor horizonte verificado para cada regla controlando la tasa de falsos descubrimientos globalmente (BH global sobre todos los pares regla×horizonte). Así no perdés una ventaja real solo porque se expresa en 3 o 24 velas en vez de 6.</p>
           <p>3) <b>52 reglas (V01–V52):</b> A las 40 reglas VSA/Orderflow se suman 12 reglas de régimen de tendencia, compresión de volatilidad (squeeze), reversión extrema en VWAP ±2σ, confluencia institucional y retest de área de valor.</p>
           <p>4) <b>Spot y Futuros USDT-M:</b> Podés alternar entre Spot (solo compras, comisión estándar 0,10 %) y Futuros Perpetuos USDT-M (compras y ventas en corto, comisión taker estándar 0,04 %), duplicando las oportunidades direccionales y permitiendo operar caídas con costos realistas.</p>
           <p>5) <b>Walk-Forward corregido y de 3 tramos:</b> Ahora el examen hacia adelante evalúa <i>todas</i> las reglas activas en cada vela contra las aprobadas en entrenamiento (en v2.1 solo revisaba la de más puntos arbitrarios) e incorpora Walk-Forward expansivo en 3 tramos fuera de muestra.</p>
-          <p><b>Novedades QuantPulse v4.0:</b> <b>Filtro Duro de Régimen HTF</b> (evalúa EMA 50 vs EMA 200 en temporalidad superior antes de autorizar largos o cortos intradía), <b>Triggers Adaptativos</b> (umbrales de RSI y z-score de flujo ajustados dinámicamente a la compresión de volatilidad ATR/SMA50, más reglas V53–V56 y Exponente de Hurst causal), <b>Simulador Aislado de Paper Trading</b> en vivo con P&amp;L independiente, y <b>Backend C# .NET 8 con WebSockets</b> de Binance.</p>
+          <p><b>Novedades v4.0:</b> <b>Filtro Duro de Régimen HTF</b> (evalúa EMA 50 vs EMA 200 en temporalidad superior antes de autorizar largos o cortos intradía), <b>Triggers Adaptativos</b> (umbrales de RSI y z-score de flujo ajustados dinámicamente a la compresión de volatilidad ATR/SMA50, más reglas V53–V56 y Exponente de Hurst causal), <b>Simulador Aislado de Paper Trading</b> en vivo con P&amp;L independiente, y <b>Backend C# .NET 8 con WebSockets</b> de Binance.</p>
           <p><b>Niveles de evidencia (por par):</b> «Con respaldo» exige pasar BH (q=10 %), ser positivo en ambas mitades de la historia (estabilidad temporal) y dejar retorno neto positivo tras costos con margen estadístico (t ≥ 1,28 si n ≥ 20; t ≥ 1,65 si 12 ≤ n &lt; 20). «Prometedora» exige pasar BH con FDR laxa (q=25 %), neto positivo y estabilidad.</p>
           <p><b>Novedades v6.0:</b> 1) <b>p-valores sin piso</b>: con pocas excedencias en la permutación se usa la cola t de Student calibrada con la propia distribución permutada (antes el p mínimo 1/(K+1) hacía imposible BH para una regla sola, o dependía de que otras co-dispararan). 2) <b>«Prometedora» con FDR controlada</b>: antes era p &lt; 0,05 crudo sobre ~300 pruebas por par/TF; en datos reales de Binance eso producía ~3,8 «prometedoras» por par×TF por puro azar. 3) <b>Laboratorio de Ventaja</b> (pestaña Oportunidades): evidencia agrupada en el universo líquido con la salida real, régimen HTF causal, error estándar por clúster temporal, BH global y validación fuera de muestra. Con libro vigente, las alertas y el Paper automático salen solo de ahí. 4) Reglas nuevas V61–V64 (absorción pasiva con flujo taker y sequía de volumen tras expansión).</p>
         </div>
@@ -1272,7 +1273,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 </div>
 
   <script>
-/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-07.v15.5 (Anticipo v2 validado) */
+/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-07.v15.5.1 (Anticipo v2 validado) */
 /* ============================================================================
    VSA & ORDERFLOW · NÚCLEO CUANTITATIVO (v3.0)
    Corre igual en el navegador y en Node.js (pruebas). No toca el DOM ni la red.
@@ -3349,8 +3350,8 @@ function dirSkill(c, h, fcAt, opts) {
     s2.forEach(function (e) { pm += e.p; om += e.y; });
     return { lo: bb[0], hi: bb[1], n: s2.length, pred: s2.length ? pm / s2.length : NaN, obs: s2.length ? om / s2.length : NaN };
   });
-  var base = up / k;
-  return { h: h, n: ev.length, base: base, brier: brM / ev.length, brierClim: brC / ev.length, bss: brC > 0 ? 1 - brM / brC : NaN, t: tG, auc: auc,
+  var base = up / k, fromT = c[ev[0].i].t, toT = c[ev[ev.length - 1].i + h].t;
+  return { h: h, n: ev.length, base: base, fromT: fromT, toT: toT, days: (toT - fromT) / 864e5, brier: brM / ev.length, brierClim: brC / ev.length, bss: brC > 0 ? 1 - brM / brC : NaN, t: tG, auc: auc,
     strongN: st.length, strongHit: st.length ? hit / st.length : NaN, strongNet: st.length ? sr / st.length : NaN, bins: bins,
     skill: (brC > 0 && 1 - brM / brC > 0 && tG >= 2 && auc > 0.52) };
 }
@@ -3404,7 +3405,7 @@ root.VSA2 = API;
    ============================================================================ */
 (function (root) {
 'use strict';
-var VSA_BUILD = 'v15.5';
+var VSA_BUILD = 'v15.5.1';
 if (typeof window !== 'undefined' && window.__vsaDidBoot && window.__vsaBuild !== VSA_BUILD) {
   window.__vsaBuild = VSA_BUILD;
   try { location.reload(); } catch (eR) {}
@@ -6772,7 +6773,7 @@ function forecastAdaptiveOnline(an, horizon) {
   var lastI = an.n - 1;
   var startIdx = Math.max(an.start || 40, an.n - 900);
   var warmup = Math.min(120, Math.floor((lastI - startIdx) * 0.3));
-  var queue = [], oosN = 0, oosBrier = 0, oosClim = 0, strongN = 0, strongHit = 0, upKnown = 0, nKnown = 0, gains = [];
+  var queue = [], oosN = 0, oosBrier = 0, oosClim = 0, strongN = 0, strongHit = 0, strongRef = 0, upKnown = 0, nKnown = 0, gains = [];
   for (var i = startIdx; i <= lastI; i++) {
     // 1) Etiquetas que vencen en la vela i: recién ahora se evalúan y se usan para entrenar
     while (queue.length && queue[0].i + h <= i) {
@@ -6782,7 +6783,8 @@ function forecastAdaptiveOnline(an, horizon) {
       if (q.ev) {
         var pc = nKnown >= 10 ? upKnown / nKnown : 0.5, gm = (q.p - yq) * (q.p - yq), gc = (pc - yq) * (pc - yq);
         oosN++; oosBrier += gm; oosClim += gc; gains.push(gc - gm);
-        if (q.p >= 0.56 || q.p <= 0.44) { strongN++; if ((q.p >= 0.56) === (yq === 1)) strongHit++; }
+        // strongRef: acierto que daría apostar al mismo lado sin ventaja (la climatología de ese momento)
+        if (q.p >= 0.56 || q.p <= 0.44) { strongN++; strongRef += q.p >= 0.56 ? pc : 1 - pc; if ((q.p >= 0.56) === (yq === 1)) strongHit++; }
       }
       upKnown += yq; nKnown++;
       var zq = 0; for (j = 0; j < dim; j++) zq += w[j] * q.x[j];
@@ -6817,7 +6819,8 @@ function forecastAdaptiveOnline(an, horizon) {
   var out = {
     h: h, pRaw: pRaw, pUp: pUp, pDn: 1 - pUp, base: baseNow,
     oosN: oosN, brier: brier, brierRef: bRef, bss: bss, t: tB,
-    strongN: strongN, strongHit: strongN ? strongHit / strongN : NaN,
+    strongN: strongN, strongHit: strongN ? strongHit / strongN : NaN, strongRef: strongN ? strongRef / strongN : NaN,
+    days: (an.c[lastI].t - an.c[startIdx].t) / 864e5,
     topDrivers: contrib.slice(0, 3),
     reliable: reliable
   };
@@ -6838,7 +6841,7 @@ function renderAdaptiveForecastStrip() {
   div.className = 'adp-strip';
   var pUpPct = Math.round(adp.pUp * 100), pDnPct = 100 - pUpPct;
   var bssPct = adp.bss * 100;
-  var call = !adp.reliable ? 'SIN VENTAJA MEDIDA (tasa base ' + Math.round(adp.base * 100) + ' %)'
+  var call = !adp.reliable ? 'SIN VENTAJA MEDIDA (tasa base ' + Math.round(adp.base * 100) + ' % · últimos ' + fnum(adp.days, 0) + ' d)'
     : pUpPct >= 56 ? 'SESGO ALCISTA ADAPTATIVO (' + pUpPct + '% ↑)'
     : pDnPct >= 56 ? 'SESGO BAJISTA ADAPTATIVO (' + pDnPct + '% ↓)'
     : 'NEUTRO (' + pUpPct + '% ↑ / ' + pDnPct + '% ↓)';
@@ -6849,7 +6852,7 @@ function renderAdaptiveForecastStrip() {
     '<div class="adp-grid">' +
     '<div class="adp-box"><span class="k">Prob. Suba / Baja (6v)</span><span class="v"><span class="c-bull">' + pUpPct + '% ↑</span> / <span class="c-bear">' + pDnPct + '% ↓</span></span></div>' +
     '<div class="adp-box"><span class="k">Brier Skill OOS (BSS)</span><span class="v ' + (adp.reliable ? 'c-bull' : 'c-warn') + '">' + fsig(bssPct, 2) + ' %' + (isNum(adp.t) ? ' · t ' + fsig(adp.t, 2) : '') + '</span></div>' +
-    '<div class="adp-box"><span class="k">Acierto OOS sesgo fuerte</span><span class="v">' + (isNum(adp.strongHit) ? fnum(adp.strongHit * 100, 1) + '% (n=' + adp.strongN + ')' : '—') + '</span></div>' +
+    '<div class="adp-box"><span class="k">Acierto OOS sesgo fuerte</span><span class="v">' + (isNum(adp.strongHit) ? fnum(adp.strongHit * 100, 1) + '% (n=' + adp.strongN + ')' + (isNum(adp.strongRef) ? '<span style="display:block;font-size:.72rem;font-weight:600;color:var(--tx3)">sin ventaja daría ' + fnum(adp.strongRef * 100, 0) + ' %</span>' : '') : '—') + '</span></div>' +
     '</div><div class="card-sub" style="margin-top:6px"><b>Factores dominantes hoy:</b> ' + esc(drvTxt) + '</div>';
   el.appendChild(div);
 }
@@ -6927,14 +6930,17 @@ function computeDirectionalIgnition(an, mx, mac, ticker, micro, hm) {
   var macroClean = !(mac && mac.inWindow);
   if (!macroClean) {
     buyP[6].detail = sellP[6].detail = '⚠️ Macro ' + mac.active[0].kind + ' activo';
-  } else if (adp) {
+  } else if (adp && adp.reliable) {
+    // v15.5.1: solo cuenta si el modelo le ganó a la climatología fuera de muestra. Sin ventaja, su probabilidad
+    // es la tasa base reciente (en un mes bajista ~45 % de subas) y el pilar sumaba puntos de VENTA por pura climatología.
     if (adp.pUp >= 0.54) { buyP[6].ok = true; buyP[6].detail = 'P(↑) ' + Math.round(adp.pUp * 100) + '% · Macro OK'; }
     else buyP[6].detail = 'P(↑) ' + Math.round(adp.pUp * 100) + '% · Macro OK';
     if (adp.pDn >= 0.54) { sellP[6].ok = true; sellP[6].detail = 'P(↓) ' + Math.round(adp.pDn * 100) + '% · Macro OK'; }
     else sellP[6].detail = 'P(↓) ' + Math.round(adp.pDn * 100) + '% · Macro OK';
+  } else if (adp) {
+    buyP[6].detail = sellP[6].detail = 'modelo sin ventaja medida · no suma';
   } else {
-    buyP[6].ok = true; sellP[6].ok = true;
-    buyP[6].detail = sellP[6].detail = 'Macro OK (sin evento ±4h)';
+    buyP[6].detail = sellP[6].detail = 'Macro OK · modelo sin datos · no suma';
   }
 
   var buyScore = 0, buyCnt = 0, sellScore = 0, sellCnt = 0;
@@ -8956,6 +8962,12 @@ function applyBackupJsonText(rawText) {
     if (bk.book && bk.book.v === 6) { S.book = bk.book; if (typeof saveBook === 'function') saveBook(); if (typeof buildOpps === 'function') S.opps.list = buildOpps(S.book.states || []); }
     if (Array.isArray(bk.alarmLog)) { S.alarmLog = bk.alarmLog; if (typeof saveAlarmLog === 'function') saveAlarmLog(); if (typeof updateAlarmLogBadge === 'function') updateAlarmLogBadge(); }
     if (bk.cardOrder && typeof bk.cardOrder === 'object') { S.cardOrder = bk.cardOrder; if (typeof saveCardOrder === 'function') saveCardOrder(); }
+    // v15.5.1: marcador en vivo del Anticipo v2 (se fusiona sin duplicar con lo que ya haya en este equipo)
+    if (Array.isArray(bk.track) && S.trk && window.VSA2) {
+      bk.track.forEach(function (q) { if (!q || !q.src || !q.sym || !isNum(q.t)) return; var kq = window.VSA2.trackKey(q); if (S.trk.keys[kq]) return; S.trk.keys[kq] = 1; S.trk.list.push(q); });
+      S.trk.list.sort(function (a, b) { return a.t - b.t; });
+      if (typeof a2SaveTrk === 'function') a2SaveTrk();
+    }
     if (bk.collapsed && typeof bk.collapsed === 'object') { S.collapsed = bk.collapsed; if (typeof saveCollapsedState === 'function') saveCollapsedState(); }
     if (bk.currency && bk.currency.code && typeof window !== 'undefined' && window.__vsaCur) {
       window.__vsaCur.code = bk.currency.code;
@@ -9404,7 +9416,8 @@ function planText(p) {
     'VSA & Orderflow v6 — ' + S.set.sym + ' (' + mkLabel() + ') · ' + T.label + ' · vela cerrada ' + ftime(p.t, p.tf),
     'Regla: ' + p.rule.code + ' ' + p.rule.name + ' · evidencia: ' + labText(p.label) + (p.ev && p.ev.n ? ' (' + evLine(p.ev, p.rule.bias, p.h) + ')' : '')
   ];
-  if (p.sellSpot) lines.push('Señal de venta en Spot: si tenés ' + baseOf(S.set.sym) + ', sugiere vender/reducir; si no tenés, no comprar ahora. Cambiá a Futuros USDT-M para operar cortos.');
+  if (!planHasEvidence(p)) lines.push('ATENCIÓN: regla ' + labText(p.label) + ' en este par: no es una señal para operar.');
+  if (p.sellSpot) { if (planHasEvidence(p)) lines.push('Señal de venta en Spot: si tenés ' + baseOf(S.set.sym) + ', sugiere vender/reducir; si no tenés, no comprar ahora. Cambiá a Futuros USDT-M para operar cortos.'); }
   else lines.push((p.side > 0 ? 'COMPRA (Long)' : 'VENTA EN CORTO (Short)') + ' · entrada ref. ' + fpx(p.ref) + ' · stop ' + fpx(p.sl) + ' (' + fpct((p.sl - p.ref) / p.ref) + ') · 1R ' + fpx(p.tp1) + ' · objetivo ' + fnum(S.set.rr, 1) + 'R ' + fpx(p.tp) + ' (' + fpct((p.tp - p.ref) / p.ref) + ')',
     'Vence: ' + ftime(p.expiry, 'clock') + ' (' + p.maxBars + ' velas) · costos ida y vuelta ' + fnum(p.cost * 100, 2) + ' % · acierto p/ empatar ' + fshare(p.be));
   lines.push('Veredicto: ' + vd.head, S.demo ? 'ATENCIÓN: DATOS INVENTADOS (demo)' : 'Datos: Binance ' + mkLabel() + ', ' + ftime(Date.now(), 'clock'));
@@ -9770,7 +9783,8 @@ function renderAnticipo() {
     else if (Math.abs(fc.flowF) > Math.abs(fc.trendF) + 0.15 && Math.abs(fc.flowF) > 0.35) lead = 'En el corto manda el flujo agresivo, no la media. Ese sesgo se apaga rápido (1–3 velas). ';
     else if (fc.hurst > 0.56 && Math.abs(fc.trendF) > 0.4) lead = 'Hurst ' + fnum(fc.hurst, 2) + ': el tramo tiene memoria. El sesgo aguanta más de lo que aguanta el flujo. ';
     else if (fc.mr) lead = 'Hurst ' + fnum(fc.hurst, 2) + ': régimen de reversión. El precio tiende a volver al valor, no a extenderse. ';
-    narr = lead + 'A 6 velas, ' + pDir + ' % de que el cierre quede ' + dirW + ' de ' + fpx(fc.px) + '. Centro esperado ' + fpx(h6.px) + '. Banda 80 %: ' + fpx(h6.lo80) + ' – ' + fpx(h6.hi80) + '. El sesgo cabe dentro del cono: no es un objetivo de precio.';
+    var noSk6 = typeof a2NoSkill === 'function' && a2NoSkill(tf);
+    narr = lead + (noSk6 ? 'El modelo marca ' + pDir + ' % ' + dirW + ' a 6 velas, pero en esta serie no tiene ventaja medida: tomalo como lectura, no como probabilidad. ' : 'A 6 velas, ' + pDir + ' % de que el cierre quede ' + dirW + ' de ' + fpx(fc.px) + '. ') + 'Centro esperado ' + fpx(h6.px) + '. Banda 80 %: ' + fpx(h6.lo80) + ' – ' + fpx(h6.hi80) + '. El sesgo cabe dentro del cono: no es un objetivo de precio.';
   }
   if (fc.cal && fc.cal.applied && h6.pRaw != null) {
     var pRaw = Math.round(h6.pRaw * 100);
@@ -9987,6 +10001,8 @@ function renderForming() {
     watchHtml +
     '<div class="hint">Nunca se evalúan reglas sobre la vela abierta: su volumen y cierre todavía están incompletos. Lo de arriba es una lista de lo que falta, no una señal.</div></div>';
 }
+// v15.5.1: un plan solo es operable si su regla tiene evidencia (BH por par o validación del Laboratorio)
+function planHasEvidence(p) { return !!(p && (p.label === 'respaldo' || p.label === 'prometedora' || p.label === 'universo' || p.label === 'candidata')); }
 function renderPlan() {
   var el = $('#cPlan'), tf = S.set.tf, T = V.TFMAP[tf], p = planFor(tf), pol = (p && p.pol) || { slAtr: S.set.slAtr, rr: S.set.rr, maxBars: S.set.maxBars };
   var head = '<div class="card-head"><div class="card-title">Plan operativo · ' + T.label + ' (' + esc(mkLabel()) + ')</div><span class="card-sub">stop ' + fnum(pol.slAtr, 1) + ' ATR · obj ' + fnum(pol.rr, 1) + 'R' + (p && p.book ? ' · salida validada' : '') + '</span></div>';
@@ -9996,9 +10012,11 @@ function renderPlan() {
   var be0 = p.bev, evx = p.book && be0 ? '<div class="vstat" style="padding:0 12px 8px">' + esc('Universo (' + be0.nSym + ' pares): fuera de muestra ' + fR(be0.E) + '/op (t ' + fnum(be0.te && be0.te.t, 1) + ', n ' + (be0.te ? be0.te.n : 0) + ') · entrenamiento ' + fR(be0.tr && be0.tr.mean) + ' (t ' + fnum(be0.tr && be0.tr.t, 1) + ', n ' + (be0.tr ? be0.tr.n : 0) + ') · acierto ' + fshare(be0.hit)) + '</div>'
     : ev && ev.n ? '<div class="vstat" style="padding:0 12px 8px">' + esc('Evidencia del par (' + evLine(ev, r.bias, p.h) + ')') + '</div>' : '';
   var ruleHead = '<div class="pad" style="padding-bottom:6px"><div class="vrow-h"><span class="code">' + r.code + '</span><b style="font-size:13px">' + esc(r.name) + '</b>' + biasChip(r) + labChip(p.label, r.bias, ev && ev.n) + '</div></div>';
+  var evOk = planHasEvidence(p);
+  var noEvBox = evOk ? '' : '<div class="warnbox">Regla activa <b>' + esc(labText(p.label) || 'sin evidencia') + '</b> en este par: no es una señal para operar. Para decidir, mirá el régimen diario y el rango del <b>Anticipo v2</b>.</div>';
   if (p.sellSpot) {
     el.innerHTML = head + ruleHead + evx +
-      '<div class="warnbox">Señal de venta en <b>Spot</b>: si tenés ' + esc(baseOf(S.set.sym)) + ', sugiere vender o reducir; si no tenés, evitar comprar ahora. Para operar esta señal en corto, cambiá el selector superior a <b>Futuros</b>.</div>' +
+      (evOk ? '<div class="warnbox">Señal de venta en <b>Spot</b>: si tenés ' + esc(baseOf(S.set.sym)) + ', sugiere vender o reducir; si no tenés, evitar comprar ahora. Para operar esta señal en corto, cambiá el selector superior a <b>Futuros</b>.</div>' : noEvBox) +
       '<div class="pad row-btns" style="padding-top:0"><button type="button" class="pbtn sm" id="planCopy">Copiar</button><button type="button" class="pbtn sm" id="planToFut">Ver en Futuros</button></div>';
     return;
   }
@@ -10015,7 +10033,7 @@ function renderPlan() {
   var isLong = p.side > 0;
   var tile = function (t, v, s, cls) { return '<div class="tile"><div class="t">' + t + '</div><div class="lv-v ' + (cls || '') + '">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; };
   var hist = ev && ev.n && r.bias ? fshare(ev.hit) + ' (IC ' + fshare(ev.ci[0]) + '–' + fshare(ev.ci[1]) + ')' : '—';
-  el.innerHTML = head + ruleHead + evx +
+  el.innerHTML = head + ruleHead + evx + noEvBox +
     '<div class="levels">' +
     tile('Entrada (ref.)', fpx(p.ref), isLong ? 'COMPRA (Long)' : 'VENTA (Short)', isLong ? 'c-bull' : 'c-bear') +
     tile('Stop Loss', fpx(p.sl), fpct((p.sl - p.ref) / p.ref) + ' · ' + fnum(pol.slAtr, 1) + ' ATR', 'c-bear') +
@@ -10994,7 +11012,7 @@ function renderSheet() {
     g('Tamaño de texto y números', 'Ajustá la escala general de la interfaz para lectura cómoda en celular (' + Math.round(s.fontScale * 100) + ' %). También podés usar A− / A+ arriba.', '<div class="opts"><button type="button" data-fstep="-0.10">A− Reducir</button>' + opt('fontScale', 1, '100 % (base)') + opt('fontScale', 1.15, '115 %') + opt('fontScale', 1.3, '130 %') + '<button type="button" data-fstep="0.10">A+ Agrandar</button></div>') +
     g('Tema', '', '<div class="opts">' + opt('theme', 'dark', 'Oscuro') + opt('theme', 'light', 'Claro') + opt('theme', 'auto', 'Automático') + '</div>') +
     g('Demostración con datos inventados', 'Velas sintéticas para inspeccionar visualmente cada regla. Nunca se activa sola.', '<div class="set-in" style="grid-template-columns:1fr auto"><div class="sel-wrap"><select id="demoSel">' + V.SCEN.map(function (x) { return '<option value="' + x.id + '"' + (S.demo && S.demo.code === x.id ? ' selected' : '') + '>' + x.id + ' · ' + esc(x.name) + '</option>'; }).join('') + '</select></div><button type="button" class="pbtn" id="demoGo">Ver</button></div>') +
-    g('Respaldo completo (Web ↔ PWA ↔ App Android)', 'Exportá o restaurá en un archivo JSON tus favoritas, alertas, diario, Paper Trading, ajustes y Libro de Ventajas.', '<div class="opts"><button type="button" id="bkExport" class="on">⬇ Exportar Backup JSON</button><button type="button" id="bkImport">⬆ Restaurar archivo JSON</button><button type="button" id="bkPasteBtn">📋 Pegar JSON</button><input id="bkFile" type="file" accept="*/*,.json,application/json,text/plain" style="position:absolute;opacity:0.001;width:1px;height:1px;pointer-events:none"></div><div id="bkPasteBox" hidden style="margin-top:8px"><textarea id="bkPasteTxt" rows="4" placeholder="Pegá acá el contenido de tu archivo vsa_backup_*.json…" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-family:monospace;font-size:11px"></textarea><div class="row-btns" style="margin-top:6px"><button type="button" id="bkPasteApply" class="abtn sm">Aplicar Backup</button><button type="button" id="bkPasteCancel" class="pbtn sm">Cancelar</button></div></div>') +
+    g('Respaldo completo (Web ↔ PWA ↔ App Android)', 'Exportá o restaurá en un archivo JSON tus favoritas, alertas, diario, Paper Trading, ajustes, Libro de Ventajas y el marcador en vivo del Anticipo v2.', '<div class="opts"><button type="button" id="bkExport" class="on">⬇ Exportar Backup JSON</button><button type="button" id="bkImport">⬆ Restaurar archivo JSON</button><button type="button" id="bkPasteBtn">📋 Pegar JSON</button><input id="bkFile" type="file" accept="*/*,.json,application/json,text/plain" style="position:absolute;opacity:0.001;width:1px;height:1px;pointer-events:none"></div><div id="bkPasteBox" hidden style="margin-top:8px"><textarea id="bkPasteTxt" rows="4" placeholder="Pegá acá el contenido de tu archivo vsa_backup_*.json…" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font-family:monospace;font-size:11px"></textarea><div class="row-btns" style="margin-top:6px"><button type="button" id="bkPasteApply" class="abtn sm">Aplicar Backup</button><button type="button" id="bkPasteCancel" class="pbtn sm">Cancelar</button></div></div>') +
     g('Conexión', 'Servidor: ' + esc(D.Net.lastHost ? D.Net.lastHost.replace('https://', '') : '—') + ' · reloj: ' + fnum(D.Net.offset / 1000, 1) + ' s · pedidos: ' + D.Net.reqs, '<div class="opts"><button type="button" id="resetSet">Restablecer ajustes</button></div>');
 }
 function openSheet() { $('#sheetTitle').textContent = 'Ajustes'; renderSheet(); $('#sheet').hidden = false; $('#sheetBody').scrollTop = 0; document.body.style.overflow = 'hidden'; }
@@ -11309,7 +11327,8 @@ function bind() {
         cardOrder: S.cardOrder || {},
         collapsed: S.collapsed || {},
         currency: (typeof window !== 'undefined' && window.__vsaCur) ? { code: window.__vsaCur.code, arsRate: window.__vsaCur.arsRate } : null,
-        riskGuards: S.pro ? { macroGuard: !!S.pro.macroGuard, killDailyPct: S.pro.killDailyPct, killWeeklyPct: S.pro.killWeeklyPct, targetVolPct: S.pro.targetVolPct } : null
+        riskGuards: S.pro ? { macroGuard: !!S.pro.macroGuard, killDailyPct: S.pro.killDailyPct, killWeeklyPct: S.pro.killWeeklyPct, targetVolPct: S.pro.targetVolPct } : null,
+        track: S.trk && Array.isArray(S.trk.list) ? S.trk.list : []
       };
       var js = JSON.stringify(bk, null, 2);
       try {
@@ -11924,7 +11943,7 @@ function a2SkillBanner(tf, an) {
   if (sk === undefined) return '<div class="a2-ban mut">Midiendo si este nowcast acierta la dirección en ' + esc(S.sym || '') + ' ' + esc(T.label) + ' (vela por vela, sin mirar el futuro)…</div>';
   if (!sk) return '<div class="a2-ban mut">Historia corta para medir la habilidad direccional en esta temporalidad.</div>';
   if (sk.skill) return '<div class="a2-ban ok">✅ <b>Con ventaja medida en ' + esc(S.sym) + ' ' + esc(T.label) + '</b>: Brier Skill ' + fsig(sk.bss * 100, 2) + ' % (t ' + fsig(sk.t, 2) + '), AUC ' + fnum(sk.auc, 3) + ' sobre ' + sk.n + ' pronósticos sin solape. Puede dejar de funcionar: seguilo en el marcador en vivo.</div>';
-  return '<div class="a2-ban warn">⚠️ <b>Sin ventaja direccional medida en ' + esc(S.sym) + ' ' + esc(T.label) + '.</b> Corrido vela por vela sin mirar el futuro (' + sk.n + ' pronósticos sin solape): Brier Skill ' + fsig(sk.bss * 100, 2) + ' % (t ' + fsig(sk.t, 2) + '), AUC ' + fnum(sk.auc, 3) + '. El porcentaje de abajo es una lectura de factores, no una probabilidad confiable. Probabilidad honesta de cierre más arriba en 6 velas: la tasa base, <b>' + Math.round(sk.base * 100) + ' %</b>.</div>';
+  return '<div class="a2-ban warn">⚠️ <b>Sin ventaja direccional medida en ' + esc(S.sym) + ' ' + esc(T.label) + '.</b> Corrido vela por vela sin mirar el futuro (' + sk.n + ' pronósticos sin solape): Brier Skill ' + fsig(sk.bss * 100, 2) + ' % (t ' + fsig(sk.t, 2) + '), AUC ' + fnum(sk.auc, 3) + '. El porcentaje de abajo es una lectura de factores, no una probabilidad confiable. Probabilidad honesta de cierre más arriba en 6 velas: la tasa base de los últimos ' + fnum(sk.days, 0) + ' días, <b>' + Math.round(sk.base * 100) + ' %</b>.</div>';
 }
 function a2IgnitionNote(d, tf) {
   var st = V2 ? V2.trackStats(S.trk.list.filter(function (p) { return p.src === 'pilares' && p.tf === tf; })).pilares : null;
@@ -11999,10 +12018,10 @@ function renderAnticipo2() {
     s3 = '<div class="a2-kpis">' +
       '<div><span>Brier Skill</span><b class="' + (sk.bss > 0 ? 'c-bull' : 'c-bear') + '">' + fsig(sk.bss * 100, 2) + ' %</b><i>t ' + fsig(sk.t, 2) + '</i></div>' +
       '<div><span>AUC</span><b>' + fnum(sk.auc, 3) + '</b><i>0,500 = azar</i></div>' +
-      '<div><span>Tasa base ↑</span><b>' + Math.round(sk.base * 100) + ' %</b><i>' + sk.n + ' pronósticos</i></div>' +
+      '<div><span>Tasa base ↑</span><b>' + Math.round(sk.base * 100) + ' %</b><i>' + sk.n + ' pronósticos · ' + fnum(sk.days, 0) + ' días</i></div>' +
       '<div><span>Llamadas fuertes</span><b>' + (sk.strongN ? a2Pct(sk.strongHit, 0) : '—') + '</b><i>' + (sk.strongN ? 'n ' + sk.strongN + ' · neto ' + fsig(sk.strongNet * 1e4, 0) + ' pb' : 'ninguna') + '</i></div></div>' +
       '<div class="a2-cal">' + cal + '</div>' +
-      '<div class="a2-lead">' + (sk.skill ? '✅ En esta serie el nowcast le ganó a la climatología fuera de muestra. Es la excepción: seguilo en el marcador en vivo antes de arriesgar capital.' : '⚠️ Sin ventaja medible: la dirección de las próximas 6 velas se comporta como ruido para este modelo. Probabilidad honesta de suba: <b>' + Math.round(sk.base * 100) + ' %</b> (la tasa base). Operar ese número cuesta ' + fnum(costRT() * 1e4, 0) + ' pb por ida y vuelta sin ventaja que los pague.') + '</div>' +
+      '<div class="a2-lead">' + (sk.skill ? '✅ En esta serie el nowcast le ganó a la climatología fuera de muestra. Es la excepción: seguilo en el marcador en vivo antes de arriesgar capital.' : '⚠️ Sin ventaja medible: la dirección de las próximas 6 velas se comporta como ruido para este modelo. Probabilidad honesta de suba: <b>' + Math.round(sk.base * 100) + ' %</b> (la tasa base de los últimos ' + fnum(sk.days, 0) + ' días; cambia según la ventana, así que tomala como «cerca de la mitad», no como un número fino). Operar ese número cuesta ' + fnum(costRT() * 1e4, 0) + ' pb por ida y vuelta sin ventaja que los pague.') + '</div>' +
       '<div class="a2-sub">Se evalúa un pronóstico cada 6 velas (sin solape) contra la climatología que se conocía en ese momento. El mismo protocolo sobre 45 pares de Binance spot dio Brier Skill entre −1 % y −2,5 % en 1h, 4h y 1d, y modelos nuevos con 40 variables tampoco superaron a la tasa base: la dirección de corto plazo no es la ventaja.</div>';
   }
   // registros direccionales de esta vela (para el marcador)
