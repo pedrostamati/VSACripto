@@ -1,6 +1,15 @@
-# VSA & Orderflow v15.5 · Anticipo validado
+# VSA & Orderflow v15.5.1 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.1 (correcciones sobre lo visto en el celular)
+1. **Pilar 7 de los 7 pilares**: sumaba 12 puntos de VENTA con el modelo adaptativo sin ventaja (su probabilidad era la tasa base del mes, bajista). Ahora solo suma si el modelo tiene ventaja medida; sin datos tampoco suma (antes daba 12 a ambos lados).
+2. **Tasa base con su ventana**: el Anticipo v2 y la franja adaptativa mostraban 51 % y 45 % sin aclarar que miden períodos distintos (112 y 37 días).
+3. **Acierto de llamadas fuertes** con su referencia sin ventaja (p. ej. 56 % contra 54 % que daría el azar).
+4. **Anticipo clásico**: sin ventaja medida, el texto dice «el modelo marca X %» en lugar de «X % de que el cierre quede…».
+5. **Plan operativo**: el consejo de vender o reducir solo aparece si la regla tiene evidencia; si no, avisa que no es una señal.
+6. **Backup**: incluye el marcador en vivo (sin esto, reinstalar el APK lo borraba).
+7. Texto de ayuda actualizado a v15.5.
 
 ## Qué cambió en v15.5 y por qué
 
