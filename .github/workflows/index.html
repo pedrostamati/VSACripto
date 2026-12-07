@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>VSA &amp; Orderflow v15.4 · Global Macro &amp; Complete Quant Suite</title>
-  <meta name="description" content="Terminal cuantitativa VSA &amp; Orderflow v15.4: 70 reglas, Edge Lab OOS con Brier Score, Anticipo calibrado, Ranking Cross-Sectional, Paper Trading y alertas 24/7.">
+  <title>VSA &amp; Orderflow v15.5 · Anticipo validado &amp; Quant Suite</title>
+  <meta name="description" content="Terminal cuantitativa VSA &amp; Orderflow v15.5 (Anticipo v2: volatilidad HAR con cobertura medida, régimen diario y marcador en vivo): 70 reglas, Edge Lab OOS con Brier Score, Anticipo calibrado, Ranking Cross-Sectional, Paper Trading y alertas 24/7.">
   <meta name="theme-color" content="#090d16">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -541,6 +541,45 @@ details.method summary { padding: 12px; font-weight: 800; font-size: 13px; curso
   .fc-hz .hd, .fc-hz .fc-c { padding: 5px 4px; }
 }
 
+/* v15.5 · Anticipo v2 */
+.a2-wrap { padding: 4px 0 8px; }
+.a2-sec { padding: 10px 12px 2px; border-top: 1px solid var(--line); }
+.a2-sec:first-child { border-top: 0; }
+.a2-lead { font-size: .9rem; line-height: 1.45; margin: 2px 0 8px; }
+.a2-sub { font-size: .74rem; color: var(--tx3); line-height: 1.4; margin: 6px 0 4px; }
+.a2-wait { font-size: .84rem; color: var(--tx2); padding: 6px 0 10px; }
+.a2-pill { border-radius: 10px; padding: 7px 10px; font-size: .82rem; margin: 0 0 8px; border: 1px solid var(--line); }
+.a2-pill.bear { background: var(--bearbg); border-color: transparent; }
+.a2-pill.cyan { background: var(--cyanbg); border-color: transparent; }
+.a2-tw { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; }
+.a2-t { width: 100%; border-collapse: collapse; font-size: .78rem; }
+.a2-t th { background: var(--input); color: var(--tx3); font-size: .64rem; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; text-align: left; padding: 6px 8px; white-space: nowrap; }
+.a2-t td { padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: middle; }
+.a2-t td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.a2-t .chip { font-size: .68rem; padding: 1px 7px; }
+.a2-cov { font-size: .7rem; color: var(--tx3); }
+.a2-t td.a2-h { white-space: nowrap; font-weight: 700; }
+.a2-t tr.a2-vr td { border-top: 0; padding-top: 0; padding-bottom: 8px; }
+.a2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.a2-box { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 8px 9px; min-width: 0; }
+.a2-bt { font-weight: 800; font-size: .86rem; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.a2-bs { font-size: .74rem; color: var(--tx2); margin-top: 3px; }
+.a2-kv { display: flex; justify-content: space-between; gap: 6px; font-size: .74rem; margin-top: 4px; color: var(--tx2); }
+.a2-kv b { color: var(--tx); font-variant-numeric: tabular-nums; text-align: right; }
+.a2-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.a2-kpis > div { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px; min-width: 0; }
+.a2-kpis span { display: block; font-size: .62rem; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; color: var(--tx3); }
+.a2-kpis b { display: block; font-size: 1.02rem; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.a2-kpis i { display: block; font-style: normal; font-size: .68rem; color: var(--tx2); }
+.a2-cal { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 8px 0 6px; }
+.a2-cb { font-size: .7rem; background: var(--input); border: 1px solid var(--line); border-radius: 8px; padding: 3px 6px; color: var(--tx2); font-variant-numeric: tabular-nums; }
+.a2-cb i { font-style: normal; color: var(--tx3); }
+.a2-ban { margin: 8px 12px 2px; padding: 8px 10px; border-radius: 10px; font-size: .8rem; line-height: 1.4; border-left: 3px solid var(--tx3); background: var(--mutbg); }
+.a2-ban.warn { border-left-color: var(--warn); background: var(--warnbg); }
+.a2-ban.ok { border-left-color: var(--bull); background: var(--bullbg); }
+.ig-wrap .a2-ban { margin-left: 0; margin-right: 0; }
+@media (max-width: 640px) { .a2-grid { grid-template-columns: 1fr; } .a2-kpis { grid-template-columns: 1fr 1fr; } .a2-t { font-size: .72rem; } .a2-t th, .a2-t td { padding: 5px 5px; } .a2-t th { font-size: .6rem; letter-spacing: .1px; } }
+
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 /* ─── v8 Command Deck ─── */
@@ -897,8 +936,8 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
     <div class="brand">
       <svg class="logo-img" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><defs><linearGradient id="vsaLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="36" height="36" rx="9" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/><rect x="7" y="19" width="4" height="10" rx="1.5" fill="#38bdf8"/><rect x="13" y="13" width="4" height="16" rx="1.5" fill="url(#vsaLg)"/><rect x="19" y="16" width="4" height="13" rx="1.5" fill="#10b981"/><rect x="25" y="8" width="4" height="21" rx="1.5" fill="#34d399"/><path d="M7 14 L15 9 L21 12 L28 6" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="brand-txt">
-        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v10</span></div>
-        <div class="brand-s">Calibrado · acuerdo entre temporalidades · montaje antes del cierre</div>
+        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5</span></div>
+        <div class="brand-s">Anticipo validado · volatilidad · régimen · marcador en vivo</div>
       </div>
     </div>
     <div class="top-act">
@@ -1031,6 +1070,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
       <div class="card" id="cQuickRead"></div>
       <div class="card" id="cIgnition"></div>
       <div class="card" id="cSessions"></div>
+      <div class="card" id="cAnticipo2"></div>
       <div class="card" id="cAnticipo"></div>
       <div class="card" id="cVerdict"></div>
       <div class="card" id="cMicro"></div>
@@ -1232,7 +1272,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 </div>
 
   <script>
-/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-11-25.v7.0 */
+/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-07.v15.5 (Anticipo v2 validado) */
 /* ============================================================================
    VSA & ORDERFLOW · NÚCLEO CUANTITATIVO (v3.0)
    Corre igual en el navegador y en Node.js (pruebas). No toca el DOM ni la red.
@@ -3032,8 +3072,23 @@ function forecastCalibrate(an) {
         Y[h].push(closes[j] > closes[i] ? 1 : 0);
       }
     }
+    // v15.5: calibración validada FUERA de muestra. Se ajusta con el 70 % más viejo y se mide el Brier en el 30 % más
+    // reciente (que el ajuste nunca vio). Recién si mejora ahí se aplica (con parámetros reajustados sobre toda la serie).
+    // Antes se ajustaba y se medía sobre la misma muestra: siempre «mejoraba» y el texto prometía una precisión que no existía.
     var fits = [];
-    for (h = 0; h < 5; h++) fits.push(fitCalLogit(Z[h], Y[h]));
+    for (h = 0; h < 5; h++) {
+      var zs = Z[h], ys = Y[h], cut = Math.floor(zs.length * 0.7);
+      var fTr = fitCalLogit(zs.slice(0, cut), ys.slice(0, cut)), fAll = fitCalLogit(zs, ys);
+      if (!fTr.ok || !fAll.ok || zs.length - cut < 30) { fAll.ok = false; fits.push(fAll); continue; }
+      var b0 = 0, b1 = 0, nT = 0;
+      for (var q = cut; q < zs.length; q++) {
+        var lx = Math.max(-6, Math.min(6, zs[q])) * 1.15, pr = 1 / (1 + Math.exp(-Math.max(-8, Math.min(8, lx))));
+        var et = Math.max(-8, Math.min(8, fTr.a + fTr.b * lx)), pc = 1 / (1 + Math.exp(-et));
+        b0 += (pr - ys[q]) * (pr - ys[q]); b1 += (pc - ys[q]) * (pc - ys[q]); nT++;
+      }
+      fAll.brier0 = b0 / nT; fAll.brier1 = b1 / nT; fAll.nTest = nT; fAll.oos = true;
+      fits.push(fAll);
+    }
     if (fits[2].ok) v = { fits: fits, z6: Z[2], y6: Y[2] };
   }
   an._cal = { key: key, v: v };
@@ -3050,11 +3105,306 @@ root.VSA = { v: 9, monteCarlo: monteCarlo, TF: TF, normSf: normSf, tSf: tSf, tIn
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ============================================================================
+   VSA · ANTICIPO v2 (v15.5) · NÚCLEO PURO (sin DOM ni red; corre igual en Node)
+   Qué anticipa y por qué, según la validación fuera de muestra sobre 45 pares de Binance spot:
+   · TAMAÑO del próximo movimiento → HAR-RV por par, walk-forward purgado, bandas calibradas con residuos
+     fuera de muestra (conformal). Es lo único con poder predictivo fuerte en cripto a horas/días.
+   · RÉGIMEN de varias semanas → momentum diario con regla FIJA (2 de 3: 24/60/120 días). No se ajusta nada.
+   · DIRECCIÓN a pocas velas → no se promete: se MIDE la habilidad del nowcast en la serie (BSS contra la
+     climatología conocida en cada momento) y, si no supera al azar, se dice.
+   · MARCADOR prospectivo → cada pronóstico se guarda con su hora y se puntúa cuando vence.
+   ============================================================================ */
+(function (root) {
+'use strict';
+function isNum(x) { return typeof x === 'number' && isFinite(x); }
+var EPS = 1e-6;
+
+// ─── álgebra mínima: ridge cerrado (X'X + λI)⁻¹X'y con Cholesky ───
+function ridgeFit(X, y, lambda) {
+  var n = X.length, p = n ? X[0].length : 0, i, j, k;
+  if (n < p + 5) return null;
+  var mu = new Array(p).fill(0), sd = new Array(p).fill(0), ym = 0;
+  for (i = 0; i < n; i++) { ym += y[i]; for (j = 0; j < p; j++) mu[j] += X[i][j]; }
+  ym /= n; for (j = 0; j < p; j++) mu[j] /= n;
+  for (i = 0; i < n; i++) for (j = 0; j < p; j++) { var d = X[i][j] - mu[j]; sd[j] += d * d; }
+  for (j = 0; j < p; j++) sd[j] = Math.sqrt(sd[j] / Math.max(1, n - 1)) || 1;
+  var A = [], b = new Array(p).fill(0);
+  for (j = 0; j < p; j++) A.push(new Array(p).fill(0));
+  for (i = 0; i < n; i++) {
+    var z = new Array(p);
+    for (j = 0; j < p; j++) z[j] = (X[i][j] - mu[j]) / sd[j];
+    var yy = y[i] - ym;
+    for (j = 0; j < p; j++) { b[j] += z[j] * yy; for (k = 0; k <= j; k++) A[j][k] += z[j] * z[k]; }
+  }
+  for (j = 0; j < p; j++) { for (k = 0; k < j; k++) A[k][j] = A[j][k]; A[j][j] += lambda; }
+  // Cholesky
+  var L = []; for (j = 0; j < p; j++) L.push(new Array(p).fill(0));
+  for (j = 0; j < p; j++) {
+    var s = A[j][j]; for (k = 0; k < j; k++) s -= L[j][k] * L[j][k];
+    if (!(s > 1e-12)) return null;
+    L[j][j] = Math.sqrt(s);
+    for (i = j + 1; i < p; i++) { var t = A[i][j]; for (k = 0; k < j; k++) t -= L[i][k] * L[j][k]; L[i][j] = t / L[j][j]; }
+  }
+  var w = new Array(p), v = new Array(p);
+  for (i = 0; i < p; i++) { var t2 = b[i]; for (k = 0; k < i; k++) t2 -= L[i][k] * w[k]; w[i] = t2 / L[i][i]; }
+  for (i = p - 1; i >= 0; i--) { var t3 = w[i]; for (k = i + 1; k < p; k++) t3 -= L[k][i] * v[k]; v[i] = t3 / L[i][i]; }
+  return { beta: v, mu: mu, sd: sd, ym: ym };
+}
+function ridgePredict(m, x) {
+  var s = m.ym; for (var j = 0; j < x.length; j++) s += m.beta[j] * (x[j] - m.mu[j]) / m.sd[j];
+  return s;
+}
+function quantile(sorted, q) {
+  if (!sorted.length) return NaN;
+  var pos = q * (sorted.length - 1), lo = Math.floor(pos), hi = Math.ceil(pos);
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
+}
+
+// ─── HAR-RV: features causales en la vela i (solo velas ≤ i) ───
+var HAR_K = [1, 6, 24, 120];
+function harPrep(c, tfMs) {
+  var n = c.length, r = new Float64Array(n), r2c = new Float64Array(n + 1), vcum = new Float64Array(n + 1), ew = new Float64Array(n), atr = new Float64Array(n);
+  var v = 0, a = 0;
+  for (var i = 0; i < n; i++) {
+    r[i] = i && c[i - 1].c > 0 && c[i].c > 0 ? Math.log(c[i].c / c[i - 1].c) : 0;
+    r2c[i + 1] = r2c[i] + r[i] * r[i];
+    vcum[i + 1] = vcum[i] + (c[i].v > 0 ? c[i].v : 0);
+    v = i <= 1 ? r[i] * r[i] : 0.94 * v + 0.06 * r[i] * r[i]; ew[i] = Math.sqrt(v);
+    var tr = i ? Math.max(c[i].h - c[i].l, Math.abs(c[i].h - c[i - 1].c), Math.abs(c[i].l - c[i - 1].c)) : c[i].h - c[i].l;
+    a = i < 14 ? (a * i + tr) / (i + 1) : (a * 13 + tr) / 14; atr[i] = a;
+  }
+  return { n: n, r: r, r2c: r2c, vcum: vcum, ew: ew, atr: atr, tfMs: tfMs || 36e5, intraday: (tfMs || 36e5) < 864e5 };
+}
+function harX(c, P, i) {
+  if (i < 130) return null;
+  var x = [], k;
+  for (k = 0; k < HAR_K.length; k++) { var K = HAR_K[k]; x.push(Math.log(Math.sqrt((P.r2c[i + 1] - P.r2c[i + 1 - K]) / K) + EPS)); }
+  x.push(Math.log(P.atr[i] / c[i].c + EPS));
+  x.push(Math.log((c[i].h - c[i].l) / c[i].c + EPS));
+  x.push(Math.log(Math.abs(Math.min(P.r[i], 0)) + EPS));                     // caída reciente → más vol (apalancamiento)
+  var v20 = (P.vcum[i] - P.vcum[i - 20]) / 20, v6 = (P.vcum[i + 1] - P.vcum[i - 5]) / 6, v48 = (P.vcum[i + 1] - P.vcum[i - 47]) / 48;
+  x.push(Math.log((c[i].v + EPS) / (v20 + EPS)));
+  x.push(Math.log((v6 + EPS) / (v48 + EPS)));
+  var tNext = c[i].t + P.tfMs, d = new Date(tNext), dow = (d.getUTCDay() + 6) % 7;
+  if (P.intraday) { var hr = d.getUTCHours() + d.getUTCMinutes() / 60; x.push(Math.sin(2 * Math.PI * hr / 24), Math.cos(2 * Math.PI * hr / 24)); }
+  x.push(Math.sin(2 * Math.PI * dow / 7), Math.cos(2 * Math.PI * dow / 7));
+  return x;
+}
+function harY(P, i, h) {
+  if (i + h >= P.n) return NaN;
+  return Math.log(Math.sqrt((P.r2c[i + h + 1] - P.r2c[i + 1]) / h) + EPS);
+}
+
+// Walk-forward purgado por horizonte + pronóstico vivo con bandas conformales.
+// opts: { tfMs, hs:[1,6,24], lambda, minTrain, step }
+function harForecast(c, opts) {
+  opts = opts || {};
+  var n = c ? c.length : 0;
+  if (n < 400) return null;
+  var tfMs = opts.tfMs || 36e5, P = harPrep(c, tfMs), hs = opts.hs || [1, 6, 24], lambda = isNum(opts.lambda) ? opts.lambda : 30;
+  var X = new Array(n), i;
+  for (i = 0; i < n; i++) X[i] = harX(c, P, i);
+  var px = c[n - 1].c, out = { n: n, px: px, tfMs: tfMs, hs: [], at: c[n - 1].t };
+  hs.forEach(function (h) {
+    var rows = []; for (i = 130; i < n; i++) if (X[i]) rows.push(i);
+    if (rows.length < 300) return;
+    var minTrain = opts.minTrain || Math.max(250, Math.floor(rows.length * 0.35)), step = opts.step || Math.max(40, Math.floor(rows.length / 25));
+    var oos = []; // {i, yhat, y, ewb, z}
+    for (var s = rows[0] + minTrain; s <= n - 1 - h; s += step) {
+      var Xt = [], Yt = [], eb = 0, ebn = 0;
+      for (var q = 0; q < rows.length; q++) {
+        var j = rows[q]; if (j > s - h - 1) break;            // purga: la etiqueta termina antes de s
+        var yj = harY(P, j, h); if (!isNum(yj)) continue;
+        Xt.push(X[j]); Yt.push(yj);
+        eb += yj - Math.log(P.ew[j] + EPS); ebn++;
+      }
+      var m = ridgeFit(Xt, Yt, lambda); if (!m) continue;
+      var bias = ebn ? eb / ebn : 0;                            // sesgo del EWMA estimado SOLO con entrenamiento (comparación justa)
+      for (var t = s; t < Math.min(s + step, n - h); t++) {
+        if (!X[t]) continue;
+        var y = harY(P, t, h); if (!isNum(y)) continue;
+        var yh = ridgePredict(m, X[t]), ret = Math.log(c[t + h].c / c[t].c);
+        oos.push({ i: t, yh: yh, y: y, ew: Math.log(P.ew[t] + EPS) + bias, ret: ret, z: Math.abs(ret) / (Math.exp(yh) * Math.sqrt(h)) });
+      }
+    }
+    if (oos.length < 150) return;
+    var ym = 0; oos.forEach(function (o) { ym += o.y; }); ym /= oos.length;
+    var sst = 0, sseH = 0, sseE = 0;
+    oos.forEach(function (o) { sst += (o.y - ym) * (o.y - ym); sseH += (o.y - o.yh) * (o.y - o.yh); sseE += (o.y - o.ew) * (o.y - o.ew); });
+    // cobertura honesta con conformal ADAPTATIVO: para cada punto, cuantiles de |z| de los últimos W residuos ya
+    // realizados (se excluyen los h más recientes, cuyo resultado todavía no se conocía). Medido en la segunda mitad.
+    var W = opts.confW || 500, half = Math.floor(oos.length / 2), cov80 = 0, nB = 0, bB = 0, bR = 0;
+    var zArr = oos.map(function (o) { return o.z; });
+    var absR = oos.map(function (o) { return Math.abs(o.ret); }).sort(function (a, b) { return a - b; }), medMove = quantile(absR, 0.5);
+    function cdfPos(sorted, v) { var lo = 0, hi = sorted.length; while (lo < hi) { var md = (lo + hi) >> 1; if (sorted[md] <= v) lo = md + 1; else hi = md; } return lo / sorted.length; }
+    for (i = Math.max(half, 100 + h); i < oos.length; i += 2) {
+      var e = i - h, win = zArr.slice(Math.max(0, e - W), e).sort(function (a, b) { return a - b; });
+      if (win.length < 100) continue;
+      nB++; if (zArr[i] <= quantile(win, 0.8)) cov80++;
+      // validación de P(movimiento mayor a lo normal) con la misma ventana (Brier contra 0,5)
+      var pB = 1 - cdfPos(win, medMove / (Math.exp(oos[i].yh) * Math.sqrt(h))), yb = Math.abs(oos[i].ret) > medMove ? 1 : 0;
+      bB += (pB - yb) * (pB - yb); bR += (0.5 - yb) * (0.5 - yb);
+    }
+    // cuantiles vivos: los últimos W residuos (todos ya realizados)
+    var zAll = zArr.slice(Math.max(0, zArr.length - W)).sort(function (a, b) { return a - b; });
+    var q50 = quantile(zAll, 0.5), q80 = quantile(zAll, 0.8), q95 = quantile(zAll, 0.95);
+    // quintiles de vol pronosticada → movimiento absoluto medio realizado (¿ordena?)
+    var srt = oos.slice().sort(function (a, b) { return a.yh - b.yh; }), qm = [];
+    for (var qq = 0; qq < 5; qq++) {
+      var a0 = Math.floor(qq * srt.length / 5), a1 = Math.floor((qq + 1) * srt.length / 5), sm = 0;
+      for (var w = a0; w < a1; w++) sm += Math.abs(srt[w].ret);
+      qm.push(sm / Math.max(1, a1 - a0));
+    }
+    // ajuste final con toda la historia con etiqueta y pronóstico de la vela actual
+    var Xf = [], Yf = [];
+    for (var q4 = 0; q4 < rows.length; q4++) { var j4 = rows[q4]; var y4 = harY(P, j4, h); if (isNum(y4)) { Xf.push(X[j4]); Yf.push(y4); } }
+    var mf = ridgeFit(Xf, Yf, lambda), xNow = X[n - 1];
+    if (!mf || !xNow) return;
+    var yNow = ridgePredict(mf, xNow), sigH = Math.exp(yNow) * Math.sqrt(h);
+    var lo2 = 0, hi2 = zAll.length, thrNow = medMove / sigH;
+    while (lo2 < hi2) { var m2 = (lo2 + hi2) >> 1; if (zAll[m2] <= thrNow) lo2 = m2 + 1; else hi2 = m2; }
+    // percentil de la vol pronosticada de hoy contra los pronósticos fuera de muestra
+    var yhs = oos.map(function (o) { return o.yh; }).sort(function (a, b) { return a - b; }), lo3 = 0, hi3 = yhs.length;
+    while (lo3 < hi3) { var m3 = (lo3 + hi3) >> 1; if (yhs[m3] <= yNow) lo3 = m3 + 1; else hi3 = m3; }
+    out.hs.push({
+      h: h, sigH: sigH, sigEw: Math.exp(Math.log(P.ew[n - 1] + EPS)) * Math.sqrt(h),
+      b50: q50 * sigH, b80: q80 * sigH, b95: q95 * sigH,
+      lo80: px * Math.exp(-q80 * sigH), hi80: px * Math.exp(q80 * sigH), lo95: px * Math.exp(-q95 * sigH), hi95: px * Math.exp(q95 * sigH),
+      medMove: medMove, pBig: 1 - lo2 / zAll.length, volPct: lo3 / yhs.length,
+      r2: sst > 0 ? 1 - sseH / sst : NaN, r2Ew: sst > 0 ? 1 - sseE / sst : NaN, cov80: nB ? cov80 / nB : NaN, nOos: oos.length,
+      bssBig: bR > 0 ? 1 - bB / bR : NaN, quint: qm
+    });
+  });
+  return out.hs.length ? out : null;
+}
+
+// ─── Régimen de varias semanas: momentum diario con regla FIJA (al menos 2 de 3 positivos: 24/60/120 días) ───
+var TS_L = [24, 60, 120];
+function tsmomRule(d, cost) {
+  cost = isNum(cost) ? cost : 0.0012;
+  var n = d ? d.length : 0; if (n < 200) return null;
+  var c = d.map(function (k) { return k.c; }), r = new Float64Array(n), i;
+  for (i = 1; i < n; i++) r[i] = Math.log(c[i] / c[i - 1]);
+  function voteAt(t) { var v = 0, det = []; TS_L.forEach(function (L) { var m = t >= L ? Math.log(c[t] / c[t - L]) : NaN; det.push(m); if (m > 0) v++; }); return { v: v, m: det }; }
+  var pos = new Float64Array(n).fill(NaN);
+  for (i = 120; i < n; i++) pos[i] = voteAt(i).v >= 2 ? 1 : 0;
+  var S = [], B = [], sw = 0, inN = 0, prev = 0, lastSwitch = 120;
+  for (i = 121; i < n; i++) {
+    var p = pos[i - 1], ch = Math.abs(p - prev); prev = p; sw += ch;
+    if (ch) lastSwitch = i - 1;
+    S.push(p * r[i] - ch * cost); B.push(r[i]); inN += p;
+  }
+  function st(x) {
+    var m = 0, s2 = 0, k; for (k = 0; k < x.length; k++) m += x[k]; m /= x.length;
+    for (k = 0; k < x.length; k++) s2 += (x[k] - m) * (x[k] - m); var sd = Math.sqrt(s2 / Math.max(1, x.length - 1));
+    var eq = 0, pk = 0, dd = 0; for (k = 0; k < x.length; k++) { eq += x[k]; if (eq > pk) pk = eq; if (eq - pk < dd) dd = eq - pk; }
+    return { ann: m * 365, sharpe: sd > 0 ? m / sd * Math.sqrt(365) : NaN, dd: 1 - Math.exp(dd) };
+  }
+  var hN = Math.floor(S.length / 2), now = voteAt(n - 1);
+  var inNow = now.v >= 2, since = 0;
+  for (i = n - 1; i >= 120; i--) { if ((voteAt(i).v >= 2) !== inNow) break; since++; }
+  return {
+    n: S.length, inNow: inNow, votes: now.v, mom: now.m, sinceDays: since, timeIn: inN / S.length, switchesYr: sw / S.length * 365,
+    rule: st(S), bh: st(B), rule1: st(S.slice(0, hN)), rule2: st(S.slice(hN)), bh1: st(B.slice(0, hN)), bh2: st(B.slice(hN)),
+    from: d[121].t, to: d[n - 1].t
+  };
+}
+
+// ─── Prueba de honestidad de la dirección: walk-forward del nowcast original sobre la serie ───
+// fcAt(i) → pUp ∈ (0,1) o NaN, usando SOLO velas ≤ i. Se evalúa cada h velas (sin solape).
+function dirSkill(c, h, fcAt, opts) {
+  opts = opts || {};
+  var n = c.length, from = opts.from || 300, cost = isNum(opts.cost) ? opts.cost : 0.0024;
+  var ev = [];
+  for (var i = from; i + h < n; i += h) {
+    var p = fcAt(i); if (!isNum(p)) continue;
+    var ret = Math.log(c[i + h].c / c[i].c);
+    ev.push({ i: i, p: p, y: ret > 0 ? 1 : 0, ret: ret });
+  }
+  if (ev.length < 40) return null;
+  // climatología conocida en cada momento: tasa de suba de las evaluaciones previas ya vencidas
+  var up = 0, k = 0, brM = 0, brC = 0, gains = [];
+  ev.forEach(function (e, idx) {
+    var pc = k >= 10 ? up / k : 0.5;
+    var g = (pc - e.y) * (pc - e.y) - (e.p - e.y) * (e.p - e.y);
+    brM += (e.p - e.y) * (e.p - e.y); brC += (pc - e.y) * (pc - e.y); gains.push(g);
+    up += e.y; k++;
+  });
+  // t por bloques de 5 evaluaciones consecutivas (robusto a autocorrelación de errores)
+  var B = 5, bs = [];
+  for (var q = 0; q < gains.length; q += B) { var s = 0, m = 0; for (var w = q; w < Math.min(q + B, gains.length); w++) { s += gains[w]; m++; } bs.push(s / m); }
+  var mb = 0; bs.forEach(function (x) { mb += x; }); mb /= bs.length;
+  var vb = 0; bs.forEach(function (x) { vb += (x - mb) * (x - mb); }); vb /= Math.max(1, bs.length - 1);
+  var tG = vb > 0 ? mb / Math.sqrt(vb / bs.length) : NaN;
+  // AUC
+  var srt = ev.map(function (e) { return [e.p, e.y]; }).sort(function (a, b) { return a[0] - b[0]; }), rs = 0, pos = 0, neg = 0;
+  for (var r = 0; r < srt.length;) { var j = r; while (j + 1 < srt.length && srt[j + 1][0] === srt[r][0]) j++; var rk = (r + j) / 2 + 1; for (var z = r; z <= j; z++) { if (srt[z][1]) { pos++; rs += rk; } else neg++; } r = j + 1; }
+  var auc = pos && neg ? (rs - pos * (pos + 1) / 2) / (pos * neg) : NaN;
+  // llamadas fuertes: acierto y retorno con signo neto de costos
+  var st = ev.filter(function (e) { return e.p >= 0.58 || e.p <= 0.42; }), hit = 0, sr = 0;
+  st.forEach(function (e) { var sd = e.p >= 0.58 ? 1 : -1; if ((sd > 0) === (e.y === 1)) hit++; sr += sd * e.ret - cost; });
+  // calibración por tramos
+  var bins = [[0, 0.42], [0.42, 0.48], [0.48, 0.52], [0.52, 0.58], [0.58, 1.01]].map(function (bb) {
+    var s2 = ev.filter(function (e) { return e.p >= bb[0] && e.p < bb[1]; }), pm = 0, om = 0;
+    s2.forEach(function (e) { pm += e.p; om += e.y; });
+    return { lo: bb[0], hi: bb[1], n: s2.length, pred: s2.length ? pm / s2.length : NaN, obs: s2.length ? om / s2.length : NaN };
+  });
+  var base = up / k;
+  return { h: h, n: ev.length, base: base, brier: brM / ev.length, brierClim: brC / ev.length, bss: brC > 0 ? 1 - brM / brC : NaN, t: tG, auc: auc,
+    strongN: st.length, strongHit: st.length ? hit / st.length : NaN, strongNet: st.length ? sr / st.length : NaN, bins: bins,
+    skill: (brC > 0 && 1 - brM / brC > 0 && tG >= 2 && auc > 0.52) };
+}
+
+// ─── Marcador prospectivo: helpers puros ───
+function trackKey(p) { return [p.src, p.sym, p.mk, p.tf, p.t, p.h].join('|'); }
+function trackResolve(p, closeAtOrAfter) {
+  // closeAtOrAfter(tTarget) → { c, t } de la vela que cierra en p.tEnd (o null si todavía no hay)
+  if (p.res) return false;
+  var k = closeAtOrAfter(p.tEnd); if (!k || !(k.c > 0)) return false;
+  var ret = Math.log(k.c / p.px);
+  p.res = { c: k.c, ret: ret, at: Date.now() };
+  if (p.kind === 'dir') { p.res.y = ret > 0 ? 1 : 0; p.res.ok = p.side ? ((p.side > 0) === (ret > 0)) : null; }
+  if (p.kind === 'range') { p.res.in80 = Math.abs(ret) <= p.b80; p.res.big = Math.abs(ret) > p.medMove; }
+  return true;
+}
+function trackStats(list) {
+  var by = {};
+  list.forEach(function (p) {
+    if (!p.res) return;
+    var key = p.src, s = by[key] || (by[key] = { src: key, kind: p.kind, n: 0, hit: 0, sideN: 0, br: 0, brC: 0, up: 0, ret: 0, in80: 0, bigBr: 0, bigN: 0 });
+    s.n++;
+    if (p.kind === 'dir') {
+      if (p.side) { s.sideN++; if (p.res.ok) s.hit++; s.ret += p.side * p.res.ret; }
+      if (isNum(p.pUp)) { s.br += (p.pUp - p.res.y) * (p.pUp - p.res.y); s.up += p.res.y; }
+    } else if (p.kind === 'range') {
+      if (p.res.in80) s.in80++;
+      if (isNum(p.pBig)) { var yb = p.res.big ? 1 : 0; s.bigBr += (p.pBig - yb) * (p.pBig - yb); s.bigN++; s.brC += (0.5 - yb) * (0.5 - yb); }
+    }
+  });
+  Object.keys(by).forEach(function (k) {
+    var s = by[k];
+    if (s.kind === 'dir') {
+      var base = s.n ? s.up / s.n : NaN, ref = base * (1 - base);
+      s.hitRate = s.sideN ? s.hit / s.sideN : NaN; s.avgRet = s.sideN ? s.ret / s.sideN : NaN;
+      s.brier = s.n ? s.br / s.n : NaN; s.bss = ref > 0 && s.n ? 1 - (s.br / s.n) / ref : NaN; s.base = base;
+    } else {
+      s.cov80 = s.n ? s.in80 / s.n : NaN; s.bssBig = s.brC > 0 ? 1 - s.bigBr / s.brC : NaN;
+    }
+  });
+  return by;
+}
+
+var API = { v: '15.5', ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
+  tsmomRule: tsmomRule, TS_L: TS_L, dirSkill: dirSkill, trackKey: trackKey, trackResolve: trackResolve, trackStats: trackStats };
+root.VSA2 = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ============================================================================
    CAPA DE DATOS · API pública de Binance SPOT y FUTUROS USDT-M (sin clave)
    ============================================================================ */
 (function (root) {
 'use strict';
-var VSA_BUILD = 'v13-desk';
+var VSA_BUILD = 'v15.5';
 if (typeof window !== 'undefined' && window.__vsaDidBoot && window.__vsaBuild !== VSA_BUILD) {
   window.__vsaBuild = VSA_BUILD;
   try { location.reload(); } catch (eR) {}
@@ -6406,7 +6756,11 @@ function sigmoidClip(z) {
   return 1 / (1 + Math.exp(-x));
 }
 
-// Regresión logística online con regularización L2 (estrictamente causal: predice barra t antes de entrenar con su resultado en t+h)
+// Regresión logística online con L2 · v15.5: SIN fuga de etiquetas.
+// La etiqueta de la vela i (¿cierre i+h > cierre i?) recién se conoce en la vela i+h. Antes se entrenaba con ella en el
+// paso i y la predicción de la vela i+1 ya «sabía» 5 de los 6 cierres que iba a pronosticar: el BSS mostrado salía inflado.
+// Ahora cada muestra espera h velas en una cola antes de entrenar, y la evaluación fuera de muestra usa una predicción de
+// cada h (sin solape) contra la climatología conocida en ese momento.
 function forecastAdaptiveOnline(an, horizon) {
   var h = horizon || 6;
   if (!an || !an.c || !an.feats || an.n < 90) return null;
@@ -6414,65 +6768,58 @@ function forecastAdaptiveOnline(an, horizon) {
   var cKey = an.n + '|' + (last ? last.t : 0) + '|' + h;
   if (an._adpCache && an._adpCache[cKey]) return an._adpCache[cKey];
 
-  var dim = 7;
-  var w = [0, 0, 0, 0, 0, 0, 0];
-  var lr = 0.045, l2 = 0.08;
-  var startIdx = Math.max(an.start || 40, an.n - 260);
-  var endTrain = an.n - 1 - h;
-  var warmup = Math.min(35, Math.floor((endTrain - startIdx) * 0.35));
-
-  var oosN = 0, oosBrier = 0, oosY = 0, strongN = 0, strongHit = 0;
-  for (var i = startIdx; i <= endTrain; i++) {
-    var x = extractCausalFeatureVec(an, i);
-    if (!x || !(an.c[i].c > 0) || !(an.c[i + h].c > 0)) continue;
-    var z = 0, j;
-    for (j = 0; j < dim; j++) z += w[j] * x[j];
-    var p = sigmoidClip(z);
-    var y = an.c[i + h].c > an.c[i].c ? 1 : 0;
-
-    // Evaluar OOS ESTRICTAMENTE ANTES de actualizar pesos con el resultado y
-    if (i - startIdx >= warmup) {
-      oosN++;
-      oosY += y;
-      oosBrier += (p - y) * (p - y);
-      if (p >= 0.56 || p <= 0.44) {
-        strongN++;
-        if ((p >= 0.56 && y === 1) || (p <= 0.44 && y === 0)) strongHit++;
+  var dim = 7, w = [0, 0, 0, 0, 0, 0, 0], lr = 0.045, l2 = 0.08, j;
+  var lastI = an.n - 1;
+  var startIdx = Math.max(an.start || 40, an.n - 900);
+  var warmup = Math.min(120, Math.floor((lastI - startIdx) * 0.3));
+  var queue = [], oosN = 0, oosBrier = 0, oosClim = 0, strongN = 0, strongHit = 0, upKnown = 0, nKnown = 0, gains = [];
+  for (var i = startIdx; i <= lastI; i++) {
+    // 1) Etiquetas que vencen en la vela i: recién ahora se evalúan y se usan para entrenar
+    while (queue.length && queue[0].i + h <= i) {
+      var q = queue.shift();
+      if (!(an.c[q.i + h].c > 0) || !(an.c[q.i].c > 0)) continue;
+      var yq = an.c[q.i + h].c > an.c[q.i].c ? 1 : 0;
+      if (q.ev) {
+        var pc = nKnown >= 10 ? upKnown / nKnown : 0.5, gm = (q.p - yq) * (q.p - yq), gc = (pc - yq) * (pc - yq);
+        oosN++; oosBrier += gm; oosClim += gc; gains.push(gc - gm);
+        if (q.p >= 0.56 || q.p <= 0.44) { strongN++; if ((q.p >= 0.56) === (yq === 1)) strongHit++; }
       }
+      upKnown += yq; nKnown++;
+      var zq = 0; for (j = 0; j < dim; j++) zq += w[j] * q.x[j];
+      var err = sigmoidClip(zq) - yq;
+      for (j = 0; j < dim; j++) { var pen = j === 0 ? 0.02 : l2; w[j] -= lr * (err * q.x[j] + pen * w[j]); }
     }
-    // Actualización SGD con decaimiento L2
-    var err = p - y;
-    for (j = 0; j < dim; j++) {
-      var pen = j === 0 ? 0.02 : l2;
-      w[j] -= lr * (err * x[j] + pen * w[j]);
-    }
+    // 2) Predicción en la vela i con los pesos de hoy (solo información ≤ i)
+    var x = extractCausalFeatureVec(an, i);
+    if (!x) continue;
+    var z = 0; for (j = 0; j < dim; j++) z += w[j] * x[j];
+    var p = sigmoidClip(z);
+    if (i + h <= lastI) queue.push({ i: i, x: x, p: p, ev: (i - startIdx >= warmup) && ((i - startIdx) % h === 0) });
   }
-
-  var xNow = extractCausalFeatureVec(an, an.n - 1);
-  if (!xNow || oosN < 15) return null;
-  var zNow = 0;
-  for (var k = 0; k < dim; k++) zNow += w[k] * xNow[k];
+  var xNow = extractCausalFeatureVec(an, lastI);
+  if (!xNow || oosN < 20) return null;
+  var zNow = 0, k;
+  for (k = 0; k < dim; k++) zNow += w[k] * xNow[k];
   var pRaw = sigmoidClip(zNow);
-
-  var brier = oosBrier / oosN;
-  var baseRate = oosY / oosN;
-  var bRef = Math.max(0.05, baseRate * (1 - baseRate));
-  var bss = 1 - (brier / bRef);
-
-  // Shrinkage honesto: si el modelo NO superó la climatología OOS en esta moneda, atenúa la probabilidad hacia 50%
-  var reliability = bss > 0.01 ? Math.min(1.0, 0.45 + bss * 6.0) : 0.25;
-  var pUp = 0.5 + (pRaw - 0.5) * reliability;
+  var brier = oosBrier / oosN, bRef = oosClim / oosN, bss = bRef > 0 ? 1 - brier / bRef : NaN;
+  var gm2 = 0; gains.forEach(function (g) { gm2 += g; }); gm2 /= gains.length;
+  var gv = 0; gains.forEach(function (g) { gv += (g - gm2) * (g - gm2); }); gv /= Math.max(1, gains.length - 1);
+  var tB = gv > 0 ? gm2 / Math.sqrt(gv / gains.length) : NaN;
+  var reliable = bss > 0.01 && oosN >= 25 && tB >= 1.65;
+  // Si no superó a la climatología fuera de muestra con significancia, la probabilidad se encoge fuerte hacia la tasa base
+  var baseNow = nKnown ? upKnown / nKnown : 0.5;
+  var reliability = reliable ? Math.min(1.0, 0.45 + bss * 6.0) : 0.15;
+  var pUp = baseNow + (pRaw - baseNow) * reliability;
   var names = ['Sesgo base', 'Tendencia EMA', 'Flujo CVD', 'Reversión VWAP', 'Canal Donchian', 'Cierre×Vol', 'Z-Retorno'];
   var contrib = [];
   for (k = 1; k < dim; k++) contrib.push({ name: names[k], val: w[k] * xNow[k], w: w[k] });
   contrib.sort(function (a, b) { return Math.abs(b.val) - Math.abs(a.val); });
-
   var out = {
-    h: h, pRaw: pRaw, pUp: pUp, pDn: 1 - pUp,
-    oosN: oosN, brier: brier, brierRef: bRef, bss: bss,
+    h: h, pRaw: pRaw, pUp: pUp, pDn: 1 - pUp, base: baseNow,
+    oosN: oosN, brier: brier, brierRef: bRef, bss: bss, t: tB,
     strongN: strongN, strongHit: strongN ? strongHit / strongN : NaN,
     topDrivers: contrib.slice(0, 3),
-    reliable: bss > 0.01 && oosN >= 25
+    reliable: reliable
   };
   an._adpCache = an._adpCache || {};
   an._adpCache[cKey] = out;
@@ -6491,17 +6838,17 @@ function renderAdaptiveForecastStrip() {
   div.className = 'adp-strip';
   var pUpPct = Math.round(adp.pUp * 100), pDnPct = 100 - pUpPct;
   var bssPct = adp.bss * 100;
-  var call = !adp.reliable ? 'CAUTELA (sin ventaja OOS reciente)'
+  var call = !adp.reliable ? 'SIN VENTAJA MEDIDA (tasa base ' + Math.round(adp.base * 100) + ' %)'
     : pUpPct >= 56 ? 'SESGO ALCISTA ADAPTATIVO (' + pUpPct + '% ↑)'
     : pDnPct >= 56 ? 'SESGO BAJISTA ADAPTATIVO (' + pDnPct + '% ↓)'
     : 'NEUTRO (' + pUpPct + '% ↑ / ' + pDnPct + '% ↓)';
   var cls = !adp.reliable ? 'warn' : pUpPct >= 56 ? 'bull' : pDnPct >= 56 ? 'bear' : 'mut';
   var drvTxt = adp.topDrivers.map(function (d) { return d.name + ' (' + (d.val >= 0 ? '+' : '') + fnum(d.val, 2) + ')'; }).join(' · ');
   div.innerHTML = '<div class="adp-head"><b>🧠 Aprendizaje Causal Adaptativo (h=6v · OOS n=' + adp.oosN + ')</b><span class="chip ' + cls + '">' + esc(call) + '</span></div>' +
-    '<div class="card-sub">Aprende pesos propios para <b>' + esc(S.sym || S.set.sym || '') + ' ' + esc(tf.toUpperCase()) + '</b> sin mirar el futuro. Si el Brier Skill OOS es ≤ 0%, frena la confianza hacia 50% para evitar señales falsas.</div>' +
+    '<div class="card-sub">Aprende pesos propios para <b>' + esc(S.sym || S.set.sym || '') + ' ' + esc(tf.toUpperCase()) + '</b>. v15.5: cada vela espera ' + adp.h + ' velas a que venza su resultado antes de entrenar (la versión anterior entrenaba con el futuro y mostraba una ventaja que no existía). Si no le gana a la climatología fuera de muestra con t ≥ 1,65, la probabilidad se queda cerca de la tasa base.</div>' +
     '<div class="adp-grid">' +
     '<div class="adp-box"><span class="k">Prob. Suba / Baja (6v)</span><span class="v"><span class="c-bull">' + pUpPct + '% ↑</span> / <span class="c-bear">' + pDnPct + '% ↓</span></span></div>' +
-    '<div class="adp-box"><span class="k">Brier Skill OOS (BSS)</span><span class="v ' + (bssPct > 1 ? 'c-bull' : 'c-warn') + '">' + fsig(bssPct, 2) + ' %</span></div>' +
+    '<div class="adp-box"><span class="k">Brier Skill OOS (BSS)</span><span class="v ' + (adp.reliable ? 'c-bull' : 'c-warn') + '">' + fsig(bssPct, 2) + ' %' + (isNum(adp.t) ? ' · t ' + fsig(adp.t, 2) : '') + '</span></div>' +
     '<div class="adp-box"><span class="k">Acierto OOS sesgo fuerte</span><span class="v">' + (isNum(adp.strongHit) ? fnum(adp.strongHit * 100, 1) + '% (n=' + adp.strongN + ')' : '—') + '</span></div>' +
     '</div><div class="card-sub" style="margin-top:6px"><b>Factores dominantes hoy:</b> ' + esc(drvTxt) + '</div>';
   el.appendChild(div);
@@ -6644,6 +6991,7 @@ renderIgnition = function () {
     '<div class="ig-side' + (d.sellScore >= 75 ? ' hot-sell' : '') + '"><div style="display:flex;justify-content:space-between;font-size:12px"><b>📉 Bajada Inminente (VENTA)</b><b class="c-bear">' + d.sellScore + '/100 (' + d.sellCnt + '/7)</b></div>' +
     '<div class="ig-bar"><div class="ig-fill" style="width:' + d.sellScore + '%;background:#ef4444"></div></div></div>' +
     '</div>' + trigHtml +
+    (typeof a2IgnitionNote === 'function' ? a2IgnitionNote(d, tf) : '') +
     '<div class="card-sub" style="margin:8px 0 4px">Detalle de los 7 pilares (' + (domBuy ? 'lado COMPRA dominante' : 'lado VENTA dominante') + '):</div>' +
     '<div class="ig-pillars">' + activeList.map(function (p) {
       var pCls = p.ok ? (domBuy ? ' on' : ' on-sell') : '';
@@ -6665,8 +7013,9 @@ renderIgnition = function () {
       var sc = up ? d.buyScore : d.sellScore;
       var pl = up ? d.buyPlan : d.sellPlan;
       var pList = (up ? d.buyP : d.sellP).filter(function (p) { return p.ok; }).map(function (p) { return p.name; }).join(', ');
-      var title = up ? ('🚀 ANTICIPACIÓN COMPRA · ' + sc + '/100') : ('🔻 ANTICIPACIÓN VENTA · ' + sc + '/100');
+      var title = up ? ('🚀 ANTICIPACIÓN COMPRA · ' + sc + '/100 · sin validar') : ('🔻 ANTICIPACIÓN VENTA · ' + sc + '/100 · sin validar');
       var msg = title + ' · ' + (S.sym || S.set.sym) + ' ' + tf.toUpperCase() +
+        '\nHeurística de puntos fijos, nunca medida fuera de muestra: su acierto real se lleva en Anticipo v2 › Marcador en vivo.' +
         '\nPilares activos: ' + pList +
         (pl ? ('\nGatillo: ' + fpx(pl.trig) + ' · SL: ' + fpx(pl.sl) + ' · 1R/BE: ' + fpx(pl.tp1) + ' · Obj 2R: ' + fpx(pl.tp2)) : '');
       if (typeof fireLoudAlarm === 'function') fireLoudAlarm({ up: up, sym: S.sym || S.set.sym, tf: tf, title: title, body: msg });
@@ -9294,7 +9643,7 @@ function applyCal(an, fc) {
     var fit = cal.fits[idx];
     h.pRaw = h.pUp;
     if (!fit || !fit.ok) return;
-    if (fit.brier1 > fit.brier0 + 0.004) return;
+    if (!(fit.brier1 < fit.brier0)) return; // v15.5: solo si mejora el Brier en el tramo fuera de muestra
     var logit = Math.max(-6, Math.min(6, h.z)) * 1.15;
     var eta = fit.a + fit.b * logit;
     if (eta > 8) eta = 8; else if (eta < -8) eta = -8;
@@ -9308,7 +9657,7 @@ function applyCal(an, fc) {
   else { fc.call = 'EQUILIBRIO'; fc.callCls = 'mut'; }
   var fit6 = cal.fits[2];
   var applied = !!(fit6.ok && h6pApplied(fc.horizons[2]));
-  fc.cal = { n: fit6.n, a: fit6.a, b: fit6.b, ok: !!fit6.ok, applied: applied, up: fit6.up, brier0: fit6.brier0, brier1: fit6.brier1, quote: binQuote(cal.z6, cal.y6, fc.horizons[2].pRaw) };
+  fc.cal = { n: fit6.n, nTest: fit6.nTest || 0, a: fit6.a, b: fit6.b, ok: !!fit6.ok, applied: applied, up: fit6.up, brier0: fit6.brier0, brier1: fit6.brier1, quote: binQuote(cal.z6, cal.y6, fc.horizons[2].pRaw) };
   return fc;
 }
 function h6pApplied(h) { return h && h.pRaw != null && Math.abs(h.pUp - h.pRaw) > 1e-6; }
@@ -9443,8 +9792,10 @@ function renderAnticipo() {
       : (fc.cal.b < 0.85 ? ' El modelo venía demasiado seguro: la pendiente de calibración es ' + fnum(fc.cal.b, 2) + ' y el número de la tabla ya está corregido.'
       : (fc.cal.b > 1.12 ? ' En esta serie el modelo se quedaba corto: pendiente ' + fnum(fc.cal.b, 2) + '. El número de la tabla ya está corregido.'
       : ' Pendiente ' + fnum(fc.cal.b, 2) + '. El número de la tabla ya está corregido.'));
-    calHtml = '<div class="fc-cal">Medido vela por vela, sin mirar el futuro, sobre <b>' + fc.cal.n + '</b> cierres de ' + esc(T.label) + '.' + qTxt + slope + ' El cono no se toca: es la volatilidad, no la probabilidad.</div>';
+    var oosTxt = fc.cal.nTest ? ' La corrección se ajustó con el 70 % más viejo y se probó en los <b>' + fc.cal.nTest + '</b> cierres más recientes: Brier ' + fnum(fc.cal.brier0, 4) + ' sin corregir contra ' + fnum(fc.cal.brier1, 4) + ' corregido.' : '';
+    calHtml = '<div class="fc-cal">Medido vela por vela, sin mirar el futuro, sobre <b>' + fc.cal.n + '</b> cierres de ' + esc(T.label) + '.' + qTxt + oosTxt + slope + ' Calibrar no crea ventaja: solo acerca el número a lo que pasó. El cono no se toca: es la volatilidad, no la probabilidad.</div>';
   } else calHtml = '<div class="fc-cal">Todavía no hay muestra para calibrar esta temporalidad (hacen falta unas 160 velas con desenlace). El porcentaje es el modelo crudo, encogido de fábrica.</div>';
+  var skillHtml = typeof a2SkillBanner === 'function' ? a2SkillBanner(tf, an) : '';
   var clock = agreementClock();
   var clockCells = clock.rows.map(function (r) {
     if (r.empty) return '<div class="fc-ck"><span>' + esc(r.label) + '</span><b class="c-mut">…</b><i>sin historia</i></div>';
@@ -9484,8 +9835,8 @@ function renderAnticipo() {
     return list.map(function (m) { return '<div class="fc-mag"><b>' + esc(m.name) + '</b><span>' + fpx(m.px) + '</span><i>' + fsig(m.atr, 2) + ' ATR</i></div>'; }).join('');
   }
   var drift = isNum(fc.slope) ? fsig(fc.slope * 100, 3) + ' %/vela' : '—';
-  el.innerHTML = head +
-    '<div class="fc-top"><div class="fc-call"><div class="fc-kicker">Lectura a 6 velas · ' + esc(T.label) + '</div><div class="fc-title ' + (fc.callCls === 'bull' ? 'c-bull' : fc.callCls === 'bear' ? 'c-bear' : 'c-mut') + '">' + esc(fc.call) + '</div><div class="fc-narr">' + esc(narr) + '</div></div>' +
+  el.innerHTML = head + skillHtml +
+    '<div class="fc-top"><div class="fc-call"><div class="fc-kicker">Lectura de factores a 6 velas · ' + esc(T.label) + '</div><div class="fc-title ' + (fc.callCls === 'bull' ? 'c-bull' : fc.callCls === 'bear' ? 'c-bear' : 'c-mut') + '">' + esc(fc.call) + (typeof a2NoSkill === 'function' && a2NoSkill(tf) ? ' <span class="chip warn" style="font-size:.68rem;vertical-align:middle;letter-spacing:0">sin ventaja medida</span>' : '') + '</div><div class="fc-narr">' + esc(narr) + '</div></div>' +
     '<div class="fc-meter"><span>Acuerdo</span><b class="' + (fc.callCls === 'bull' ? 'c-bull' : fc.callCls === 'bear' ? 'c-bear' : '') + '">' + Math.round(fc.agree * 100) + '</b><i>' + fc.voteN + ' factores</i></div></div>' +
     hz + calHtml + clockHtml +
     '<div class="fc-fac">' +
@@ -9497,9 +9848,9 @@ function renderAnticipo() {
     '<div class="fc-trig"><span class="c-bull">Arriba</span> cierre sobre <b>' + (fc.upLvl ? fpx(fc.upLvl) : '—') + '</b><div class="s">aceptación: el cono deja de ser simétrico</div></div>' +
     '<div class="fc-trig"><span class="c-bear">Abajo</span> cierre bajo <b>' + (fc.dnLvl ? fpx(fc.dnLvl) : '—') + '</b><div class="s">el sesgo actual queda invalidado si era alcista</div></div></div>' +
     '<div><div class="fc-h">Imanes más cercanos</div><div class="fc-h2">Arriba</div>' + magRows(upM, 'Sin imán cercano arriba.') + '<div class="fc-h2">Abajo</div>' + magRows(dnM, 'Sin imán cercano abajo.') + '</div></div>' +
-    '<div class="note">El porcentaje ya pasó por la historia de este par: si un 60 % solo acertaba el 52 %, ahora dice 52 %. El centro del cono sigue siendo un sesgo chico (Kalman + flujo + régimen) y la banda es la volatilidad EWMA (λ 0,94), no un rango prometido. Techo práctico: cerca del 70 % cuando todo coincide. En el gráfico, capa «Pronóstico», con el precio al borde derecho. La alarma de montaje (bobina, spring, upthrust) se prende en Alertas y no reemplaza a una regla con respaldo.</div>';
+    '<div class="note">Los pesos de los factores son fijos (no salen de un ajuste). Medido fuera de muestra sobre 45 pares de Binance spot (1h, 4h y 1d, hasta 8 años), este nowcast no le gana a la tasa base: Brier Skill entre −1 % y −2,5 % y AUC ≈ 0,50. Por eso arriba se muestra su prueba en esta serie y el número queda como lectura descriptiva. La banda es la volatilidad EWMA (λ 0,94); el rango con cobertura medida está en «Anticipo v2». En el gráfico, capa «Pronóstico», con el precio al borde derecho. La alarma de montaje (bobina, spring, upthrust) se prende en Alertas y no reemplaza a una regla con respaldo.</div>';
 }
-function renderRadar() { if (typeof renderQuickRead === 'function') renderQuickRead(); if (typeof renderIgnition === 'function') renderIgnition(); if (typeof renderSessionsCard === 'function') renderSessionsCard(); renderAnticipo(); if (typeof renderAdaptiveForecastStrip === 'function') renderAdaptiveForecastStrip(); renderVerdict(); renderMicro(); if (typeof renderMacroPro === 'function') renderMacroPro(); renderForming(); renderPlan(); renderMtf(); if (typeof updateStickyQuote === 'function') updateStickyQuote(); }
+function renderRadar() { if (typeof renderQuickRead === 'function') renderQuickRead(); if (typeof renderIgnition === 'function') renderIgnition(); if (typeof renderSessionsCard === 'function') renderSessionsCard(); if (typeof renderAnticipo2 === 'function') { try { renderAnticipo2(); } catch (eA2) { if (window.console) console.warn('Anticipo v2', eA2); } } renderAnticipo(); if (typeof renderAdaptiveForecastStrip === 'function') renderAdaptiveForecastStrip(); renderVerdict(); renderMicro(); if (typeof renderMacroPro === 'function') renderMacroPro(); renderForming(); renderPlan(); renderMtf(); if (typeof updateStickyQuote === 'function') updateStickyQuote(); }
 function renderVerdict() {
   var el = $('#cVerdict'), vd = currentVerdict();
   var haveAn = V.TF.filter(function (t) { return S.an[t.id]; }).length, readyEv = V.TF.filter(function (t) { return S.an[t.id] && S.ev[t.id]; }).length;
@@ -11431,6 +11782,285 @@ function v8init() {
   if (foot && foot.textContent.indexOf('Ctrl+K') < 0) foot.insertAdjacentHTML('beforeend', ' · Atajos: Ctrl+K, 1–5, [ ], /, F, R.');
   setInterval(function () { paintHeat(); }, 20000);
 }
+
+// ============================================================================
+// v15.5 · ANTICIPO v2 — lo que sí se anticipa, medido en el par que estás mirando
+//   1) Tamaño del próximo movimiento (HAR-RV walk-forward + bandas conformales)
+//   2) Régimen de varias semanas (momentum diario, regla fija 2 de 3: 24/60/120 días) en BTC y en el par
+//   3) Prueba de honestidad de la dirección (el nowcast de la tarjeta «Anticipo» corrido vela por vela)
+//   4) Marcador en vivo: cada pronóstico queda guardado y se puntúa cuando vence (validación prospectiva real)
+// Todo con datos en vivo de la API pública de Binance. Nada de carga manual.
+// ============================================================================
+var V2 = window.VSA2;
+var A2_TRK_KEY = 'vsa_v155_track', A2_TRK_MAX = 4000;
+S.a2 = { har: {}, skill: {}, ts: {}, btc: null, busy: {}, q: [], qBusy: false };
+S.trk = { list: [], keys: {} };
+(function a2LoadTrk() {
+  var l = LS.get(A2_TRK_KEY, []);
+  if (!Array.isArray(l)) l = [];
+  S.trk.list = l.filter(function (p) { return p && p.src && p.sym && isNum(p.t); });
+  S.trk.list.forEach(function (p) { S.trk.keys[V2.trackKey(p)] = 1; });
+})();
+function a2SaveTrk() {
+  var L = S.trk.list;
+  if (L.length > A2_TRK_MAX) {
+    var res = L.filter(function (p) { return p.res; }), pen = L.filter(function (p) { return !p.res; });
+    res = res.slice(res.length - Math.max(0, A2_TRK_MAX - pen.length));
+    S.trk.list = L = res.concat(pen).sort(function (a, b) { return a.t - b.t; });
+    S.trk.keys = {}; L.forEach(function (p) { S.trk.keys[V2.trackKey(p)] = 1; });
+  }
+  if (!LS.set(A2_TRK_KEY, L)) { S.trk.list = L.slice(-Math.floor(A2_TRK_MAX / 2)); LS.set(A2_TRK_KEY, S.trk.list); }
+}
+// Registra un pronóstico SOLO si la última vela cerrada es la vigente (no se registran lecturas viejas)
+function a2Log(p) {
+  if (!V2 || S.demo || !p || !p.sym || !isNum(p.t) || !(p.px > 0)) return;
+  var T = V.TFMAP[p.tf]; if (!T) return;
+  if (D.now() - (p.t + T.ms) > T.ms * 1.05) return;
+  p.tfMs = T.ms; p.tEnd = p.t + (p.h + 1) * T.ms - 1; p.at = Date.now();
+  var k = V2.trackKey(p); if (S.trk.keys[k]) return;
+  S.trk.keys[k] = 1; S.trk.list.push(p); a2SaveTrk();
+}
+function a2FindClose(rows, p) {
+  var t0 = p.t + p.h * p.tfMs, nowS = D.now();
+  for (var i = rows.length - 1; i >= 0; i--) { var k = rows[i]; if (k.t === t0) return k.T < nowS ? k : null; if (k.t < t0) break; }
+  return null;
+}
+function a2ResolveAll() {
+  if (!V2 || !S.trk.list.length) return;
+  var nowS = D.now(), changed = false, groups = {};
+  S.trk.list.forEach(function (p) {
+    if (p.res || p.tEnd > nowS - 2500) return;
+    var loc = p.sym === S.sym && p.mk === mk() && S.data[p.tf] && S.data[p.tf].closed;
+    if (loc && V2.trackResolve(p, function () { return a2FindClose(S.data[p.tf].closed, p); })) { changed = true; return; }
+    var gk = p.mk + '|' + p.sym + '|' + p.tf;
+    if (!groups[gk] || p.t < groups[gk].t0) groups[gk] = { mk: p.mk, sym: p.sym, tf: p.tf, t0: p.t };
+    // vencidos hace más de 60 días sin poder resolverse: se descartan del marcador
+    if (nowS - p.tEnd > 60 * 864e5) { p.res = { void: true }; changed = true; }
+  });
+  var keys = Object.keys(groups).slice(0, 4);
+  if (!keys.length) { if (changed) { a2SaveTrk(); render('radar'); } return; }
+  D.pool(keys, 2, function (gk) {
+    var g = groups[gk];
+    return D.klines(g.mk, g.sym, g.tf, 1000, null, g.t0).then(function (rows) {
+      S.trk.list.forEach(function (p) {
+        if (p.res || p.mk !== g.mk || p.sym !== g.sym || p.tf !== g.tf) return;
+        if (V2.trackResolve(p, function () { return a2FindClose(rows, p); })) changed = true;
+      });
+    }, function () {});
+  }).then(function () { if (changed) { a2SaveTrk(); render('radar'); } }, function () {});
+}
+
+// ─── cómputo diferido (no bloquea la interfaz) ───
+function a2Queue(job) { S.a2.q.push(job); if (!S.a2.qBusy) { S.a2.qBusy = true; setTimeout(a2Step, 30); } }
+function a2Step() {
+  var job = S.a2.q.shift();
+  if (!job) { S.a2.qBusy = false; render('radar'); return; }
+  try { job(); } catch (e) { if (window.console) console.warn('Anticipo v2', e); }
+  setTimeout(a2Step, 20);
+}
+function a2Har(tf) {
+  var an = S.an[tf], st = S.data[tf]; if (!an || !st || !V2) return null;
+  var key = (S.sym || '') + '|' + an.key, c = S.a2.har[tf];
+  if (c && c.key === key) return c.v;
+  if (!S.a2.busy['har|' + key]) {
+    S.a2.busy['har|' + key] = 1;
+    a2Queue(function () { var v = null; try { v = V2.harForecast(st.closed, { tfMs: V.TFMAP[tf].ms, hs: [1, 6, 24] }); } catch (e) { v = null; } S.a2.har[tf] = { key: key, v: v }; });
+  }
+  return c ? c.v : undefined;
+}
+function a2Skill(tf) {
+  var an = S.an[tf]; if (!an || !V2) return null;
+  var htfId = V.htfFor(tf, S.set.regimeHtf), htf = S.data[htfId] && S.data[htfId].closed, key = (S.sym || '') + '|' + an.key + '|' + (htf && htf.length ? htf[htf.length - 1].t : 0);
+  var c = S.a2.skill[tf];
+  if (c && c.key === key) return c.v;
+  if (!S.a2.busy['sk|' + key]) {
+    S.a2.busy['sk|' + key] = 1;
+    a2Queue(function () {
+      var reg = htf && htf.length > 60 && htfId !== tf ? V.htfRegimeSeries(an.c, htf) : null, v = null;
+      try {
+        v = V2.dirSkill(an.c, 6, function (i) {
+          var fc = V.forecastNow(an, { i: i, htfDir: reg ? reg.dir[i] : 0 });
+          return fc && fc.horizons && fc.horizons[2] ? fc.horizons[2].pUp : NaN;
+        }, { from: Math.max(300, an.start + 60), cost: costRT() });
+      } catch (e) { v = null; }
+      S.a2.skill[tf] = { key: key, v: v };
+    });
+  }
+  return c ? c.v : undefined;
+}
+function a2Ts() {
+  var out = { coin: undefined, btc: undefined }, d1 = S.data['1d'];
+  if (d1 && d1.closed && d1.closed.length && S.an['1d']) {
+    var key = (S.sym || '') + '|' + S.an['1d'].key, c = S.a2.ts.coin;
+    if (c && c.key === key) out.coin = c.v;
+    else { try { out.coin = V2.tsmomRule(d1.closed, costSide()); } catch (e) { out.coin = null; } S.a2.ts.coin = { key: key, v: out.coin }; }
+  }
+  if (S.sym === 'BTCUSDT' && out.coin !== undefined) { out.btc = out.coin; return out; }
+  var b = S.a2.btc, m = mk();
+  if (b && b.mk === m && Date.now() - b.at < 6 * 36e5) out.btc = b.v;
+  else if (!S.a2.busy['btc|' + m] && !S.demo) {
+    S.a2.busy['btc|' + m] = 1;
+    D.history(m, 'BTCUSDT', '1d', Math.max(1500, S.set.hist || 3000)).then(function (rows) {
+      var sp = D.split(rows, D.now()), v = null;
+      try { v = V2.tsmomRule(sp.closed, costSide()); } catch (e) { v = null; }
+      S.a2.btc = { mk: m, at: Date.now(), v: v }; S.a2.busy['btc|' + m] = 0; render('radar');
+    }, function () { S.a2.busy['btc|' + m] = 0; });
+    if (b && b.mk === m) out.btc = b.v;
+  }
+  return out;
+}
+function a2NoSkill(tf) { var s = S.a2.skill[tf]; return !!(s && s.v && !s.v.skill); }
+
+// ─── textos ───
+function a2Pct(x, d) { return isNum(x) ? fnum(x * 100, d == null ? 1 : d) + ' %' : '—'; }
+function a2Hz(h, tf) {
+  var hrs = h * V.TFMAP[tf].ms / 36e5;
+  return h + (h === 1 ? ' vela' : ' velas') + ' (' + (hrs < 24 ? fnum(hrs, hrs < 10 && hrs % 1 ? 1 : 0) + ' h' : fnum(hrs / 24, hrs % 24 ? 1 : 0) + ' d') + ')';
+}
+function a2HarOk(x) { return x && isNum(x.r2) && x.r2 > 0.02 && x.r2 > x.r2Ew; }
+function a2SkillBanner(tf, an) {
+  if (S.demo || !V2) return '';
+  var sk = a2Skill(tf), T = V.TFMAP[tf];
+  if (sk === undefined) return '<div class="a2-ban mut">Midiendo si este nowcast acierta la dirección en ' + esc(S.sym || '') + ' ' + esc(T.label) + ' (vela por vela, sin mirar el futuro)…</div>';
+  if (!sk) return '<div class="a2-ban mut">Historia corta para medir la habilidad direccional en esta temporalidad.</div>';
+  if (sk.skill) return '<div class="a2-ban ok">✅ <b>Con ventaja medida en ' + esc(S.sym) + ' ' + esc(T.label) + '</b>: Brier Skill ' + fsig(sk.bss * 100, 2) + ' % (t ' + fsig(sk.t, 2) + '), AUC ' + fnum(sk.auc, 3) + ' sobre ' + sk.n + ' pronósticos sin solape. Puede dejar de funcionar: seguilo en el marcador en vivo.</div>';
+  return '<div class="a2-ban warn">⚠️ <b>Sin ventaja direccional medida en ' + esc(S.sym) + ' ' + esc(T.label) + '.</b> Corrido vela por vela sin mirar el futuro (' + sk.n + ' pronósticos sin solape): Brier Skill ' + fsig(sk.bss * 100, 2) + ' % (t ' + fsig(sk.t, 2) + '), AUC ' + fnum(sk.auc, 3) + '. El porcentaje de abajo es una lectura de factores, no una probabilidad confiable. Probabilidad honesta de cierre más arriba en 6 velas: la tasa base, <b>' + Math.round(sk.base * 100) + ' %</b>.</div>';
+}
+function a2IgnitionNote(d, tf) {
+  var st = V2 ? V2.trackStats(S.trk.list.filter(function (p) { return p.src === 'pilares' && p.tf === tf; })).pilares : null;
+  var an = S.an[tf];
+  if (d && d.side && an && !S.demo) {
+    var L = an.c[an.n - 1];
+    a2Log({ src: 'pilares', kind: 'dir', sym: S.sym, mk: mk(), tf: tf, t: L.t, h: 6, px: L.c, side: d.side, pUp: NaN, score: d.side > 0 ? d.buyScore : d.sellScore });
+  }
+  var sc = st && st.sideN ? ' Marcador en vivo de esta temporalidad: <b>' + st.sideN + '</b> alarmas vencidas, acierto <b>' + a2Pct(st.hitRate) + '</b>, retorno medio con signo <b>' + fsig(st.avgRet * 1e4, 0) + ' pb</b>.' : ' El marcador en vivo empieza a puntuar las alarmas a medida que vencen (6 velas).';
+  return '<div class="a2-ban warn" style="margin:8px 0 2px">Puntaje heurístico <b>sin validar</b>: los puntos de cada pilar son fijos y el heatmap de liquidaciones es una estimación, no un dato. No hay historia para medirlo hacia atrás, así que se mide hacia adelante.' + sc + '</div>';
+}
+
+// ─── tarjeta ───
+function renderAnticipo2() {
+  var el = $('#cAnticipo2'); if (!el) return;
+  var tf = S.set.tf, T = V.TFMAP[tf], an = S.an[tf];
+  var head = '<div class="card-head"><div class="card-title">🎯 Anticipo v2 · lo que sí se anticipa</div><span class="card-sub">' + esc(S.sym || S.set.sym || '') + ' · ' + esc(T ? T.label : tf) + ' · medido en este par</span></div>';
+  if (!V2) { el.innerHTML = head + '<div class="empty">No se cargó el núcleo del Anticipo v2.</div>'; return; }
+  if (S.demo) { el.innerHTML = head + '<div class="empty">Con datos inventados no se mide nada. Salí de la demostración.</div>'; return; }
+  if (!an) { el.innerHTML = head + '<div class="empty">' + (S.loading ? 'Cargando historia…' : 'Sin datos.') + '</div>'; return; }
+  var L = an.c[an.n - 1], har = a2Har(tf), sk = a2Skill(tf), ts = a2Ts();
+  // 1) tamaño del movimiento
+  var s1;
+  if (har === undefined) s1 = '<div class="a2-wait">Ajustando el modelo de volatilidad en walk-forward…</div>';
+  else if (!har) s1 = '<div class="a2-wait">Hacen falta al menos 400 velas cerradas en ' + esc(T.label) + ' para medir el modelo de volatilidad.</div>';
+  else {
+    var h6 = har.hs.filter(function (x) { return x.h === 6; })[0] || har.hs[0], ok6 = a2HarOk(h6);
+    var lead = ok6
+      ? 'En ' + a2Hz(h6.h, tf).toLowerCase() + ' el movimiento esperado es <b>±' + a2Pct(h6.b80, 2) + '</b> (en esta serie, el ' + a2Pct(h6.cov80, 0) + ' de las veces cayó dentro de esa banda). Probabilidad de que supere el movimiento típico (±' + a2Pct(h6.medMove, 2) + '): <b>' + a2Pct(h6.pBig, 0) + '</b>' + (isNum(h6.bssBig) && h6.bssBig > 0 ? '.' : ' <span class="c-mut">(en este par esa probabilidad no le ganó a decir 50 %)</span>.')
+      : 'En ' + a2Hz(h6.h, tf).toLowerCase() + ' la volatilidad no se deja anticipar mejor que con el promedio en esta serie (R² ' + a2Pct(h6.r2) + '). La banda de abajo es igual de honesta en cobertura, pero no cambia mucho de un día a otro.';
+    var reg = '', sep = h6.quint && h6.quint[0] > 0 ? h6.quint[4] / h6.quint[0] : NaN, sepOk = isNum(sep) && sep >= 1.4;
+    var sepTxt = 'movimiento medio a ' + h6.h + ' velas: ' + a2Pct(h6.quint[4], 2) + ' en el quintil de vol pronosticada más alto contra ' + a2Pct(h6.quint[0], 2) + ' en el más bajo';
+    if (ok6 && h6.volPct >= 0.8) reg = sepOk
+      ? '<div class="a2-pill bear">Se viene movimiento grande: la vol pronosticada está en el ' + Math.max(1, Math.round((1 - h6.volPct) * 100)) + ' % más alto de su historia (' + sepTxt + '). No dice para qué lado.</div>'
+      : '<div class="a2-pill">Vol pronosticada alta (en el ' + Math.max(1, Math.round((1 - h6.volPct) * 100)) + ' % más alto), pero en este par el pronóstico separa poco (' + sepTxt + '). No lo uses como alarma.</div>';
+    else if (ok6 && h6.volPct <= 0.2 && sepOk) reg = '<div class="a2-pill cyan">Compresión: la vol pronosticada está en el ' + Math.max(1, Math.round(h6.volPct * 100)) + ' % más bajo (' + sepTxt + '). Cuando la vol se dispara desde acá suele hacerlo de golpe: ajustá stops al rango, no al precio.</div>';
+    var rows = har.hs.map(function (x) {
+      var ok = a2HarOk(x), bigOk = isNum(x.bssBig) && x.bssBig > 0;
+      return '<tr><td class="a2-h">' + esc(a2Hz(x.h, tf)) + '</td><td class="num"><b>±' + a2Pct(x.b80, 2) + '</b></td><td class="num">' + fpx(x.lo80) + ' – ' + fpx(x.hi80) + '</td><td class="num' + (bigOk ? '' : ' c-mut') + '">' + a2Pct(x.pBig, 0) + (bigOk ? '' : '*') + '</td></tr>' +
+        '<tr class="a2-vr"><td colspan="4">' + (ok ? '<span class="chip bull">R² ' + a2Pct(x.r2, 0) + ' vs EWMA ' + a2Pct(x.r2Ew, 0) + '</span>' : '<span class="chip mut">vol sin poder predictivo</span>') +
+        ' <span class="a2-cov">cobertura medida ' + a2Pct(x.cov80, 0) + ' · P(&gt; típico) ' + (isNum(x.bssBig) ? 'BSS ' + fsig(x.bssBig * 100, 1) + ' %' : '—') + '</span></td></tr>';
+    }).join('');
+    s1 = '<div class="a2-lead">' + lead + '</div>' + reg +
+      '<div class="a2-tw"><table class="a2-t"><thead><tr><th>Horizonte</th><th>±80 %</th><th>Rango 80 %</th><th>P(&gt;típ.)</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<div class="a2-sub">* en gris: en esta serie esa probabilidad no le ganó a decir 50 % fuera de muestra.</div>' +
+      '<div class="a2-sub">HAR-RV (volatilidad realizada de 1, 6, 24 y 120 velas, rango, ATR, volumen, caída reciente' + (V.TFMAP[tf].ms < 864e5 ? ', hora del día' : '') + ' y día de la semana) reentrenado en walk-forward con purga. La banda se calibra con los errores fuera de muestra (no supone normalidad) y la cobertura se mide en un tramo que la calibración no vio. R² = cuánto de la volatilidad futura explica, contra el EWMA que usa el cono clásico.</div>';
+    if (ok6) a2Log({ src: 'rango80', kind: 'range', sym: S.sym, mk: mk(), tf: tf, t: L.t, h: h6.h, px: L.c, b80: h6.b80, medMove: h6.medMove, pBig: h6.pBig });
+  }
+  // 2) régimen de varias semanas
+  function tsBox(name, x) {
+    if (x === undefined) return '<div class="a2-box"><div class="a2-bt">' + esc(name) + '</div><div class="a2-wait">Cargando velas diarias…</div></div>';
+    if (!x) return '<div class="a2-box"><div class="a2-bt">' + esc(name) + '</div><div class="a2-wait">Menos de 200 días de historia: no se puede medir.</div></div>';
+    var mom = V2.TS_L.map(function (Lb, i) { var m = x.mom[i]; return '<span class="' + (m > 0 ? 'c-bull' : 'c-bear') + '">' + Lb + 'd ' + (isNum(m) ? fsig((Math.exp(m) - 1) * 100, 1) + '%' : '—') + '</span>'; }).join(' · ');
+    var better = x.rule.sharpe > x.bh.sharpe;
+    return '<div class="a2-box"><div class="a2-bt">' + esc(name) + ' <span class="chip ' + (x.inNow ? 'bull' : 'bear') + '">' + (x.inNow ? 'ADENTRO · alcista' : 'AFUERA · bajista') + '</span></div>' +
+      '<div class="a2-bs">' + x.votes + ' de 3 momentos positivos · hace ' + x.sinceDays + ' días en este estado</div><div class="a2-bs">' + mom + '</div>' +
+      '<div class="a2-kv"><span>Regla</span><b>Sharpe ' + fnum(x.rule.sharpe, 2) + ' · caída máx −' + a2Pct(x.rule.dd, 0) + '</b></div>' +
+      '<div class="a2-kv"><span>Comprar y mantener</span><b>Sharpe ' + fnum(x.bh.sharpe, 2) + ' · caída máx −' + a2Pct(x.bh.dd, 0) + '</b></div>' +
+      '<div class="a2-kv"><span>Mitades (regla / B&amp;H)</span><b>' + fnum(x.rule1.sharpe, 2) + ' / ' + fnum(x.bh1.sharpe, 2) + ' · ' + fnum(x.rule2.sharpe, 2) + ' / ' + fnum(x.bh2.sharpe, 2) + '</b></div>' +
+      '<div class="a2-bs">' + Math.round(x.timeIn * 100) + ' % del tiempo adentro · ' + fnum(x.switchesYr, 0) + ' cambios por año · ' + (better ? '<span class="c-bull">la regla mejoró el Sharpe en este par</span>' : '<span class="c-warn">en este par la regla no mejoró el Sharpe</span>') + '</div></div>';
+  }
+  var s2 = '<div class="a2-grid">' + tsBox('BTC (mercado)', ts.btc) + (S.sym === 'BTCUSDT' ? '' : tsBox(S.sym || 'Par', ts.coin)) + '</div>' +
+    '<div class="a2-sub">Adentro si al menos 2 de 3 retornos (24, 60 y 120 días) son positivos; si no, USDT. Regla fija, sin parámetros ajustados, con costo spot por cambio. No anticipa la próxima vela: evita estar comprado en las bajas largas. En 45 monedas mejoró el Sharpe en el 80 % de los casos y bajó la caída máxima mediana de −94 % a −82 %; en BTC (2018–2026) Sharpe 0,99 contra 0,52.</div>';
+  var an1d = S.an['1d'];
+  if (ts.coin && an1d && an1d.n) { var Ld = an1d.c[an1d.n - 1]; a2Log({ src: 'regimen', kind: 'dir', sym: S.sym, mk: mk(), tf: '1d', t: Ld.t, h: 6, px: Ld.c, side: ts.coin.inNow ? 1 : -1, pUp: NaN }); }
+  // 3) dirección: prueba de honestidad
+  var s3;
+  if (sk === undefined) s3 = '<div class="a2-wait">Corriendo el nowcast vela por vela sobre la serie…</div>';
+  else if (!sk) s3 = '<div class="a2-wait">Historia corta para medir la dirección (hacen falta ~540 velas).</div>';
+  else {
+    var cal = sk.bins.filter(function (b) { return b.n; }).map(function (b) { return '<span class="a2-cb">' + Math.round(b.lo * 100) + '–' + Math.min(100, Math.round(b.hi * 100)) + ' %: dijo ' + Math.round(b.pred * 100) + ' → pasó ' + Math.round(b.obs * 100) + ' <i>(n ' + b.n + ')</i></span>'; }).join('');
+    s3 = '<div class="a2-kpis">' +
+      '<div><span>Brier Skill</span><b class="' + (sk.bss > 0 ? 'c-bull' : 'c-bear') + '">' + fsig(sk.bss * 100, 2) + ' %</b><i>t ' + fsig(sk.t, 2) + '</i></div>' +
+      '<div><span>AUC</span><b>' + fnum(sk.auc, 3) + '</b><i>0,500 = azar</i></div>' +
+      '<div><span>Tasa base ↑</span><b>' + Math.round(sk.base * 100) + ' %</b><i>' + sk.n + ' pronósticos</i></div>' +
+      '<div><span>Llamadas fuertes</span><b>' + (sk.strongN ? a2Pct(sk.strongHit, 0) : '—') + '</b><i>' + (sk.strongN ? 'n ' + sk.strongN + ' · neto ' + fsig(sk.strongNet * 1e4, 0) + ' pb' : 'ninguna') + '</i></div></div>' +
+      '<div class="a2-cal">' + cal + '</div>' +
+      '<div class="a2-lead">' + (sk.skill ? '✅ En esta serie el nowcast le ganó a la climatología fuera de muestra. Es la excepción: seguilo en el marcador en vivo antes de arriesgar capital.' : '⚠️ Sin ventaja medible: la dirección de las próximas 6 velas se comporta como ruido para este modelo. Probabilidad honesta de suba: <b>' + Math.round(sk.base * 100) + ' %</b> (la tasa base). Operar ese número cuesta ' + fnum(costRT() * 1e4, 0) + ' pb por ida y vuelta sin ventaja que los pague.') + '</div>' +
+      '<div class="a2-sub">Se evalúa un pronóstico cada 6 velas (sin solape) contra la climatología que se conocía en ese momento. El mismo protocolo sobre 45 pares de Binance spot dio Brier Skill entre −1 % y −2,5 % en 1h, 4h y 1d, y modelos nuevos con 40 variables tampoco superaron a la tasa base: la dirección de corto plazo no es la ventaja.</div>';
+  }
+  // registros direccionales de esta vela (para el marcador)
+  try {
+    var fc = currentForecast();
+    if (fc && fc.horizons && fc.horizons[2]) a2Log({ src: 'anticipo', kind: 'dir', sym: S.sym, mk: mk(), tf: tf, t: L.t, h: 6, px: L.c, pUp: fc.horizons[2].pUp, side: fc.callCls === 'bull' ? 1 : fc.callCls === 'bear' ? -1 : 0 });
+    var adp = typeof forecastAdaptiveOnline === 'function' && an.n >= 90 ? forecastAdaptiveOnline(an, 6) : null;
+    if (adp) a2Log({ src: 'adaptativo', kind: 'dir', sym: S.sym, mk: mk(), tf: tf, t: L.t, h: 6, px: L.c, pUp: adp.pUp, side: adp.reliable ? (adp.pUp >= 0.56 ? 1 : adp.pUp <= 0.44 ? -1 : 0) : 0 });
+  } catch (eLog) {}
+  // 4) marcador en vivo
+  var all = S.trk.list, done = all.filter(function (p) { return p.res && !p.res.void; }), pend = all.filter(function (p) { return !p.res; }).length;
+  var stats = V2.trackStats(done), NAMES = { anticipo: 'Anticipo (factores)', adaptativo: 'Aprendizaje adaptativo', pilares: '7 pilares (alarmas)', rango80: 'Rango HAR 80 %', regimen: 'Régimen diario' };
+  var rowsT = ['rango80', 'anticipo', 'adaptativo', 'pilares', 'regimen'].map(function (k) {
+    var s = stats[k];
+    if (!s) return '<tr><td>' + NAMES[k] + '</td><td class="num">0</td><td colspan="2" class="c-mut">todavía sin vencimientos</td></tr>';
+    if (s.kind === 'range') return '<tr><td>' + NAMES[k] + '</td><td class="num">' + s.n + '</td><td>cobertura <b>' + a2Pct(s.cov80, 0) + '</b> <i class="c-mut">(objetivo 80 %)</i></td><td>' + (isNum(s.bssBig) ? 'P(grande) BSS <b>' + fsig(s.bssBig * 100, 1) + ' %</b>' : '—') + '</td></tr>';
+    return '<tr><td>' + NAMES[k] + '</td><td class="num">' + s.n + '</td><td>' + (s.sideN ? 'acierto <b>' + a2Pct(s.hitRate, 0) + '</b> en ' + s.sideN + ' · ' + fsig(s.avgRet * 1e4, 0) + ' pb' : 'sin llamadas con lado') + '</td><td>' + (isNum(s.bss) ? 'BSS <b class="' + (s.bss > 0 ? 'c-bull' : 'c-bear') + '">' + fsig(s.bss * 100, 1) + ' %</b>' : '—') + '</td></tr>';
+  }).join('');
+  var s4 = '<div class="a2-tw"><table class="a2-t"><thead><tr><th>Fuente</th><th>Vencidos</th><th>Resultado</th><th>Contra la tasa base</th></tr></thead><tbody>' + rowsT + '</tbody></table></div>' +
+    '<div class="a2-sub">Cada pronóstico se guarda con su hora al cierre de la vela y se puntúa cuando vence (' + pend + ' pendientes, ' + done.length + ' puntuados, todos los pares y temporalidades que miraste). Es la única validación que no se puede sobreajustar: nadie conocía el resultado cuando se registró.</div>' +
+    '<div class="row-btns" style="margin-top:6px"><button type="button" class="pbtn sm" id="a2Csv">Exportar CSV</button><button type="button" class="pbtn sm" id="a2Clr">Borrar marcador</button></div>';
+  el.innerHTML = head + '<div class="a2-wrap">' +
+    '<div class="a2-sec"><div class="fc-h">1 · Tamaño del próximo movimiento</div>' + s1 + '</div>' +
+    '<div class="a2-sec"><div class="fc-h">2 · Régimen de varias semanas (momentum diario)</div>' + s2 + '</div>' +
+    '<div class="a2-sec"><div class="fc-h">3 · Dirección a 6 velas: prueba de honestidad</div>' + s3 + '</div>' +
+    '<div class="a2-sec"><div class="fc-h">4 · Marcador en vivo (fuera de muestra real)</div>' + s4 + '</div>' +
+    '</div><div class="note">Validado antes de publicar sobre 45 pares de Binance spot: la volatilidad HAR explicó 33–58 % de la volatilidad futura a 6–24 velas (agrupado) contra 20–44 % del EWMA; por par, le ganó al EWMA en 43–45 de 45 pares en 1h y 4h. La dirección a horas o días no superó a la tasa base con ningún modelo. Lo que se anticipa de verdad es cuánto se va a mover y en qué régimen estás, no para dónde va la próxima vela.</div>';
+  var bC = $('#a2Csv'), bX = $('#a2Clr');
+  if (bC) bC.onclick = a2Csv;
+  if (bX) bX.onclick = function () { if (!confirmLite('¿Borrar todo el marcador en vivo?')) return; S.trk.list = []; S.trk.keys = {}; a2SaveTrk(); render('radar'); toast('Marcador borrado'); };
+}
+function confirmLite(msg) { try { return window.confirm(msg); } catch (e) { return true; } }
+function a2Csv() {
+  if (!S.trk.list.length) { toast('El marcador está vacío'); return; }
+  var head = ['fuente', 'par', 'mercado', 'tf', 'vela_utc', 'horizonte', 'precio', 'lado', 'p_suba', 'banda80', 'p_grande', 'cierre', 'retorno_log', 'acierto', 'dentro80'];
+  var lines = [head.join(';')].concat(S.trk.list.map(function (p) {
+    var r = p.res || {};
+    return [p.src, p.sym, p.mk, p.tf, new Date(p.t).toISOString(), p.h, p.px, p.side == null ? '' : p.side, isNum(p.pUp) ? p.pUp.toFixed(4) : '', isNum(p.b80) ? p.b80.toFixed(5) : '', isNum(p.pBig) ? p.pBig.toFixed(4) : '',
+      r.c || '', isNum(r.ret) ? r.ret.toFixed(6) : '', r.ok == null ? '' : (r.ok ? 1 : 0), r.in80 == null ? '' : (r.in80 ? 1 : 0)].join(';');
+  }));
+  try {
+    var blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'marcador_anticipo_vsa_' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  } catch (e) { toast('No se pudo descargar el CSV'); }
+}
+setInterval(function () { try { if (!document.hidden) a2ResolveAll(); } catch (e) {} }, 60000);
+setTimeout(function () { try { a2ResolveAll(); } catch (e) {} }, 12000);
+(function a2Glossary() {
+  if (typeof VSA_GLOSSARY === 'undefined') return;
+  var extra = {
+    'anticipo v2': { t: 'Anticipo v2 (v15.5)', q: 'Lo que sí se puede anticipar en cripto, medido en el par que estás mirando.', h: 'Separa tres cosas: cuánto se va a mover (volatilidad, muy predecible), en qué régimen de varias semanas estás (momentum diario) y si la dirección de corto plazo tiene ventaja medible (casi nunca).', u: 'Usá el rango para stops, objetivos y tamaño de posición; usá el régimen para decidir si estar comprado o en USDT.' },
+    'har': { t: 'HAR-RV (modelo de volatilidad)', q: 'Pronostica la volatilidad con la volatilidad realizada de varias escalas (1, 6, 24 y 120 velas).', h: 'La volatilidad tiene memoria: después de días agitados vienen días agitados. El modelo se reentrena en walk-forward y sus bandas se calibran con errores fuera de muestra.', u: 'Si la banda del 80 % dice ±3 %, un stop a 1 % está dentro del ruido normal.' },
+    'marcador en vivo': { t: 'Marcador en vivo (validación prospectiva)', q: 'Registro de cada pronóstico con su hora, puntuado cuando vence.', h: 'Es la única prueba imposible de sobreajustar: cuando se guardó, nadie sabía el resultado.', u: 'Antes de arriesgar plata en una señal, mirá cuántos vencimientos lleva y cómo le fue contra la tasa base.' },
+    'brier skill': { t: 'Brier Skill Score (BSS)', q: 'Cuánto mejor que la tasa base acierta una probabilidad.', h: '0 % = igual que decir siempre la frecuencia histórica de suba; negativo = peor. Se mide fuera de muestra.', u: 'Un 60 % con BSS negativo no es un 60 %: es ruido con decimales.' }
+  };
+  Object.keys(extra).forEach(function (k) { VSA_GLOSSARY[k] = extra[k]; });
+})();
 
 function boot() {
   if (window.__vsaDidBoot) return;
