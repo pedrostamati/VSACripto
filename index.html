@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>VSA &amp; Orderflow v15.5.7 · Anticipo validado &amp; Quant Suite</title>
+  <title>VSA &amp; Orderflow v15.5.8 · Anticipo validado &amp; Quant Suite</title>
   <meta name="description" content="Terminal cuantitativa VSA &amp; Orderflow v15.5 (Anticipo v2: volatilidad HAR con cobertura medida, régimen diario y marcador en vivo): 70 reglas, Edge Lab OOS con Brier Score, Anticipo calibrado, Ranking Cross-Sectional, Paper Trading y alertas 24/7.">
   <meta name="theme-color" content="#090d16">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -940,7 +940,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
     <div class="brand">
       <svg class="logo-img" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><defs><linearGradient id="vsaLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="36" height="36" rx="9" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/><rect x="7" y="19" width="4" height="10" rx="1.5" fill="#38bdf8"/><rect x="13" y="13" width="4" height="16" rx="1.5" fill="url(#vsaLg)"/><rect x="19" y="16" width="4" height="13" rx="1.5" fill="#10b981"/><rect x="25" y="8" width="4" height="21" rx="1.5" fill="#34d399"/><path d="M7 14 L15 9 L21 12 L28 6" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="brand-txt">
-        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.7</span></div>
+        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.8</span></div>
         <div class="brand-s">Anticipo validado · volatilidad · régimen · marcador en vivo</div>
       </div>
     </div>
@@ -1086,6 +1086,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
         <summary>Cómo se calcula todo esto (v15.5 · sin trampas)</summary>
         <div class="method-body">
           <p><b>Solo velas cerradas y cero sesgo de futuro.</b> Cada regla se evalúa sobre velas cerradas (reloj del servidor de Binance). Perfil de volumen (60 velas previas), VWAP anclado, medias, ATR, régimen de volatilidad y puntajes z usan estrictamente datos previos. Entrada siempre en la apertura de la vela siguiente.</p>
+          <p><b>Novedades v15.5.8:</b> los botones «−» de las fichas ya no desaparecen mientras llegan trades; el Anticipo clásico dice cuántos factores tiran para cada lado en lugar de «se cancelan» y «Acuerdo 0»; los pilares dicen qué miden (CVD spot 30 h, liquidaciones estimadas); las alarmas de stablecoins se presentan como contexto, no como señal.</p>
           <p><b>Novedades v15.5.7:</b> el motor de 7 pilares ya no dice «Subida/Bajada inminente» (es un puntaje sin validar) y sus alarmas explican eso en lugar de prometer probabilidades; el régimen del Anticipo clásico muestra cuánto lleva y cuántas veces cambió (el «se sostiene 100 %» no era un pronóstico); en la evidencia de una regla, el p va junto a lo que mide (contra entrar en una vela cualquiera); en spot, una regla de venta se lee también como salida; el alcance del libro se mide contra el precio actual, igual que las paredes.</p>
           <p><b>Novedades v15.5.6:</b> el marcador en vivo compara cada pronóstico con la tasa base que la app conocía al registrarlo (antes, con la de los propios vencidos, que con pocos casos daba «—»), registra el número que muestra la pantalla, pone en gris las filas con menos de 30 vencidos y muestra el intervalo de confianza de cada porcentaje.</p>
           <p><b>Novedades v15.5.5:</b> el mapa de 11 temporalidades pinta de color lleno solo las reglas con evidencia en el par (las demás muestran su lado con una línea fina y sin «FUERTE»); el marcador dice cuándo vence el próximo pronóstico; el L/S de cuentas se compara con su última semana en vez de un umbral fijo que BTC supera casi siempre.</p>
@@ -1282,7 +1283,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 </div>
 
   <script>
-/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-08.v15.5.7 (Anticipo v2 validado) */
+/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-08.v15.5.8 (Anticipo v2 validado) */
 /* ============================================================================
    VSA & ORDERFLOW · NÚCLEO CUANTITATIVO (v3.0)
    Corre igual en el navegador y en Node.js (pruebas). No toca el DOM ni la red.
@@ -3432,7 +3433,7 @@ function trackStats(list) {
   return by;
 }
 
-var API = { v: '15.5.7', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
+var API = { v: '15.5.8', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
   tsmomRule: tsmomRule, TS_L: TS_L, dirSkill: dirSkill, trackKey: trackKey, trackResolve: trackResolve, trackStats: trackStats, wilson: wilson };
 root.VSA2 = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3442,7 +3443,7 @@ root.VSA2 = API;
    ============================================================================ */
 (function (root) {
 'use strict';
-var VSA_BUILD = 'v15.5.7';
+var VSA_BUILD = 'v15.5.8';
 if (typeof window !== 'undefined' && window.__vsaDidBoot && window.__vsaBuild !== VSA_BUILD) {
   window.__vsaBuild = VSA_BUILD;
   try { location.reload(); } catch (eR) {}
@@ -6096,10 +6097,12 @@ function setAllCardsCollapsed(collapsed) {
   };
   // Automatically re-decorate cards whenever dynamic renderers update innerHTML
   if (typeof MutationObserver !== 'undefined') {
-    var moTimer = null;
+    // v15.5.8: el tape de trades repinta hasta 60 veces por segundo y reiniciaba la espera de 60 ms sin fin: las fichas que se
+    // re-dibujaban solas (Anticipo v2) se quedaban sin el botón «−». Ahora corre como mucho cada 250 ms, pero siempre corre.
+    var moTimer = null, moLast = 0;
     var mo = new MutationObserver(function () {
-      clearTimeout(moTimer);
-      moTimer = setTimeout(decorateCollapsibleCards, 60);
+      if (moTimer) return;
+      moTimer = setTimeout(function () { moTimer = null; moLast = Date.now(); decorateCollapsibleCards(); }, Math.max(40, 250 - (Date.now() - moLast)));
     });
     var viewsRoot = document.querySelector('.app') || document.body;
     if (viewsRoot) mo.observe(viewsRoot, { childList: true, subtree: true });
@@ -7038,7 +7041,7 @@ function computeDirectionalIgnition(an, mx, mac, ticker, micro, hm) {
   if (mx && isNum(mx.spotCvd)) {
     if (mx.spotCvd > 1.5 && (!isNum(mx.cbPremPct) || mx.cbPremPct >= -0.04)) buyP[3].ok = true;
     if (mx.spotCvd < -1.5 && (!isNum(mx.cbPremPct) || mx.cbPremPct <= 0.04)) sellP[3].ok = true;
-    buyP[3].detail = sellP[3].detail = 'Spot ' + fsig(mx.spotCvd, 1) + '%' + (isNum(mx.cbPremPct) ? ' · CB ' + fsig(mx.cbPremPct, 2) + '%' : '');
+    buyP[3].detail = sellP[3].detail = 'CVD spot 30 h ' + fsig(mx.spotCvd, 1) + ' %' + (isNum(mx.cbPremPct) ? ' · Coinbase ' + fsig(mx.cbPremPct, 2) + ' %' : '');
   }
   // 5. Combustible (Funding / Impulso)
   var fr = micro && isNum(micro.funding) ? micro.funding : NaN;
@@ -7051,10 +7054,10 @@ function computeDirectionalIgnition(an, mx, mac, ticker, micro, hm) {
   }
   // 6. Imán de Liquidez del Heatmap Viridis
   if (hm && isNum(hm.shortPct) && isNum(hm.longPct)) {
-    if (hm.shortPct >= 55) { buyP[5].ok = true; buyP[5].detail = 'Cortos arriba ' + Math.round(hm.shortPct) + '%'; }
-    else buyP[5].detail = 'Arriba ' + Math.round(hm.shortPct) + '%';
-    if (hm.longPct >= 55) { sellP[5].ok = true; sellP[5].detail = 'Largos abajo ' + Math.round(hm.longPct) + '%'; }
-    else sellP[5].detail = 'Abajo ' + Math.round(hm.longPct) + '%';
+    if (hm.shortPct >= 55) { buyP[5].ok = true; buyP[5].detail = 'liq. est. de cortos arriba ' + Math.round(hm.shortPct) + ' %'; }
+    else buyP[5].detail = 'liq. est. arriba ' + Math.round(hm.shortPct) + ' %';
+    if (hm.longPct >= 55) { sellP[5].ok = true; sellP[5].detail = 'liq. est. de largos abajo ' + Math.round(hm.longPct) + ' %'; }
+    else sellP[5].detail = 'liq. est. abajo ' + Math.round(hm.longPct) + ' %';
   }
   // 7. Modelo Adaptativo OOS + Ventana Macro limpia
   var macroClean = !(mac && mac.inWindow);
@@ -7119,7 +7122,7 @@ renderIgnition = function () {
     trigHtml = '<div class="ig-trig"><b>🎯 Gatillo de Confirmación VENTA / SHORT:</b> esperar quiebre bajo <b>' + fpx(d.sellPlan.trig) + '</b> · SL <b>' + fpx(d.sellPlan.sl) + '</b> · 1R/BE <b>' + fpx(d.sellPlan.tp1) + '</b> · Obj 2R <b>' + fpx(d.sellPlan.tp2) + '</b></div>';
   }
 
-  el.innerHTML = '<div class="card-head"><div class="card-title">🚀 Motor de Anticipación Compra / Venta (7 Pilares)</div>' +
+  el.innerHTML = '<div class="card-head"><div class="card-title">🚀 Motor de 7 pilares · puntaje Compra / Venta</div>' +
     '<div class="row-btns"><span class="chip ' + topChip + '">' + (domBuy ? '↑ ' + d.buyScore : '↓ ' + d.sellScore) + '/100</span></div></div>' +
     '<div class="ig-wrap">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;margin-bottom:8px"><b>' + esc(d.verdict) + '</b>' +
@@ -7364,15 +7367,15 @@ explainSignalContext = function (titleOrText) {
   if (s.indexOf('entrada fuerte de liquidez') >= 0 || (s.indexOf('stablecoin') >= 0 && s.indexOf('entrada') >= 0)) {
     return {
       que: 'Los emisores de stablecoins (USDT, USDC, etc.) acaban de emitir cientos de millones de dólares nuevos en la blockchain. Eso significa que está entrando dinero fresco real al ecosistema cripto, no solo apalancamiento reciclado.',
-      sig: 'Históricamente, las emisiones fuertes sostenidas de stablecoins funcionan como "pólvora seca" institucional: suelen preceder o sostener tendencias alcistas en Bitcoin y las altcoins líderes porque aumenta el poder de compra disponible.',
-      hacer: '1) No compres a ciegas en el segundo exacto del aviso; usá esto como viento de cola macro para priorizar compras (Longs) sobre ventas (Shorts). 2) Abrí el Ranking Cross-Sectional (Top Longs) y el Motor de Anticipación de 7 Pilares para elegir la moneda con mejor gatillo de confirmación y Stop Loss claro.'
+      sig: 'Es contexto, no una señal medida: más stablecoins en circulación es más poder de compra disponible, pero la app no probó si estas emisiones anticipan el precio, y el efecto puede tardar semanas o no aparecer.',
+      hacer: '1) No lo tomes como entrada: a lo sumo es contexto para el régimen diario del Anticipo v2, que sí está medido. 2) Abrí el Ranking Cross-Sectional (Top Longs) y el motor de 7 pilares para elegir la moneda con mejor gatillo de confirmación y Stop Loss claro.'
     };
   }
   if (s.indexOf('salida fuerte de liquidez') >= 0 || (s.indexOf('stablecoin') >= 0 && s.indexOf('salida') >= 0)) {
     return {
       que: 'Se quemaron o retiraron cientos de millones en stablecoins de la red. Capital grande está pasando de cripto nuevamente a dinero fiduciario fuera del ecosistema.',
-      sig: 'Cuando baja la liquidez total disponible, los rallies suelen quedarse sin nafta y las rupturas alcistas tienen más probabilidad de fallar (trampas alcistas).',
-      hacer: '1) Reducí tu exposición en compras y evitá perseguir velas verdes. 2) Ajustá tus Stop Loss o pasá posiciones ganadoras a Breakeven 1R. 3) En Futuros, prestá más atención a las señales de Venta / Short confirmadas.'
+      sig: 'Es contexto, no una señal medida: menos stablecoins es menos poder de compra disponible, pero la app no probó si estas salidas anticipan caídas, y el efecto puede tardar semanas o no aparecer.',
+      hacer: '1) No lo tomes como orden de venta. 2) Mirá el régimen diario del Anticipo v2, que sí está medido, y revisá tus stops si estás comprado.'
     };
   }
   if (s.indexOf('congesti') >= 0 || s.indexOf('mempool') >= 0 || s.indexOf('sat/vb') >= 0) {
@@ -9094,10 +9097,10 @@ function restoreOpenDetails() {
     decorateCollapsibleCards = function () { _origDec152(); restoreOpenDetails(); };
   }
   if (typeof MutationObserver !== 'undefined') {
-    var _dtTimer = null;
+    var _dtTimer = null, _dtLast = 0;
     var _dtMo = new MutationObserver(function () {
-      clearTimeout(_dtTimer);
-      _dtTimer = setTimeout(restoreOpenDetails, 20);
+      if (_dtTimer) return;
+      _dtTimer = setTimeout(function () { _dtTimer = null; _dtLast = Date.now(); restoreOpenDetails(); }, Math.max(20, 250 - (Date.now() - _dtLast)));
     });
     var root = document.querySelector('.app') || document.body;
     if (root) _dtMo.observe(root, { childList: true, subtree: true });
@@ -9582,7 +9585,7 @@ function planText(p) {
   var T = V.TFMAP[p.tf], vd = currentVerdict();
   var lines = [
     'VSA & Orderflow v6 — ' + S.set.sym + ' (' + mkLabel() + ') · ' + T.label + ' · vela cerrada ' + ftime(p.t, p.tf),
-    'Regla: ' + p.rule.code + ' ' + p.rule.name + ' · evidencia: ' + labText(p.label) + (p.ev && p.ev.n ? ' (' + evLine(p.ev, p.rule.bias, p.h) + ')' : '')
+    'Regla: ' + p.rule.code + ' ' + p.rule.name + ' · evidencia: ' + labText(p.label) + (p.ev && p.ev.n ? ': ' + evLine(p.ev, p.rule.bias, p.h) : '')
   ];
   if (!planHasEvidence(p)) lines.push('ATENCIÓN: regla ' + labText(p.label) + ' en este par: no es una señal para operar.');
   if (p.sellSpot) { if (planHasEvidence(p)) lines.push('Señal de venta en Spot: si tenés ' + baseOf(S.set.sym) + ', sugiere vender/reducir; si no tenés, no comprar ahora. Cambiá a Futuros USDT-M para operar cortos.'); }
@@ -9962,10 +9965,22 @@ function renderAnticipo() {
     callCls6 = pr6 >= 0.545 ? 'bull' : pr6 <= 0.455 ? 'bear' : 'mut';
     callTxt6 = pr6 >= 0.60 ? 'LECTURA ALCISTA' : pr6 <= 0.40 ? 'LECTURA BAJISTA' : pr6 >= 0.545 ? 'LEVE LECTURA ALCISTA' : pr6 <= 0.455 ? 'LEVE LECTURA BAJISTA' : 'EQUILIBRIO';
   }
+  // v15.5.8: cuántos factores tiran para cada lado (mismo umbral que el acuerdo). «Se cancelan» era falso cuando 4 de 5 tiraban
+  // abajo y el semanal arriba; y el «Acuerdo 0» de una lectura neutra no decía nada.
+  var vts6 = [fc.trendF, fc.flowF, fc.htfF, fc.magnetF, fc.mtfF];
+  if (fc.bookOk) vts6.push(fc.bookF);
+  if (isNum(fc.posF) && Math.abs(fc.posF) > 0.2) vts6.push(fc.posF);
+  var vDn6 = 0, vUp6 = 0;
+  vts6.forEach(function (v) { if (!isNum(v) || Math.abs(v) < 0.12) return; if (v < 0) vDn6++; else vUp6++; });
+  var nV6 = vDn6 + vUp6;
+  var mixTxt6 = vDn6 >= 3 && vDn6 >= 2 * vUp6 ? vDn6 + ' de ' + nV6 + ' factores tiran abajo, pero combinados marcan ' + p6 + ' % arriba a 6 velas, cerca de la mitad'
+    : vUp6 >= 3 && vUp6 >= 2 * vDn6 ? vUp6 + ' de ' + nV6 + ' factores tiran arriba, pero combinados marcan ' + p6 + ' % arriba a 6 velas, cerca de la mitad'
+    : nV6 ? 'Los factores se reparten (' + vDn6 + ' abajo, ' + vUp6 + ' arriba) y marcan ' + p6 + ' % arriba a 6 velas'
+    : 'Los factores no marcan nada (' + p6 + ' % arriba a 6 velas)';
   var narr;
   if (callCls6 === 'mut') narr = noSk6
-    ? 'Los factores se cancelan (marcan ' + p6 + ' % arriba a 6 velas). En esta serie no tienen ventaja medida: no es una probabilidad; la honesta es la tasa base' + (base6 != null ? ' (' + base6 + ' %)' : '') + '. La banda del 80 % va de ' + fpx(h6.lo80) + ' a ' + fpx(h6.hi80) + '. Sin disparador, no hay sesgo operable.'
-    : 'Los factores se cancelan. A 6 velas ' + (skOk6 ? 'la probabilidad de cerrar arriba es ' : 'el modelo marca ') + p6 + ' %, indistinguible de una moneda. La banda del 80 % va de ' + fpx(h6.lo80) + ' a ' + fpx(h6.hi80) + '. Sin disparador, no hay sesgo operable.';
+    ? mixTxt6 + '. En esta serie no tienen ventaja medida: no es una probabilidad; la honesta es la tasa base' + (base6 != null ? ' (' + base6 + ' %)' : '') + '. La banda del 80 % va de ' + fpx(h6.lo80) + ' a ' + fpx(h6.hi80) + '. Sin disparador, no hay sesgo operable.'
+    : mixTxt6 + (skOk6 ? '; como probabilidad, es indistinguible de una moneda' : '') + '. La banda del 80 % va de ' + fpx(h6.lo80) + ' a ' + fpx(h6.hi80) + '. Sin disparador, no hay sesgo operable.';
   else {
     var dirW = callCls6 === 'bull' ? 'arriba' : 'abajo';
     var pDir = callCls6 === 'bull' ? p6 : 100 - p6;
@@ -10043,7 +10058,9 @@ function renderAnticipo() {
   var drift = isNum(fc.slope) ? fsig(fc.slope * 100, 3) + ' %/vela' : '—';
   el.innerHTML = head + skillHtml +
     '<div class="fc-top"><div class="fc-call"><div class="fc-kicker">Lectura de factores a 6 velas · ' + esc(T.label) + '</div><div class="fc-title ' + (noSk6 ? 'c-mut' : fc.callCls === 'bull' ? 'c-bull' : fc.callCls === 'bear' ? 'c-bear' : 'c-mut') + '">' + esc(callTxt6) + (typeof a2NoSkill === 'function' && a2NoSkill(tf) ? ' <span class="chip warn" style="font-size:.68rem;vertical-align:middle;letter-spacing:0">sin ventaja medida</span>' : '') + '</div><div class="fc-narr">' + esc(narr) + '</div></div>' +
-    '<div class="fc-meter"><span>Acuerdo</span><b class="' + (noSk6 ? 'c-mut' : fc.callCls === 'bull' ? 'c-bull' : fc.callCls === 'bear' ? 'c-bear' : '') + '">' + Math.round(fc.agree * 100) + '</b><i>' + fc.voteN + ' factores</i></div></div>' +
+    (callCls6 === 'mut'
+      ? '<div class="fc-meter"><span>Factores</span><b class="c-mut">' + (nV6 ? Math.max(vDn6, vUp6) + '/' + nV6 : '—') + '</b><i>' + (vDn6 > vUp6 ? 'tiran abajo' : vUp6 > vDn6 ? 'tiran arriba' : 'repartidos') + '</i></div></div>'
+      : '<div class="fc-meter"><span>Acuerdo</span><b class="' + (noSk6 ? 'c-mut' : callCls6 === 'bull' ? 'c-bull' : 'c-bear') + '">' + (nV6 ? Math.round((callCls6 === 'bull' ? vUp6 : vDn6) / nV6 * 100) : 0) + '</b><i>' + nV6 + ' factores</i></div></div>') +
     hz + calHtml + clockHtml +
     '<div class="fc-fac">' +
     facBar('Tendencia', fc.trendF) + facBar('Flujo', fc.flowF) + facBar('HTF ' + esc(V.htfFor(tf, S.set.regimeHtf).toUpperCase()), fc.htfF) + facBar('Valor', fc.magnetF) + facBar('Libro', fc.bookF, fc.bookOk, S.obook && V.TFMAP[tf].ms > 3e5 ? 'n/a' : 'n/d') + facBar('Posición', fc.posF, Math.abs(fc.posF) > 0.05 || !!(S.micro && isNum(S.micro.funding))) + facBar('Multi-TF', fc.mtfF) +
@@ -10202,7 +10219,7 @@ function renderPlan() {
   if (p.none) { el.innerHTML = head + '<div class="plan-msg">La última vela cerrada de ' + T.label + ' no tiene una regla direccional (' + esc(p.main.rule.code + ' · ' + p.main.rule.name) + '). Sin plan.</div>'; return; }
   var r = p.rule, ev = p.ev, warn = [];
   var be0 = p.bev, evx = p.book && be0 ? '<div class="vstat" style="padding:0 12px 8px">' + esc('Universo (' + be0.nSym + ' pares): fuera de muestra ' + fR(be0.E) + '/op (t ' + fnum(be0.te && be0.te.t, 1) + ', n ' + (be0.te ? be0.te.n : 0) + ') · entrenamiento ' + fR(be0.tr && be0.tr.mean) + ' (t ' + fnum(be0.tr && be0.tr.t, 1) + ', n ' + (be0.tr ? be0.tr.n : 0) + ') · acierto ' + fshare(be0.hit)) + '</div>'
-    : ev && ev.n ? '<div class="vstat" style="padding:0 12px 8px">' + esc('Evidencia del par (' + evLine(ev, r.bias, p.h) + ')') + '</div>' : '';
+    : ev && ev.n ? '<div class="vstat" style="padding:0 12px 8px">' + esc('Evidencia del par: ' + evLine(ev, r.bias, p.h)) + '</div>' : '';
   var ruleHead = '<div class="pad" style="padding-bottom:6px"><div class="vrow-h"><span class="code">' + r.code + '</span><b style="font-size:13px">' + esc(r.name) + '</b>' + biasChip(r) + labChip(p.label, r.bias, ev && ev.n) + '</div></div>';
   var evOk = planHasEvidence(p);
   // v15.5.3: estado de la regla de momentum diario (Anticipo v2, sección 2), la única validada para la dirección de varias semanas
@@ -11886,6 +11903,7 @@ function pushTape(d) {
 function paintTape() {
   tapeRAF = 0;
   var rows = $('#tapeRows'); if (!rows) return;
+  if (document.hidden || !rows.offsetParent) return;   // v15.5.8: pestaña oculta → no se toca el DOM
   var lab = $('#tapeSym'); if (lab) lab.textContent = (S.sym || S.set.sym || '');
   var delta = 0; tape.slice(-24).forEach(function (x) { delta += x.buy ? x.notion : -x.notion; });
   var dh = $('#tapeDelta');

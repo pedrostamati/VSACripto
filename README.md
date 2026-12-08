@@ -1,6 +1,12 @@
-# VSA & Orderflow v15.5.7 · Anticipo validado
+# VSA & Orderflow v15.5.8 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.8 (lo visto en el celular a las 3:50)
+1. **Botón «−» que desaparecía**: el tape de trades repinta el DOM hasta 60 veces por segundo, y el observador que vuelve a poner los botones de minimizar esperaba 60 ms sin cambios antes de correr; con trades llegando, la espera se reiniciaba sin fin y las fichas que se re-dibujan solas (Anticipo v2) quedaban sin botón. Ahora corre como mucho cada 250 ms, pero siempre corre (en la prueba, con cambios cada 10 ms, el botón volvió en 82 ms). Lo mismo para el estado de los desplegables. El tape ya no se repinta cuando su pestaña no está a la vista (ahorra batería).
+2. **«Los factores se cancelan» y «Acuerdo 0»**: con tendencia, flujo, valor, posición y multi-TF abajo y solo el semanal arriba, decía que se cancelaban. Ahora dice «4 de 5 factores tiran abajo, pero combinados marcan 47 % arriba a 6 velas, cerca de la mitad», y el medidor muestra «4/5 tiran abajo» en lugar de «Acuerdo 0». Con una lectura que sí tiene lado, el acuerdo se mide contra ese mismo lado.
+3. **Pilares que se entienden**: «Spot −8,7 % · CB −0,07 %» pasa a «CVD spot 30 h −8,7 % · Coinbase −0,07 %»; «Abajo 5 %» pasa a «liq. est. abajo 5 %».
+4. **Textos**: el motor se llama «Motor de 7 pilares · puntaje Compra / Venta»; la evidencia del Plan ya no termina en «))»; las alarmas de entrada o salida de stablecoins se presentan como contexto (la app no probó si anticipan el precio), no como señal para comprar o vender.
 
 ## v15.5.7 (lo visto en el celular a las 3 h)
 1. **7 pilares sin «inminente»**: las barras dicen «Puntaje COMPRA» y «Puntaje VENTA», y el veredicto alto dice «CONFLUENCIA … · sin validar». La explicación de sus alarmas decía «el escenario de mayor probabilidad estadística» y «aumenta fuertemente la probabilidad de una caída»; el puntaje nunca se midió. Ahora dice que es heurístico, que el marcador lo está midiendo y que no es una entrada por sí solo. Lo mismo en el glosario, en la compresión TTM («explosión inminente») y en el nombre de V58 (también en el backend).
