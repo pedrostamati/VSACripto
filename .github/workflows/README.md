@@ -1,6 +1,12 @@
-# VSA & Orderflow v15.5.4 · Anticipo validado
+# VSA & Orderflow v15.5.5 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.5 (lo visto en el celular a las 22 h)
+1. **Mapa de 11 temporalidades**: pintaba rojo o verde con reglas que la misma app marcaba «sin evidencia», «débil» o «poca muestra» (por ejemplo, «COMPRA FUERTE» en 15m con neto −0,40 %). Ahora el color lleno queda para reglas con evidencia en el par (el mismo criterio del Plan); el resto muestra su lado con una línea fina, y la etiqueta pierde el «FUERTE» y va en gris.
+2. **Marcador**: dice cuándo vence el próximo pronóstico (por ejemplo, «el 13/12, 21:00 (BTCUSDT 1D)»), para que «0 puntuados» no parezca una falla.
+3. **L/S de cuentas relativo**: en BTC el L/S global está casi siempre arriba de 1,35, así que sumaba 12 puntos de «long squeeze» de forma permanente. Ahora se compara con sus últimos 7 días (42 tramos de 4 h, en logaritmo; la línea de base se baja cada 30 min) y suma solo si se aparta más de 1 σ. Si esa serie no carga, vuelve al umbral fijo.
+4. **Régimen**: el texto fijo ya no repite los números de BTC del estudio (decía Sharpe 0,52 mientras el recuadro en vivo mostraba 0,53).
 
 ## v15.5.4 (lo visto en el celular a las 21 h)
 1. **Anticipo clásico sin ventaja medida**: en BTC 1D mostraba «SESGO ALCISTA» en verde con tendencia −63, flujo −45 y multi-TF −87. La lectura cruda era 48 %; la calibración, con pendiente 0,43, la corría hacia la tasa de suba de los últimos cierres (55 %) y daba vuelta el título. Sin ventaja medida, título y tabla usan la lectura cruda, el título va en gris y el «centro esperado» pasa a ser «centro de la banda (deriva reciente)». La versión corregida queda en la ayuda emergente de cada celda.
