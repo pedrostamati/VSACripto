@@ -685,7 +685,7 @@ public static class Program
 
         var nextMacro = MacroEventsUtc().Where(e => e.At > nowUtc).Take(2).ToList();
         string fomcLine = nextMacro.Count > 0 ? "\n📅 Próximos eventos macro: " + string.Join(" · ", nextMacro.Select(e => $"{e.Kind} {e.At:yyyy-MM-dd HH:mm} UTC (en {(int)(e.At - nowUtc).TotalHours}h)")) : "";
-        string msg = $"☀️ REPORTE DIARIO VSA & ORDERFLOW v15.5.3 ({today}){breadthLine}{ocLine}{fomcLine}\n{BuildPaperAuditSummary(paper)}\n🎯 Recordatorio: priorizá señales en Killzone Londres/NY y respetá tu Kill Switch diario.";
+        string msg = $"☀️ REPORTE DIARIO VSA & ORDERFLOW v15.5.7 ({today}){breadthLine}{ocLine}{fomcLine}\n{BuildPaperAuditSummary(paper)}\n🎯 Recordatorio: priorizá señales en Killzone Londres/NY y respetá tu Kill Switch diario.";
         await SendTelegramAsync(tgToken, tgChat, msg);
         state.LastDailyReportDate = today;
     }

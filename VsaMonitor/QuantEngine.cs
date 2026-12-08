@@ -299,7 +299,7 @@ public static class QuantEngine
         new(56, "V56", "Expansión adaptativa bajista en compresión", "ADAPTIVE", -1, x => x.VolComp < 0.95 && double.IsFinite(x.Rsi) && x.Rsi < 46.0 && x.C < x.E21 && x.C < x.Vwap && x.ShareZ < -x.ZTrig && x.Rvol > 1.30),
         // Short Squeeze, Short Selling y Long Squeeze (v5.1)
         new(57, "V57", "Short Squeeze activo (ruptura violenta de cortos)", "SQUEEZE", 1, x => x.C > x.Hi5 && x.DPa > 0.85 && x.Clv > 0.55 && x.Rvol > 1.85 && x.ShareZ > 1.8),
-        new(58, "V58", "Short Squeeze inminente (trampa bajista)", "SQUEEZE", 1, x => x.L < x.Lo10 && x.C > x.Lo10 && x.LoW > 0.35 && x.Share > 0.56 && x.Share > x.Share1 && x.Rvol > 1.35),
+        new(58, "V58", "Pre-squeeze de cortos (trampa bajista)", "SQUEEZE", 1, x => x.L < x.Lo10 && x.C > x.Lo10 && x.LoW > 0.35 && x.Share > 0.56 && x.Share > x.Share1 && x.Rvol > 1.35),
         new(59, "V59", "Short Selling institucional agresivo", "SQUEEZE", -1, x => x.C < x.Lo5 && x.C < x.Vwap && x.C < x.E21 && x.DPa < -0.75 && x.Clv < -0.55 && x.Rvol > 1.75 && x.ShareZ < -1.6),
         new(60, "V60", "Long Squeeze / cascada de largos atrapados", "SQUEEZE", -1, x => x.H > x.Hi10 && x.C < x.Hi10 && x.UpW > 0.35 && x.Share < 0.44 && x.Share < x.Share1 && x.Rvol > 1.35),
         // Absorción pasiva y sequía de volumen (v6.0: V61-V64)
