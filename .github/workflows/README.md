@@ -1,6 +1,13 @@
-# VSA & Orderflow v15.5.3 · Anticipo validado
+# VSA & Orderflow v15.5.4 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.4 (lo visto en el celular a las 21 h)
+1. **Anticipo clásico sin ventaja medida**: en BTC 1D mostraba «SESGO ALCISTA» en verde con tendencia −63, flujo −45 y multi-TF −87. La lectura cruda era 48 %; la calibración, con pendiente 0,43, la corría hacia la tasa de suba de los últimos cierres (55 %) y daba vuelta el título. Sin ventaja medida, título y tabla usan la lectura cruda, el título va en gris y el «centro esperado» pasa a ser «centro de la banda (deriva reciente)». La versión corregida queda en la ayuda emergente de cada celda.
+2. **Libro de órdenes**: en el mismo instante, el top 20 de BTCUSDT daba −90,6 % y el libro dentro de ±0,5 %, +9,4 %. La barra usa ahora el desequilibrio dentro de ±0,5 % (1000 niveles); las paredes son la orden suelta más grande de cada lado fuera del primer 0,05 % (por ejemplo, 47.000 con 592 mil USDT), medidas contra el precio actual y marcadas si el precio ya las cruzó. El libro profundo se baja cada 5 min o cuando el precio se movió 0,25 %.
+3. **Detector de squeeze**: el «65/100 · INMINENTE» salía del top 20 (−92 %), del OI, de un L/S que en BTC casi siempre supera 1,35 y de las ventas de la vela, con funding negativo aunque la leyenda decía «funding alto». Ahora usa el libro de ±0,5 %, cada puntaje dice qué lo suma y los niveles son Bajo, Medio y Alto.
+4. **Spot**: la Lectura Rápida bajista dice «CONTEXTO DEFENSIVO · en spot: no comprar o proteger» en lugar de «favorable para shorts».
+5. **Calendario macro** en la hora local del celular y sin la columna de tipo, para que la tabla entre en pantalla.
 
 ## v15.5.3 (lo visto en el celular con BTC 1D)
 1. **Ficha de ayuda siempre al final**: el orden guardado en v15.5.1 la había dejado primera en Radar. Las fichas «Cómo se calcula…» quedan fijas al final, y una ficha nueva o renombrada aparece junto a su vecina de fábrica en lugar de saltar arriba de todo.
