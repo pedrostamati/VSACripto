@@ -1,6 +1,11 @@
-# VSA & Orderflow v15.5.5 · Anticipo validado
+# VSA & Orderflow v15.5.6 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.6 (primeros resultados del marcador en vivo)
+1. **Referencia correcta**: el Brier Skill del marcador se calculaba contra la tasa de suba de los propios vencidos. Con 3 vencidos en la misma dirección esa tasa da 0 % o 100 % y el resultado quedaba en «—». Ahora cada registro guarda la tasa base que la app conocía al registrarlo; los registros viejos, que no la tienen, se comparan contra 50 % y la tabla lo aclara.
+2. **Pocos casos, en gris**: una fila con menos de 30 vencidos va en gris, dice «3 de 30» y muestra el intervalo de confianza del 90 % (Wilson). Por ejemplo, 3 de 3 dentro de la banda es compatible con una cobertura real de 53 %, así que «100 %» todavía no significa nada.
+3. **Se registra lo que se ve**: el Anticipo (factores) registra la lectura que muestra la pantalla (sin ventaja medida, la que no está corregida) y espera a que termine la prueba de ventaja para hacerlo, así el registro lleva su tasa base. Antes registraba el número corregido, que podía marcar una llamada alcista que la pantalla no mostraba.
 
 ## v15.5.5 (lo visto en el celular a las 22 h)
 1. **Mapa de 11 temporalidades**: pintaba rojo o verde con reglas que la misma app marcaba «sin evidencia», «débil» o «poca muestra» (por ejemplo, «COMPRA FUERTE» en 15m con neto −0,40 %). Ahora el color lleno queda para reglas con evidencia en el par (el mismo criterio del Plan); el resto muestra su lado con una línea fina, y la etiqueta pierde el «FUERTE» y va en gris.
