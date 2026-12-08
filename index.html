@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>VSA &amp; Orderflow v15.5.6 · Anticipo validado &amp; Quant Suite</title>
+  <title>VSA &amp; Orderflow v15.5.7 · Anticipo validado &amp; Quant Suite</title>
   <meta name="description" content="Terminal cuantitativa VSA &amp; Orderflow v15.5 (Anticipo v2: volatilidad HAR con cobertura medida, régimen diario y marcador en vivo): 70 reglas, Edge Lab OOS con Brier Score, Anticipo calibrado, Ranking Cross-Sectional, Paper Trading y alertas 24/7.">
   <meta name="theme-color" content="#090d16">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -940,7 +940,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
     <div class="brand">
       <svg class="logo-img" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><defs><linearGradient id="vsaLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="36" height="36" rx="9" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/><rect x="7" y="19" width="4" height="10" rx="1.5" fill="#38bdf8"/><rect x="13" y="13" width="4" height="16" rx="1.5" fill="url(#vsaLg)"/><rect x="19" y="16" width="4" height="13" rx="1.5" fill="#10b981"/><rect x="25" y="8" width="4" height="21" rx="1.5" fill="#34d399"/><path d="M7 14 L15 9 L21 12 L28 6" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="brand-txt">
-        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.6</span></div>
+        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.7</span></div>
         <div class="brand-s">Anticipo validado · volatilidad · régimen · marcador en vivo</div>
       </div>
     </div>
@@ -1086,6 +1086,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
         <summary>Cómo se calcula todo esto (v15.5 · sin trampas)</summary>
         <div class="method-body">
           <p><b>Solo velas cerradas y cero sesgo de futuro.</b> Cada regla se evalúa sobre velas cerradas (reloj del servidor de Binance). Perfil de volumen (60 velas previas), VWAP anclado, medias, ATR, régimen de volatilidad y puntajes z usan estrictamente datos previos. Entrada siempre en la apertura de la vela siguiente.</p>
+          <p><b>Novedades v15.5.7:</b> el motor de 7 pilares ya no dice «Subida/Bajada inminente» (es un puntaje sin validar) y sus alarmas explican eso en lugar de prometer probabilidades; el régimen del Anticipo clásico muestra cuánto lleva y cuántas veces cambió (el «se sostiene 100 %» no era un pronóstico); en la evidencia de una regla, el p va junto a lo que mide (contra entrar en una vela cualquiera); en spot, una regla de venta se lee también como salida; el alcance del libro se mide contra el precio actual, igual que las paredes.</p>
           <p><b>Novedades v15.5.6:</b> el marcador en vivo compara cada pronóstico con la tasa base que la app conocía al registrarlo (antes, con la de los propios vencidos, que con pocos casos daba «—»), registra el número que muestra la pantalla, pone en gris las filas con menos de 30 vencidos y muestra el intervalo de confianza de cada porcentaje.</p>
           <p><b>Novedades v15.5.5:</b> el mapa de 11 temporalidades pinta de color lleno solo las reglas con evidencia en el par (las demás muestran su lado con una línea fina y sin «FUERTE»); el marcador dice cuándo vence el próximo pronóstico; el L/S de cuentas se compara con su última semana en vez de un umbral fijo que BTC supera casi siempre.</p>
           <p><b>Novedades v15.5.4:</b> sin ventaja medida, el Anticipo clásico muestra la lectura cruda de los factores con título neutro (la calibración podía dar vuelta el título); el libro se mide dentro de ±0,5 % con 1000 niveles (el top 20 salta de −90 % a +90 % en segundos) y las paredes son la orden suelta más grande de cada lado; el detector de squeeze dice qué suma cada puntaje y ya no usa «inminente»; en spot, la Lectura Rápida bajista se presenta como defensa; el calendario macro va en hora local.</p>
@@ -1281,7 +1282,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 </div>
 
   <script>
-/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-08.v15.5.6 (Anticipo v2 validado) */
+/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-08.v15.5.7 (Anticipo v2 validado) */
 /* ============================================================================
    VSA & ORDERFLOW · NÚCLEO CUANTITATIVO (v3.0)
    Corre igual en el navegador y en Node.js (pruebas). No toca el DOM ni la red.
@@ -1876,7 +1877,7 @@ var RULES = [
     t: function (x) { return x.c > x.hi5 && x.dPa > 0.85 && x.clv > 0.55 && x.rvol > 1.85 && x.shareZ > 1.8; },
     v: function (x) { return ['ΔP ' + fatr(x.dPa), 'RVOL ' + fx(x.rvol), 'Compras ' + fz(x.shareZ), 'CLV ' + fsig(x.clv)]; },
     d: 'Explosión alcista con volumen y compras agresivas rompiendo máximos recientes: cierre forzado de posiciones cortas (Short Squeeze en curso).' },
-  { id: 58, code: 'V58', cat: 'SQUEEZE', name: 'Short Squeeze inminente (trampa bajista / absorción)', bias: 1, tag: 'PRE-SQUEEZE', pts: 1.9,
+  { id: 58, code: 'V58', cat: 'SQUEEZE', name: 'Pre-squeeze de cortos (trampa bajista / absorción)', bias: 1, tag: 'PRE-SQUEEZE', pts: 1.9,
     f: { esc: 'Mín < Mín(10) · Cierre > Mín(10) · Mecha inf. > 35 % · Compras > 56 % y crecientes · RVOL > 1,35' },
     t: function (x) { return x.l < x.lo10 && x.c > x.lo10 && x.loW > 0.35 && x.share > 0.56 && x.share > x.share1 && x.rvol > 1.35; },
     v: function (x) { return ['Mín ' + fpx(x.l) + ' < Mín10 ' + fpx(x.lo10), 'Mecha inf. ' + fshare(x.loW), 'Compras ' + fshare(x.share), 'RVOL ' + fx(x.rvol)]; },
@@ -2929,13 +2930,18 @@ function forecastNow(an, ctx) {
   if (outside > 0 && flowF > 0.15 && isNum(x.rvol) && x.rvol > 1.1) setups.push({ id: 'accUp', side: 1, title: 'Aceptación sobre el valor', detail: 'Cierre por encima de VAH con flujo comprador. El imán deja de ser el POC y el camino fácil es la liquidez de arriba.' });
   if (outside < 0 && flowF < -0.15 && isNum(x.rvol) && x.rvol > 1.1) setups.push({ id: 'accDn', side: -1, title: 'Aceptación bajo el valor', detail: 'Cierre bajo VAL con flujo vendedor. El camino de menor resistencia busca la liquidez de abajo.' });
   var cnt = { '1': { '1': 0, '0': 0, '-1': 0 }, '0': { '1': 0, '0': 0, '-1': 0 }, '-1': { '1': 0, '0': 0, '-1': 0 } };
-  var prev = null;
+  var prev = null, regChg = 0, regWin = 0;
   for (var t = Math.max(an.start || 0, i - 80); t <= i; t++) {
     var ft = an.feats[t]; if (!ft) continue;
     var stt = String(ft.trendReg || 0);
     if (prev && cnt[prev] && cnt[prev][stt] != null) cnt[prev][stt]++;
-    prev = stt;
+    if (prev && prev !== stt) regChg++;
+    prev = stt; regWin++;
   }
+  // v15.5.7: «se sostiene 100 %» era la frecuencia de quedarse igual de una vela a la siguiente; con un régimen hecho de medias
+  // móviles casi siempre da 95-100 % y no es un pronóstico. Se muestra cuánto lleva y cuántas veces cambió.
+  var regAge = 0;
+  for (var t3 = i; t3 >= 0; t3--) { var f3 = an.feats[t3]; if (!f3 || String(f3.trendReg || 0) !== String(x.trendReg || 0)) break; regAge++; }
   var cur = String(x.trendReg || 0), row = cnt[cur] || { '1': 0, '0': 0, '-1': 0 };
   var tot = row['1'] + row['0'] + row['-1'];
   var pStay = tot >= 8 ? row[cur] / tot : (cur === '0' ? 0.62 : 0.74);
@@ -3004,7 +3010,7 @@ function forecastNow(an, ctx) {
     trendF: trendF, flowF: flowF, bookF: bookF, bookOk: bookOk, htfF: htfF, magnetF: magnetF, posF: posF, mtfF: mtfF,
     coil: coil, coilDir: coilDir, eta: eta, volComp: volComp, mr: mr, setups: setups,
     horizons: horizons, path: path, agree: agree, voteN: voteN, call: call, callCls: callCls,
-    upLvl: upLvl, dnLvl: dnLvl, magnets: magnets.slice(0, 6), pStay: pStay, pFlip: pFlip, regime: x.trendReg || 0
+    upLvl: upLvl, dnLvl: dnLvl, magnets: magnets.slice(0, 6), pStay: pStay, pFlip: pFlip, regAge: regAge, regChg: regChg, regWin: regWin, regime: x.trendReg || 0
   };
 }
 
@@ -3426,7 +3432,7 @@ function trackStats(list) {
   return by;
 }
 
-var API = { v: '15.5.6', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
+var API = { v: '15.5.7', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
   tsmomRule: tsmomRule, TS_L: TS_L, dirSkill: dirSkill, trackKey: trackKey, trackResolve: trackResolve, trackStats: trackStats, wilson: wilson };
 root.VSA2 = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3436,7 +3442,7 @@ root.VSA2 = API;
    ============================================================================ */
 (function (root) {
 'use strict';
-var VSA_BUILD = 'v15.5.6';
+var VSA_BUILD = 'v15.5.7';
 if (typeof window !== 'undefined' && window.__vsaDidBoot && window.__vsaBuild !== VSA_BUILD) {
   window.__vsaBuild = VSA_BUILD;
   try { location.reload(); } catch (eR) {}
@@ -3680,10 +3686,10 @@ function depthWalls(market, sym) {
         if (d <= 0.005) near += usd;
         if (d >= 0.0005 && (!best || usd > best.usd)) best = { p: p, usd: usd };
       });
-      return { wall: best || { p: 0, usd: 0 }, reach: far, near: near };
+      return { wall: best || { p: 0, usd: 0 }, reach: far, near: near, last: +rows[rows.length - 1][0] };
     }
     var B = side(bids), A = side(asks);
-    return { mid: mid, bidWall: B.wall, askWall: A.wall, reachLo: -B.reach, reachHi: A.reach,
+    return { mid: mid, bidWall: B.wall, askWall: A.wall, reachLo: -B.reach, reachHi: A.reach, pLo: B.last, pHi: A.last,
       imb: B.near + A.near > 0 ? (B.near - A.near) / (B.near + A.near) : 0, bidNear: B.near, askNear: A.near, at: Date.now() };
   });
 }
@@ -4197,8 +4203,8 @@ function evLine(x, bias, h) {
     s.push('acierto neto ' + fshare(x.hit) + ' (IC ' + fshare(x.ci[0]) + '–' + fshare(x.ci[1]) + ')');
     s.push('neto ' + fpct(x.net) + (isNum(x.tNet) && x.n >= 10 ? ' (t ' + fnum(x.tNet, 1) + ')' : ''));
   } else s.push('mov. medio ' + fpct(x.mean));
-  s.push('exceso ' + fpct(x.excess));
-  if (isNum(x.p)) s.push('p ' + fnum(x.p, 4) + (x.bh ? ' BH✓' : (x.bhH ? ' BH(h)✓' : '')));
+  // v15.5.7: el p es el de la prueba de permutación del exceso (contra entrar en una vela cualquiera), no el del neto: se muestran juntos
+  s.push('vs. vela cualquiera ' + fpct(x.excess) + (isNum(x.p) ? ' (p ' + fnum(x.p, 4) + (x.bh ? ' BH✓' : (x.bhH ? ' BH(h)✓' : '')) + ')' : ''));
   return s.join(' · ');
 }
 function labelFor(an, tf, id) {
@@ -6323,7 +6329,7 @@ if (typeof VSA_GLOSSARY !== 'undefined') {
     t: 'Detector de Ignición Alcista (6 Pilares)',
     q: 'Semáforo de confluencia (0 a 100) que evalúa 6 factores independientes al mismo tiempo.',
     h: 'Combina Tendencia EMA 21/50, Flujo Comprador (CVD/RVOL), Compresión/NR7, Demanda Spot Real (Coinbase + Spot CVD), Combustible (RS vs BTC / Funding) y Ventana Macro limpia.',
-    u: 'Cuando alcanza ≥ 75/100 puede disparar alarma automática y Telegram. Nunca garantiza el futuro al 100%, pero concentra las entradas donde más probabilidades convergen.'
+    u: 'Cuando alcanza ≥ 75/100 puede disparar alarma automática y Telegram. Es un puntaje heurístico sin validar: el marcador en vivo mide cómo les va a sus alarmas.'
   };
   VSA_GLOSSARY['ordenar fichas'] = {
     t: 'Ordenar y Arrastrar Fichas (⇅)',
@@ -7075,8 +7081,8 @@ function computeDirectionalIgnition(an, mx, mac, ticker, micro, hm) {
   var side = buyScore >= 75 && buyScore > sellScore + 10 ? 1
     : sellScore >= 75 && sellScore > buyScore + 10 ? -1 : 0;
   var verdict = !macroClean ? 'ESPERAR · Evento Macro binario en curso'
-    : side > 0 ? 'ANTICIPACIÓN DE COMPRA (ALTA CONFLUENCIA)'
-    : side < 0 ? 'ANTICIPACIÓN DE VENTA / SHORT (ALTA CONFLUENCIA)'
+    : side > 0 ? 'CONFLUENCIA COMPRADORA ALTA · sin validar'
+    : side < 0 ? (mk() === 'spot' ? 'CONFLUENCIA VENDEDORA ALTA · sin validar (en spot: revisar el stop)' : 'CONFLUENCIA VENDEDORA ALTA · sin validar')
     : (buyScore >= 55 && buyScore > sellScore) ? 'VIGILAR COMPRA · Esperar ruptura del gatillo'
     : (sellScore >= 55 && sellScore > buyScore) ? 'VIGILAR VENTA · Esperar quiebre del gatillo'
     : 'NO OPERAR · Ruido / sin ventaja clara';
@@ -7119,9 +7125,9 @@ renderIgnition = function () {
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;margin-bottom:8px"><b>' + esc(d.verdict) + '</b>' +
     '<label style="font-size:11.5px;cursor:pointer"><input type="checkbox" id="igAlertChk"' + (S.igAlertOn ? ' checked' : '') + ' style="width:auto;min-height:0;vertical-align:middle"> Alertar Compra/Venta ≥ 75/100</label></div>' +
     '<div class="ig-dual">' +
-    '<div class="ig-side' + (d.buyScore >= 75 ? ' hot-buy' : '') + '"><div style="display:flex;justify-content:space-between;font-size:12px"><b>📈 Subida Inminente (COMPRA)</b><b class="c-bull">' + d.buyScore + '/100 (' + d.buyCnt + '/7)</b></div>' +
+    '<div class="ig-side' + (d.buyScore >= 75 ? ' hot-buy' : '') + '"><div style="display:flex;justify-content:space-between;font-size:12px"><b>📈 Puntaje COMPRA</b><b class="c-bull">' + d.buyScore + '/100 (' + d.buyCnt + '/7)</b></div>' +
     '<div class="ig-bar"><div class="ig-fill" style="width:' + d.buyScore + '%;background:#10b981"></div></div></div>' +
-    '<div class="ig-side' + (d.sellScore >= 75 ? ' hot-sell' : '') + '"><div style="display:flex;justify-content:space-between;font-size:12px"><b>📉 Bajada Inminente (VENTA)</b><b class="c-bear">' + d.sellScore + '/100 (' + d.sellCnt + '/7)</b></div>' +
+    '<div class="ig-side' + (d.sellScore >= 75 ? ' hot-sell' : '') + '"><div style="display:flex;justify-content:space-between;font-size:12px"><b>📉 Puntaje VENTA</b><b class="c-bear">' + d.sellScore + '/100 (' + d.sellCnt + '/7)</b></div>' +
     '<div class="ig-bar"><div class="ig-fill" style="width:' + d.sellScore + '%;background:#ef4444"></div></div></div>' +
     '</div>' + trigHtml +
     (typeof a2IgnitionNote === 'function' ? a2IgnitionNote(d, tf) : '') +
@@ -7162,7 +7168,7 @@ renderIgnition = function () {
   if (typeof VSA_GLOSSARY === 'undefined') return;
   var extra = {
     'aprendizaje causal': { t: 'Aprendizaje Causal Adaptativo (L2 Logistic)', q: 'Modelo estadístico online que ajusta automáticamente el peso de 6 factores para cada moneda y temporalidad.', h: 'Entrena barra a barra usando únicamente datos pasados y mide su Brier Skill Score fuera de muestra (OOS). Si el BSS reciente es ≤ 0%, encoge la probabilidad hacia 50% para no engañarte.', u: 'Confiá más en las proyecciones cuando el BSS OOS sea positivo (> +1%).' },
-    'ignición bajista': { t: 'Anticipación de Venta / Bajada Inminente', q: 'Detector de confluencia bajista de 7 pilares (0 a 100) simétrico al detector de compra.', h: 'Combina tendencia bajo EMA21/50, presión vendedora CVD/RVOL, compresión, distribución Spot/Perps, exceso de largos en Funding, imán de liquidaciones abajo y modelo adaptativo.', u: 'Sirve tanto para abrir Shorts en Futuros como para proteger tus tenencias en Spot antes de una caída fuerte.' },
+    'ignición bajista': { t: 'Puntaje VENTA (7 pilares)', q: 'Puntaje de confluencia bajista de 7 pilares (0 a 100), simétrico al de compra.', h: 'Combina tendencia bajo EMA21/50, presión vendedora CVD/RVOL, compresión, distribución Spot/Perps, exceso de largos en Funding, imán de liquidaciones abajo y modelo adaptativo.', u: 'Heurístico sin validar: medilo en el marcador en vivo antes de usarlo. En spot, a lo sumo es un aviso para revisar el stop.' },
     'gatillo de confirmación': { t: 'Gatillo de Confirmación (Trigger)', q: 'Nivel exacto de precio que debe romperse para validar una anticipación de compra o venta.', h: 'Evita entrar "adivinando" demasiado pronto: exige que el mercado confirme rompiendo el máximo (Compra) o perdiendo el mínimo (Venta) más un margen de ATR.', u: 'Usá el gatillo como orden Stop-Limit o alarma de entrada, y respetá el SL y 1R/BE calculados al lado.' },
     'imán de liquidez': { t: 'Imán de Liquidez (Heatmap)', q: 'Dirección hacia donde se concentra la mayor cantidad de dinero en liquidaciones abiertas.', h: 'Si más del 55% de la liquidez estimada está arriba (cortos), suma punto alcista; si más del 55% está abajo (largos), suma punto bajista.', u: 'Combinalo siempre con flujo CVD y tendencia, nunca aislado.' }
   };
@@ -7379,15 +7385,15 @@ explainSignalContext = function (titleOrText) {
   if (s.indexOf('anticipación compra') >= 0 || s.indexOf('ignición alcista') >= 0) {
     return {
       que: 'Se alinearon al mismo tiempo al menos 5 de los 7 pilares independientes a favor de una subida (tendencia EMA, flujo comprador CVD/RVOL, compresión de energía, demanda Spot real, combustible de Funding/RS, imán de liquidez arriba y modelo adaptativo OOS sin evento Macro bloqueando).',
-      sig: 'No es una garantía del 100%, pero es el escenario de mayor probabilidad estadística de ruptura alcista que puede detectar la terminal antes de que el movimiento se escape.',
-      hacer: '1) Mirá el Gatillo de Confirmación exacto en la tarjeta del Radar: comprá únicamente si el precio supera ese nivel (o dejá una orden Stop-Limit). 2) Colocá el Stop Loss técnico en el nivel indicado (arriesgando máximo 1% de tu cuenta). 3) Cuando llegue a 1R, subí el SL a tu entrada (Breakeven) y dejá correr hacia el objetivo 2R.'
+      sig: 'Es un puntaje heurístico sin validar: los puntos de cada pilar son fijos y no hay historia para medirlo hacia atrás. El marcador en vivo registra cada alarma y la puntúa a las 6 velas; hasta tener al menos 30 vencidas no se sabe si sirve.',
+      hacer: '1) No la tomes como entrada por sí sola. 2) Mirá el régimen diario (Anticipo v2): si está AFUERA, esta alarma va contra la única regla de dirección validada. 3) Si igual entrás, que sea con stop definido y tamaño chico, y revisá cómo les va a estas alarmas en el marcador.'
     };
   }
   if (s.indexOf('anticipación venta') >= 0 || s.indexOf('bajada inminente') >= 0) {
     return {
       que: 'Se alinearon simultáneamente la mayoría de los 7 pilares independientes en sentido bajista: pérdida de tendencia EMA, presión vendedora agresiva en CVD/RVOL, distribución en Spot/Perps, exceso de largos apalancados e imán de liquidaciones debajo del precio.',
-      sig: 'Aumenta fuertemente la probabilidad de una caída rápida o barrida de liquidez hacia abajo. Es una señal clave tanto para proteger ganancias en Spot como para buscar Shorts en Futuros.',
-      hacer: '1) Si tenés esta moneda comprada en Spot, evaluá tomar ganancias parciales o ajustar tu Stop Loss para proteger capital. 2) Si operás Shorts en Futuros, esperá que el precio pierda el Gatillo de Confirmación exacto, colocá el SL arriba del nivel indicado y activá Breakeven al alcanzar 1R.'
+      sig: 'Es un puntaje heurístico sin validar: los puntos de cada pilar son fijos y no hay historia para medirlo hacia atrás. El marcador en vivo registra cada alarma y la puntúa a las 6 velas; hasta tener al menos 30 vencidas no se sabe si sirve.',
+      hacer: '1) En spot, a lo sumo es un aviso para revisar tu stop o el tamaño de la posición, no una orden de venta. 2) Mirá el régimen diario (Anticipo v2), que sí está validado para varias semanas. 3) Los niveles de corto del gatillo tienen la misma falta de validación.'
     };
   }
   var base = _origExplainV12(titleOrText);
@@ -8822,7 +8828,7 @@ function computeOscillatorsSuite(an) {
   var sqNow = sqOn[n - 1], sqPrev = sqOn[n - 2], momNow = sqMom[n - 1];
   var sqBars = 0;
   for (i = n - 1; i >= 20 && sqOn[i]; i--) sqBars++;
-  var sqStatus = sqNow ? ('COMPRESIÓN ACTIVA (' + sqBars + 'v) · Explosión inminente')
+  var sqStatus = sqNow ? ('COMPRESIÓN ACTIVA (' + sqBars + 'v) · la volatilidad suele volver a su media; no dice hacia dónde')
     : (sqPrev && !sqNow) ? (momNow >= 0 ? 'DISPARO ALCISTA TTM SQUEEZE ↑' : 'DISPARO BAJISTA TTM SQUEEZE ↓')
     : 'Sin compresión extrema';
   var sqCls = sqNow ? 'warn' : (sqPrev && !sqNow ? (momNow >= 0 ? 'bull' : 'bear') : 'mut');
@@ -9600,7 +9606,8 @@ function flush() {
     if (S.tab === 'rules' && (all || selDirty || d.rules)) renderRules();
     if (S.tab === 'scan' && (all || d.scan)) renderScan();
     if (S.tab === 'opps' && (all || d.opps)) renderOppsTab();
-    $('#footInfo').textContent = S.demo ? 'Modo demostración.' : (D.Net.lastHost ? 'Servidor: ' + D.Net.lastHost.replace('https://', '') + '.' : '');
+    // v15.5.7: spot y futuros salen de servidores distintos; antes se mostraba solo el último que respondió
+    $('#footInfo').textContent = S.demo ? 'Modo demostración.' : (D.Net.lastHost ? 'Servidores: spot ' + D.HOSTS.spot[D.Net.hostIdx.spot || 0].replace('https://', '') + ' · futuros ' + D.HOSTS.futures[D.Net.hostIdx.futures || 0].replace('https://', '') + '.' : '');
   } catch (e) { if (window.console) console.error(e); }
 }
 function renderStatus() {
@@ -9714,7 +9721,7 @@ function renderMicro() {
       '<div class="grid2" style="margin-top:7px">' +
       tile('Pared Compradora (Bid Wall)', bw.p > 0 ? fpx(bw.p) : '—', fvol(bw.usd) + ' USDT (' + bwDist + ')', bwGone ? 'c-mut' : 'c-bull') +
       tile('Pared Vendedora (Ask Wall)', aw.p > 0 ? fpx(aw.p) : '—', fvol(aw.usd) + ' USDT (' + awDist + ')', awGone ? 'c-mut' : 'c-bear') +
-      '</div>' + (dp ? '<div class="card-sub">Orden suelta más grande de cada lado en los 1000 niveles del libro (llega de ' + fpct(dp.reachLo) + ' a ' + fpct(dp.reachHi) + '), sin contar el primer 0,05 %. Se baja cada 5 min o si el precio se movió 0,25 %. Se mueven y se cancelan: no son soporte ni resistencia garantizados.</div>' : '<div class="card-sub">Cargando el libro profundo (1000 niveles)…</div>') + '</div>';
+      '</div>' + (dp ? '<div class="card-sub">Orden suelta más grande de cada lado en los 1000 niveles del libro (llega de ' + fpct((dp.pLo > 0 && mid0 > 0 ? dp.pLo / mid0 - 1 : dp.reachLo)) + ' a ' + fpct((dp.pHi > 0 && mid0 > 0 ? dp.pHi / mid0 - 1 : dp.reachHi)) + ' del precio actual), sin contar el primer 0,05 %. Se baja cada 5 min o si el precio se movió 0,25 %. Se mueven y se cancelan: no son soporte ni resistencia garantizados.</div>' : '<div class="card-sub">Cargando el libro profundo (1000 niveles)…</div>') + '</div>';
   }
 
   // ─── Radar en vivo de Short Squeeze, Short Selling y Zonas de Liquidación ───
@@ -10041,7 +10048,7 @@ function renderAnticipo() {
     '<div class="fc-fac">' +
     facBar('Tendencia', fc.trendF) + facBar('Flujo', fc.flowF) + facBar('HTF ' + esc(V.htfFor(tf, S.set.regimeHtf).toUpperCase()), fc.htfF) + facBar('Valor', fc.magnetF) + facBar('Libro', fc.bookF, fc.bookOk, S.obook && V.TFMAP[tf].ms > 3e5 ? 'n/a' : 'n/d') + facBar('Posición', fc.posF, Math.abs(fc.posF) > 0.05 || !!(S.micro && isNum(S.micro.funding))) + facBar('Multi-TF', fc.mtfF) +
     '</div>' +
-    '<div class="fc-meta"><span>Deriva Kalman <b>' + drift + '</b></span><span>Vol EWMA <b>' + fnum(fc.sig * 100, 2) + ' %</b>/vela</span><span>Bobina <b>' + Math.round(fc.coil * 100) + '</b></span><span>Régimen ' + regName + ' se sostiene <b>' + Math.round(fc.pStay * 100) + ' %</b></span><span>Giro reciente <b>' + Math.round(fc.pFlip * 100) + ' %</b></span></div>' +
+    '<div class="fc-meta"><span>Deriva Kalman <b>' + drift + '</b></span><span>Vol EWMA <b>' + fnum(fc.sig * 100, 2) + ' %</b>/vela</span><span>Bobina <b>' + Math.round(fc.coil * 100) + '</b></span><span>Régimen ' + regName + ' hace <b>' + fc.regAge + '</b> velas</span><span><b>' + fc.regChg + '</b> cambios de régimen en las últimas ' + fc.regWin + ' velas</span></div>' +
     '<div class="fc-block"><div class="fc-h">Qué puede dispararse antes del movimiento</div>' + sus + '</div>' +
     '<div class="fc-split"><div><div class="fc-h">Disparadores</div>' +
     '<div class="fc-trig"><span class="c-bull">Arriba</span> cierre sobre <b>' + (fc.upLvl ? fpx(fc.upLvl) : '—') + '</b><div class="s">aceptación: el cono deja de ser simétrico</div></div>' +
@@ -10202,8 +10209,14 @@ function renderPlan() {
   var tsc = S.a2 && S.a2.ts && S.a2.ts.coin && String(S.a2.ts.coin.key).indexOf((S.sym || '') + '|') === 0 ? S.a2.ts.coin.v : null;
   var regTxt = tsc ? ' (hoy <b>' + (tsc.inNow ? 'ADENTRO' : 'AFUERA') + '</b>: ' + tsc.votes + ' de 3 momentos positivos)' : '';
   var noEvBox = evOk ? '' : '<div class="warnbox">Regla activa <b>' + esc(labText(p.label) || 'sin evidencia') + '</b> en este par: no es una señal para operar. Para decidir, mirá el régimen diario' + regTxt + ' y el rango del <b>Anticipo v2</b>.</div>';
+  // v15.5.7: en spot no hay cortos; la misma evidencia leída como «tener la moneda después de la señal»
+  var spotRead = '';
+  if (ev && ev.n && r.bias < 0 && isNum(ev.mean) && isNum(ev.excess)) {
+    var hH = p.h || ev.h, holdAfter = -ev.mean, holdAny = ev.excess - ev.mean;
+    spotRead = '<div class="vstat" style="padding:0 12px 8px">' + esc('En spot, leída como salida: después de esta señal, tener ' + baseOf(S.set.sym) + ' ' + hH + ' velas rindió en promedio ' + fpct(holdAfter) + ', contra ' + fpct(holdAny) + ' entrando en una vela cualquiera del mismo período (' + ev.n + ' casos).') + '</div>';
+  }
   if (p.sellSpot) {
-    el.innerHTML = head + ruleHead + evx +
+    el.innerHTML = head + ruleHead + evx + spotRead +
       (evOk ? '<div class="warnbox">Señal de venta en <b>Spot</b>: si tenés ' + esc(baseOf(S.set.sym)) + ', sugiere vender o reducir; si no tenés, evitar comprar ahora. Para operar esta señal en corto, cambiá el selector superior a <b>Futuros</b>.</div>' : noEvBox) +
       '<div class="pad row-btns" style="padding-top:0"><button type="button" class="pbtn sm" id="planCopy">Copiar</button><button type="button" class="pbtn sm" id="planToFut">Ver en Futuros</button></div>';
     return;
@@ -12172,7 +12185,7 @@ function renderAnticipo2() {
   else {
     var h6 = har.hs.filter(function (x) { return x.h === 6; })[0] || har.hs[0], ok6 = a2HarOk(h6);
     var lead = ok6
-      ? 'En ' + a2Hz(h6.h, tf).toLowerCase() + ' el movimiento esperado es <b>±' + a2Pct(h6.b80, 2) + '</b> (en esta serie, el ' + a2Pct(h6.cov80, 0) + ' de las veces cayó dentro de esa banda). Probabilidad de que supere el movimiento típico (±' + a2Pct(h6.medMove, 2) + '): <b>' + a2Pct(h6.pBig, 0) + '</b>' + (isNum(h6.bssBig) && h6.bssBig > 0 ? '.' : ' <span class="c-mut">(en este par esa probabilidad no le ganó a decir 50 %)</span>.')
+      ? 'En ' + a2Hz(h6.h, tf).toLowerCase() + ' la banda del 80 % es <b>±' + a2Pct(h6.b80, 2) + '</b> (en esta serie, el ' + a2Pct(h6.cov80, 0) + ' de las veces el cierre cayó dentro). Probabilidad de que supere el movimiento típico (±' + a2Pct(h6.medMove, 2) + '): <b>' + a2Pct(h6.pBig, 0) + '</b>' + (isNum(h6.bssBig) && h6.bssBig > 0 ? '.' : ' <span class="c-mut">(en este par esa probabilidad no le ganó a decir 50 %)</span>.')
       : 'En ' + a2Hz(h6.h, tf).toLowerCase() + ' la volatilidad no se deja anticipar mejor que con el promedio en esta serie (R² ' + a2Pct(h6.r2) + '). La banda de abajo es igual de honesta en cobertura, pero no cambia mucho de un día a otro.';
     var reg = '', sep = h6.quint && h6.quint[0] > 0 ? h6.quint[4] / h6.quint[0] : NaN, sepOk = isNum(sep) && sep >= 1.4;
     var sepTxt = 'movimiento medio a ' + h6.h + ' velas: ' + a2Pct(h6.quint[4], 2) + ' en el quintil de vol pronosticada más alto contra ' + a2Pct(h6.quint[0], 2) + ' en el más bajo';
