@@ -1,6 +1,14 @@
-# VSA & Orderflow v15.5.6 · Anticipo validado
+# VSA & Orderflow v15.5.7 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.7 (lo visto en el celular a las 3 h)
+1. **7 pilares sin «inminente»**: las barras dicen «Puntaje COMPRA» y «Puntaje VENTA», y el veredicto alto dice «CONFLUENCIA … · sin validar». La explicación de sus alarmas decía «el escenario de mayor probabilidad estadística» y «aumenta fuertemente la probabilidad de una caída»; el puntaje nunca se midió. Ahora dice que es heurístico, que el marcador lo está midiendo y que no es una entrada por sí solo. Lo mismo en el glosario, en la compresión TTM («explosión inminente») y en el nombre de V58 (también en el backend).
+2. **Régimen del Anticipo clásico**: «Régimen bajista se sostiene 100 %» era la frecuencia de quedarse igual de una vela a la siguiente en las últimas 80 velas; con un régimen hecho de medias móviles casi siempre da 95–100 % y no pronostica nada. Ahora muestra cuántas velas lleva y cuántas veces cambió.
+3. **Evidencia de las reglas**: «neto +2,62 % (t 1,1) · exceso +6,50 % · p 0,0087» mezclaba dos pruebas. El p es el de la permutación del exceso contra entrar en una vela cualquiera; ahora va junto a eso: «vs. vela cualquiera +6,50 % (p 0,0087)». El t 1,1 sigue diciendo que el neto no se distingue de cero.
+4. **Regla de venta en spot, leída como salida**: el Plan agrega cuánto rindió tener la moneda después de la señal contra una vela cualquiera (en BTC 1D, V24: −2,86 % contra +3,64 % a 24 velas, 38 casos).
+5. **Libro**: el alcance de los 1000 niveles se mide contra el precio actual, igual que las paredes (antes una pared a +0,81 % aparecía fuera de un libro que «llegaba» a +0,76 %).
+6. **Textos**: el Anticipo v2 dice «la banda del 80 % es ±X %» en lugar de «el movimiento esperado es ±X %»; el pie muestra los dos servidores (spot y futuros).
 
 ## v15.5.6 (primeros resultados del marcador en vivo)
 1. **Referencia correcta**: el Brier Skill del marcador se calculaba contra la tasa de suba de los propios vencidos. Con 3 vencidos en la misma dirección esa tasa da 0 % o 100 % y el resultado quedaba en «—». Ahora cada registro guarda la tasa base que la app conocía al registrarlo; los registros viejos, que no la tienen, se comparan contra 50 % y la tabla lo aclara.
