@@ -605,24 +605,35 @@ public static class Program
         return $"\n📘 Qué significa: {detail}\n🎯 Cómo actuar: {action}";
     }
 
-    private static readonly DateTimeOffset[] FomcDatesUtc =
-    {
-        DateTimeOffset.Parse("2026-01-28T19:00:00Z"), DateTimeOffset.Parse("2026-03-18T18:00:00Z"),
-        DateTimeOffset.Parse("2026-04-29T18:00:00Z"), DateTimeOffset.Parse("2026-06-17T18:00:00Z"),
-        DateTimeOffset.Parse("2026-07-29T18:00:00Z"), DateTimeOffset.Parse("2026-09-16T18:00:00Z"),
-        DateTimeOffset.Parse("2026-10-28T18:00:00Z"), DateTimeOffset.Parse("2026-12-09T19:00:00Z"),
-        DateTimeOffset.Parse("2027-01-27T19:00:00Z"), DateTimeOffset.Parse("2027-03-17T18:00:00Z"),
-        DateTimeOffset.Parse("2027-04-28T18:00:00Z"), DateTimeOffset.Parse("2027-06-09T18:00:00Z"),
-        DateTimeOffset.Parse("2027-07-28T18:00:00Z"), DateTimeOffset.Parse("2027-09-15T18:00:00Z"),
-        DateTimeOffset.Parse("2027-10-27T18:00:00Z"), DateTimeOffset.Parse("2027-12-08T19:00:00Z")
-    };
+    // v15.5.3: fechas oficiales (Fed: calendario 2027 revisado el 12/11/2026; BLS: CPI y Employment Situation) ya pasadas a UTC
+    // con el horario de verano de EE.UU. Antes el freno macro solo miraba el FOMC y tenía el calendario 2027 viejo.
+    private static readonly DateTimeOffset[] FomcDatesUtc = ParseUtc(
+        "2026-01-28T19:00:00Z", "2026-03-18T18:00:00Z", "2026-04-29T18:00:00Z", "2026-06-17T18:00:00Z",
+        "2026-07-29T18:00:00Z", "2026-09-16T18:00:00Z", "2026-10-28T18:00:00Z", "2026-12-09T19:00:00Z",
+        "2027-01-27T19:00:00Z", "2027-03-17T18:00:00Z", "2027-04-28T18:00:00Z", "2027-06-09T18:00:00Z",
+        "2027-07-28T18:00:00Z", "2027-09-15T18:00:00Z", "2027-11-17T19:00:00Z", "2028-01-26T19:00:00Z"
+    );
+    private static readonly DateTimeOffset[] CpiDatesUtc = ParseUtc(
+        "2026-11-10T13:30:00Z", "2026-12-10T13:30:00Z", "2027-01-13T13:30:00Z", "2027-02-11T13:30:00Z",
+        "2027-03-10T13:30:00Z", "2027-04-13T12:30:00Z", "2027-05-12T12:30:00Z", "2027-06-10T12:30:00Z",
+        "2027-07-14T12:30:00Z", "2027-08-11T12:30:00Z", "2027-09-14T12:30:00Z", "2027-10-14T12:30:00Z",
+        "2027-11-10T13:30:00Z", "2027-12-10T13:30:00Z"
+    );
+    private static readonly DateTimeOffset[] NfpDatesUtc = ParseUtc(
+        "2026-11-06T13:30:00Z", "2026-12-04T13:30:00Z", "2027-01-08T13:30:00Z", "2027-02-05T13:30:00Z",
+        "2027-03-05T13:30:00Z", "2027-04-02T12:30:00Z", "2027-05-07T12:30:00Z", "2027-06-04T12:30:00Z",
+        "2027-07-02T12:30:00Z", "2027-08-06T12:30:00Z", "2027-09-03T12:30:00Z", "2027-10-08T12:30:00Z",
+        "2027-11-05T12:30:00Z", "2027-12-03T13:30:00Z"
+    );
 
-    private static bool IsInMacroWindowUtc(DateTimeOffset now)
-    {
-        foreach (var d in FomcDatesUtc)
-            if (Math.Abs((now - d).TotalHours) <= 4.0) return true;
-        return false;
-    }
+    private static DateTimeOffset[] ParseUtc(params string[] iso) =>
+        iso.Select(x => DateTimeOffset.Parse(x, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal)).ToArray();
+
+    private static IEnumerable<(string Kind, DateTimeOffset At)> MacroEventsUtc() =>
+        FomcDatesUtc.Select(d => ("FOMC", d)).Concat(CpiDatesUtc.Select(d => ("CPI", d))).Concat(NfpDatesUtc.Select(d => ("NFP", d))).OrderBy(e => e.Item2);
+
+    private static bool IsInMacroWindowUtc(DateTimeOffset now) =>
+        MacroEventsUtc().Any(e => Math.Abs((now - e.At).TotalHours) <= 4.0);
 
     private static bool IsKillSwitchTripped(PaperState paper, PaperConfig pcfg, long nowMs)
     {
@@ -672,9 +683,9 @@ public static class Program
         }
         catch { }
 
-        var nextFomc = FomcDatesUtc.FirstOrDefault(d => d > nowUtc);
-        string fomcLine = nextFomc != default ? $"\n📅 Próximo FOMC: {nextFomc:yyyy-MM-dd HH:mm} UTC (en {(int)(nextFomc - nowUtc).TotalHours}h)" : "";
-        string msg = $"☀️ REPORTE DIARIO VSA & ORDERFLOW v15.4 ({today}){breadthLine}{ocLine}{fomcLine}\n{BuildPaperAuditSummary(paper)}\n🎯 Recordatorio: priorizá señales en Killzone Londres/NY y respetá tu Kill Switch diario.";
+        var nextMacro = MacroEventsUtc().Where(e => e.At > nowUtc).Take(2).ToList();
+        string fomcLine = nextMacro.Count > 0 ? "\n📅 Próximos eventos macro: " + string.Join(" · ", nextMacro.Select(e => $"{e.Kind} {e.At:yyyy-MM-dd HH:mm} UTC (en {(int)(e.At - nowUtc).TotalHours}h)")) : "";
+        string msg = $"☀️ REPORTE DIARIO VSA & ORDERFLOW v15.5.3 ({today}){breadthLine}{ocLine}{fomcLine}\n{BuildPaperAuditSummary(paper)}\n🎯 Recordatorio: priorizá señales en Killzone Londres/NY y respetá tu Kill Switch diario.";
         await SendTelegramAsync(tgToken, tgChat, msg);
         state.LastDailyReportDate = today;
     }
