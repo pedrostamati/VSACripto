@@ -1,6 +1,16 @@
-# VSA & Orderflow v15.5.2 · Anticipo validado
+# VSA & Orderflow v15.5.3 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.3 (lo visto en el celular con BTC 1D)
+1. **Ficha de ayuda siempre al final**: el orden guardado en v15.5.1 la había dejado primera en Radar. Las fichas «Cómo se calcula…» quedan fijas al final, y una ficha nueva o renombrada aparece junto a su vecina de fábrica en lugar de saltar arriba de todo.
+2. **Calendario macro con fechas oficiales** (BLS y Fed) y horario de verano de EE.UU.: CPI de noviembre el 10/12/2026 (la app decía 14/12), NFP de diciembre el 8/1/2027 (decía 1/1, feriado), FOMC 2027 según el calendario revisado el 12/11/2026 (sin decisión en octubre; la de diciembre pasa al 17/11). Fuera de la tabla, el NFP sale de la regla del BLS (reproduce las 14 fechas oficiales cargadas). El backend usa las mismas fechas y su freno macro ahora cubre CPI y NFP, no solo el FOMC.
+3. **Anticipo v2**: dice desde qué cierre se miden las bandas y cuándo cierra «1 vela» (en 1D era la vela del día, casi cerrada) y compara con el precio actual. Las llamadas fuertes muestran su referencia sin ventaja (mismo reparto compra/venta, solo con la deriva de la muestra): en BTC 1D, +54 pb contra +11 pb.
+4. **Sin ventaja medida no hay «probabilidad»**: el Anticipo clásico (también en EQUILIBRIO), los colores de su tabla, el acuerdo entre temporalidades y el modelo adaptativo muestran la tasa base cuando la prueba vela por vela no encuentra ventaja. El factor HTF dice su temporalidad (en 1D es 1W, EMA 50/200).
+5. **Libro de órdenes**: el top 20 de BTCUSDT cubre ±0,02 %, así que sus «paredes» eran el mejor bid/ask. Ahora las paredes salen de 1000 niveles (±0,7–1,2 %) agrupados cada 0,1 %, con refresco cada 5 minutos; el desequilibrio del top 20 solo entra en el pronóstico en velas de hasta 5 minutos.
+6. **Spot**: el lado VENTA del motor de 7 pilares se presenta como referencia de salida, no como corto. El plan operativo muestra el estado del régimen diario y avisa cuando una compra con evidencia va contra un régimen AFUERA.
+7. **Alarma de RSI extremo**: en lugar de afirmar que «históricamente rebota», mide qué pasó en el par después de lecturas así. En BTC 1D: 18 casos sin solaparse, a 6 velas 50 % arriba y −1,69 % de media, contra 55 % y +0,38 % de cualquier ventana de 6 velas (t −1,0).
+8. **Sesiones**: horario de Wall Street con horario de verano; la etiqueta de liquidez sale del volumen medido de la franja (antes era fija por hora). El delta de la vela en formación muestra su unidad.
 
 ## v15.5.2 (mediciones estables y orden de fichas)
 1. **Mediciones ancladas al reloj**: la prueba de dirección, la cobertura de las bandas, los reentrenos del modelo de volatilidad y la ventana del modelo adaptativo eligen sus velas por número absoluto de vela (`round(t / duración)`), no por posición dentro de la ventana descargada. Antes, cada vela nueva corría la «fase» del muestreo y las métricas saltaban sin que cambiara el mercado: en 13 velas seguidas de BTC 1h la tasa base variaba 3,5 puntos y el Brier Skill 1,65 puntos; ahora 0 y 0,26 puntos. Los resultados sobre 45 pares no cambian (HAR gana en 44 de 45; cobertura mediana del 80 % entre 77,6 % y 80,3 %; adaptativo fiable en 0 de 180 casos).
