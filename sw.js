@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vsa-orderflow-v15-5-3';
+const CACHE_NAME = 'vsa-orderflow-v15-5-4';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
