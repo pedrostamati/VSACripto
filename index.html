@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>VSA &amp; Orderflow v15.5.8 · Anticipo validado &amp; Quant Suite</title>
+  <title>VSA &amp; Orderflow v15.5.9 · Anticipo validado &amp; Quant Suite</title>
   <meta name="description" content="Terminal cuantitativa VSA &amp; Orderflow v15.5 (Anticipo v2: volatilidad HAR con cobertura medida, régimen diario y marcador en vivo): 70 reglas, Edge Lab OOS con Brier Score, Anticipo calibrado, Ranking Cross-Sectional, Paper Trading y alertas 24/7.">
   <meta name="theme-color" content="#090d16">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -712,6 +712,7 @@ html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .qr-card{padding:10px 12px;border-left:4px solid #38bdf8}
 .qr-card.bull{border-left-color:#10b981}.qr-card.bear{border-left-color:#ef4444}.qr-card.warn{border-left-color:#f59e0b}
 .qr-title{font-size:13px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.qr-title > span:first-child{flex:1 1 auto}.qr-title .vsa-col-btn{order:1}.qr-title > .chip{order:2}
 .qr-text{font-size:12px;color:var(--tx2);line-height:1.45}
 .alarm-guide{margin-top:10px;text-align:left;background:rgba(15,23,42,.72);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.45}
 .alarm-guide div{margin-bottom:6px}.alarm-guide div:last-child{margin-bottom:0}
@@ -940,7 +941,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
     <div class="brand">
       <svg class="logo-img" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><defs><linearGradient id="vsaLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="36" height="36" rx="9" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/><rect x="7" y="19" width="4" height="10" rx="1.5" fill="#38bdf8"/><rect x="13" y="13" width="4" height="16" rx="1.5" fill="url(#vsaLg)"/><rect x="19" y="16" width="4" height="13" rx="1.5" fill="#10b981"/><rect x="25" y="8" width="4" height="21" rx="1.5" fill="#34d399"/><path d="M7 14 L15 9 L21 12 L28 6" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="brand-txt">
-        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.8</span></div>
+        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.9</span></div>
         <div class="brand-s">Anticipo validado · volatilidad · régimen · marcador en vivo</div>
       </div>
     </div>
@@ -1086,6 +1087,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
         <summary>Cómo se calcula todo esto (v15.5 · sin trampas)</summary>
         <div class="method-body">
           <p><b>Solo velas cerradas y cero sesgo de futuro.</b> Cada regla se evalúa sobre velas cerradas (reloj del servidor de Binance). Perfil de volumen (60 velas previas), VWAP anclado, medias, ATR, régimen de volatilidad y puntajes z usan estrictamente datos previos. Entrada siempre en la apertura de la vela siguiente.</p>
+          <p><b>Novedades v15.5.9:</b> el porcentaje del Anticipo clásico es exactamente el modelo que se prueba vela por vela: libro, posición y multi-TF (que solo existen en vivo) se muestran pero no suman, y la prueba y la calibración usan el mismo Hurst y el mismo régimen del marco mayor que la lectura en vivo; la referencia de salida en spot se compara con la banda de 1 vela del modelo de volatilidad; los niveles de liquidación «imán» pasan a ser lo que son (cuentas para una posición abierta ahora).</p>
           <p><b>Novedades v15.5.8:</b> los botones «−» de las fichas ya no desaparecen mientras llegan trades; el Anticipo clásico dice cuántos factores tiran para cada lado en lugar de «se cancelan» y «Acuerdo 0»; los pilares dicen qué miden (CVD spot 30 h, liquidaciones estimadas); las alarmas de stablecoins se presentan como contexto, no como señal.</p>
           <p><b>Novedades v15.5.7:</b> el motor de 7 pilares ya no dice «Subida/Bajada inminente» (es un puntaje sin validar) y sus alarmas explican eso en lugar de prometer probabilidades; el régimen del Anticipo clásico muestra cuánto lleva y cuántas veces cambió (el «se sostiene 100 %» no era un pronóstico); en la evidencia de una regla, el p va junto a lo que mide (contra entrar en una vela cualquiera); en spot, una regla de venta se lee también como salida; el alcance del libro se mide contra el precio actual, igual que las paredes.</p>
           <p><b>Novedades v15.5.6:</b> el marcador en vivo compara cada pronóstico con la tasa base que la app conocía al registrarlo (antes, con la de los propios vencidos, que con pocos casos daba «—»), registra el número que muestra la pantalla, pone en gris las filas con menos de 30 vencidos y muestra el intervalo de confianza de cada porcentaje.</p>
@@ -1283,7 +1285,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 </div>
 
   <script>
-/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-08.v15.5.8 (Anticipo v2 validado) */
+/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-08.v15.5.9 (Anticipo v2 validado) */
 /* ============================================================================
    VSA & ORDERFLOW · NÚCLEO CUANTITATIVO (v3.0)
    Corre igual en el navegador y en Node.js (pruebas). No toca el DOM ni la red.
@@ -2881,7 +2883,9 @@ function forecastNow(an, ctx) {
     if (mc.funding <= -0.00015) { posF += 0.55; posNote = 'cortos pagando funding'; }
     else if (mc.funding >= 0.0003) { posF -= 0.55; posNote = 'largos pagando funding'; }
     if (isNum(mc.oiChg24h) && mc.oiChg24h > 0.03) posF += posF >= 0 ? 0.2 : -0.2;
-    if (isNum(mc.lsRatio)) { if (mc.lsRatio < 0.9) posF += 0.15; else if (mc.lsRatio > 1.45) posF -= 0.15; }
+    // v15.5.9: el L/S de BTC casi siempre supera 1,45; si está la comparación con su semana, se usa esa
+    if (isNum(mc.lsZ)) { if (mc.lsZ < -1) posF += 0.15; else if (mc.lsZ > 1) posF -= 0.15; }
+    else if (isNum(mc.lsRatio)) { if (mc.lsRatio < 0.9) posF += 0.15; else if (mc.lsRatio > 1.45) posF -= 0.15; }
     posF = Math.max(-1, Math.min(1, posF));
   }
   var mtfF = isNum(ctx.mtf) ? Math.max(-1, Math.min(1, ctx.mtf)) : 0;
@@ -2958,8 +2962,11 @@ function forecastNow(an, ctx) {
     var wPos = 0.65 * Math.exp(-h / 16);
     var wMtf = 0.35 + 0.65 * (1 - Math.exp(-h / 8));
     var wCoil = coil * Math.exp(-Math.pow(Math.log(Math.max(h, 0.5) / 6), 2) / 1.15);
-    var raw = 1.15 * wTrend * trendF + 1.25 * wFlow * flowF + 0.9 * wBook * bookF + 0.95 * wHtf * htfF + 0.75 * wMag * magnetF + 0.5 * wPos * posF + 0.55 * wMtf * mtfF + 1.0 * wCoil * coilDir;
-    var wSum = 1.15 * wTrend + 1.25 * wFlow + 0.9 * wBook + 0.95 * wHtf + 0.75 * wMag + 0.5 * wPos + 0.55 * wMtf + 1.0 * Math.abs(wCoil);
+    // v15.5.9: libro, posición (funding, OI, L/S) y multi-TF solo existen en vivo: no hay historia para probarlos. Se muestran,
+    // pero no entran en la combinación, que queda idéntica a la que se prueba vela por vela (en la historia valen 0, el libro
+    // no tiene peso y los pesos de posición y multi-TF diluyen igual). Antes el número en vivo era otro modelo que el probado.
+    var raw = 1.15 * wTrend * trendF + 1.25 * wFlow * flowF + 0.95 * wHtf * htfF + 0.75 * wMag * magnetF + 1.0 * wCoil * coilDir;
+    var wSum = 1.15 * wTrend + 1.25 * wFlow + 0.95 * wHtf + 0.75 * wMag + 0.5 * wPos + 0.55 * wMtf + 1.0 * Math.abs(wCoil);
     var align = wSum > 0 ? raw / wSum : 0;
     var temp = 0.62 + Math.max(0, hurst - 0.5) * 0.7;
     var z = Math.tanh(align * 1.35) * temp;
@@ -2976,9 +2983,7 @@ function forecastNow(an, ctx) {
     var b80h = h ? 1.28155 * sig * Math.sqrt(h) : 0, b50h = h ? 0.67449 * sig * Math.sqrt(h) : 0;
     path.push({ h: h, mid: px * Math.exp(muH), lo80: px * Math.exp(muH - b80h), hi80: px * Math.exp(muH + b80h), lo50: px * Math.exp(muH - b50h), hi50: px * Math.exp(muH + b50h) });
   }
-  var votes = [trendF, flowF, htfF, magnetF, mtfF];
-  if (bookOk) votes.push(bookF);
-  if (Math.abs(posF) > 0.2) votes.push(posF);
+  var votes = [trendF, flowF, htfF, magnetF];   // v15.5.9: solo los factores que también existen en la historia
   var p6 = horizons[2].pUp;
   var mainSign = p6 >= 0.545 ? 1 : p6 <= 0.455 ? -1 : 0;
   var agreeN = 0, voteN = 0;
@@ -2990,9 +2995,9 @@ function forecastNow(an, ctx) {
   else if (p6 >= 0.545) { call = 'SESGO ALCISTA'; callCls = 'bull'; }
   else if (p6 <= 0.455) { call = 'SESGO BAJISTA'; callCls = 'bear'; }
   else { call = 'EQUILIBRIO'; callCls = 'mut'; }
-  var upLvl = null, dnLvl = null;
-  [x.hi20, x.vah, x.hi10, x.hi5].forEach(function (lv) { if (lv > px * 1.0002 && (upLvl == null || lv < upLvl)) upLvl = lv; });
-  [x.lo20, x.val, x.lo10, x.lo5].forEach(function (lv) { if (lv > 0 && lv < px * 0.9998 && (dnLvl == null || lv > dnLvl)) dnLvl = lv; });
+  var upLvl = null, dnLvl = null, upName = '', dnName = '';
+  [[x.hi20, 'máximo de 20 velas'], [x.vah, 'VAH'], [x.hi10, 'máximo de 10 velas'], [x.hi5, 'máximo de 5 velas']].forEach(function (q) { var lv = q[0]; if (lv > px * 1.0002 && (upLvl == null || lv < upLvl)) { upLvl = lv; upName = q[1]; } });
+  [[x.lo20, 'mínimo de 20 velas'], [x.val, 'VAL'], [x.lo10, 'mínimo de 10 velas'], [x.lo5, 'mínimo de 5 velas']].forEach(function (q) { var lv = q[0]; if (lv > 0 && lv < px * 0.9998 && (dnLvl == null || lv > dnLvl)) { dnLvl = lv; dnName = q[1]; } });
   var magnets = [];
   function addMag(name, lv, why) { if (isNum(lv) && lv > 0) magnets.push({ name: name, px: lv, atr: atr > 0 ? (lv - px) / atr : NaN, why: why }); }
   addMag('POC', x.poc, 'más volumen');
@@ -3011,7 +3016,7 @@ function forecastNow(an, ctx) {
     trendF: trendF, flowF: flowF, bookF: bookF, bookOk: bookOk, htfF: htfF, magnetF: magnetF, posF: posF, mtfF: mtfF,
     coil: coil, coilDir: coilDir, eta: eta, volComp: volComp, mr: mr, setups: setups,
     horizons: horizons, path: path, agree: agree, voteN: voteN, call: call, callCls: callCls,
-    upLvl: upLvl, dnLvl: dnLvl, magnets: magnets.slice(0, 6), pStay: pStay, pFlip: pFlip, regAge: regAge, regChg: regChg, regWin: regWin, regime: x.trendReg || 0
+    upLvl: upLvl, dnLvl: dnLvl, upName: upName, dnName: dnName, magnets: magnets.slice(0, 6), pStay: pStay, pFlip: pFlip, regAge: regAge, regChg: regChg, regWin: regWin, regime: x.trendReg || 0
   };
 }
 
@@ -3058,10 +3063,10 @@ function fitCalLogit(zs, ys) {
   }
   return { ok: true, a: a, b: b, n: n, up: ups / n, brier0: b0 / n, brier1: b1 / n };
 }
-function forecastCalibrate(an) {
+function forecastCalibrate(an, reg) {
   if (!an || !an.c || an.n < 160 || !an.feats) return null;
   var last = an.c[an.n - 1];
-  var key = an.n + '|' + (last ? last.t : 0);
+  var key = an.n + '|' + (last ? last.t : 0) + '|' + (reg && reg.key ? reg.key : 0);
   if (an._cal && an._cal.key === key) return an._cal.v;
   var HS = [1, 3, 6, 12, 24];
   var i0 = Math.max(an.start || 0, 90);
@@ -3072,16 +3077,12 @@ function forecastCalibrate(an) {
     for (var c = 0; c < an.n; c++) closes[c] = an.c[c].c;
     var Z = [[], [], [], [], []], Y = [[], [], [], [], []];
     var step = Math.max(1, Math.floor((i1 - i0) / 220));
-    var hurst = 0.5, hurstI = -100;
     for (var i = i0; i <= i1; i += step) {
       if (!(closes[i] > 0)) continue;
-      if (i - hurstI >= 12) {
-        var hv = hurstRS(closes, i, 100);
-        hurst = isNum(hv) ? hv : 0.5;
-        hurstI = i;
-      }
-      var fc = null;
-      try { fc = forecastNow(an, { i: i, px: closes[i], hurst: hurst, calib: true }); } catch (e) { fc = null; }
+      // v15.5.9: mismo modelo que en vivo y que la prueba de ventaja: Hurst de cada vela y régimen del marco mayor de cada vela
+      // (antes el Hurst se refrescaba cada 12 velas y el factor HTF valía 0, así que se calibraba otro modelo)
+      var hv = hurstRS(closes, i, 100), fc = null;
+      try { fc = forecastNow(an, { i: i, px: closes[i], hurst: isNum(hv) ? hv : 0.5, htfDir: reg && reg.dir ? reg.dir[i] : 0, calib: true }); } catch (e) { fc = null; }
       if (!fc || !fc.horizons || fc.horizons.length < 5) continue;
       for (var h = 0; h < 5; h++) {
         var j = i + HS[h];
@@ -3433,7 +3434,7 @@ function trackStats(list) {
   return by;
 }
 
-var API = { v: '15.5.8', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
+var API = { v: '15.5.9', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
   tsmomRule: tsmomRule, TS_L: TS_L, dirSkill: dirSkill, trackKey: trackKey, trackResolve: trackResolve, trackStats: trackStats, wilson: wilson };
 root.VSA2 = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3443,7 +3444,7 @@ root.VSA2 = API;
    ============================================================================ */
 (function (root) {
 'use strict';
-var VSA_BUILD = 'v15.5.8';
+var VSA_BUILD = 'v15.5.9';
 if (typeof window !== 'undefined' && window.__vsaDidBoot && window.__vsaBuild !== VSA_BUILD) {
   window.__vsaBuild = VSA_BUILD;
   try { location.reload(); } catch (eR) {}
@@ -7117,7 +7118,13 @@ renderIgnition = function () {
     trigHtml = '<div class="ig-trig"><b>🎯 Gatillo de Confirmación COMPRA:</b> esperar ruptura sobre <b>' + fpx(d.buyPlan.trig) + '</b> · SL <b>' + fpx(d.buyPlan.sl) + '</b> · 1R/BE <b>' + fpx(d.buyPlan.tp1) + '</b> · Obj 2R <b>' + fpx(d.buyPlan.tp2) + '</b></div>';
   } else if (!domBuy && d.sellPlan && mk() === 'spot') {
     // v15.5.3: en spot no hay cortos; el lado venta solo sirve para salir o para no comprar
-    trigHtml = '<div class="ig-trig"><b>🎯 Lado VENTA en spot (sin cortos):</b> si tenés ' + esc(baseOf(S.set.sym)) + ', un cierre bajo <b>' + fpx(d.sellPlan.trig) + '</b> es la referencia para salir o achicar; si no tenés, esto no es una entrada. Los niveles de corto (SL ' + fpx(d.sellPlan.sl) + ' · objetivo ' + fpx(d.sellPlan.tp2) + ') solo aplican en Futuros.</div>';
+    // v15.5.9: la referencia se compara con la banda de 1 vela del modelo de volatilidad (lo que sí está medido)
+    var harS = typeof a2Har === 'function' ? a2Har(tf) : null, h1S = harS && harS.hs ? harS.hs.filter(function (x) { return x.h === 1; })[0] : null;
+    var lcS = an && an.n ? an.c[an.n - 1].c : NaN, dS = lcS > 0 ? Math.log(d.sellPlan.trig / lcS) : NaN, noiseS = '';
+    if (h1S && isNum(h1S.b80) && isNum(dS)) noiseS = ' Está a ' + fsig((Math.exp(dS) - 1) * 100, 1) + ' % del último cierre, ' + (Math.abs(dS) < h1S.b80
+      ? '<b>dentro</b> de la banda del 80 % de 1 vela (±' + a2Pct(h1S.b80, 2) + ' en el Anticipo v2): un día normal puede cerrar ahí, así que como salida se activa seguido por ruido.'
+      : 'fuera de la banda del 80 % de 1 vela (±' + a2Pct(h1S.b80, 2) + ' en el Anticipo v2): un día normal no llega.');
+    trigHtml = '<div class="ig-trig"><b>🎯 Lado VENTA en spot (sin cortos):</b> si tenés ' + esc(baseOf(S.set.sym)) + ', un cierre bajo <b>' + fpx(d.sellPlan.trig) + '</b> es la referencia del motor para salir o achicar (sin validar); si no tenés, esto no es una entrada.' + noiseS + ' Los niveles de corto (SL ' + fpx(d.sellPlan.sl) + ' · objetivo ' + fpx(d.sellPlan.tp2) + ') solo aplican en Futuros.</div>';
   } else if (!domBuy && d.sellPlan) {
     trigHtml = '<div class="ig-trig"><b>🎯 Gatillo de Confirmación VENTA / SHORT:</b> esperar quiebre bajo <b>' + fpx(d.sellPlan.trig) + '</b> · SL <b>' + fpx(d.sellPlan.sl) + '</b> · 1R/BE <b>' + fpx(d.sellPlan.tp1) + '</b> · Obj 2R <b>' + fpx(d.sellPlan.tp2) + '</b></div>';
   }
@@ -9695,10 +9702,11 @@ function renderMicro() {
     else if (mc.funding >= 0.0003) { sqTxt = 'Largos cargados'; sqCls = 'warn'; }
   }
   if (mc && isNum(mc.oiChg24h) && tk && isNum(tk.chg)) {
-    if (tk.chg > 0 && mc.oiChg24h > 0.01) oiDiag = 'Nuevos largos (sólido)';
-    else if (tk.chg > 0 && mc.oiChg24h < -0.01) oiDiag = 'Cierre de cortos';
-    else if (tk.chg < 0 && mc.oiChg24h > 0.01) oiDiag = 'Nuevos cortos (presión)';
-    else if (tk.chg < 0 && mc.oiChg24h < -0.01) oiDiag = 'Liquidación de largos';
+    // v15.5.9: descripción sin adjetivos; con OI y precio no se distingue un cierre voluntario de una liquidación
+    if (tk.chg > 0 && mc.oiChg24h > 0.01) oiDiag = 'Entran largos';
+    else if (tk.chg > 0 && mc.oiChg24h < -0.01) oiDiag = 'Salen cortos';
+    else if (tk.chg < 0 && mc.oiChg24h > 0.01) oiDiag = 'Entran cortos';
+    else if (tk.chg < 0 && mc.oiChg24h < -0.01) oiDiag = 'Salen largos';
     else oiDiag = 'OI estable';
   }
   var tile = function (t, v, s, cls) { return '<div class="tile"><div class="t">' + t + '</div><div class="v ' + (cls || '') + '">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; };
@@ -9766,16 +9774,16 @@ function renderMicro() {
   var liqHtml = '';
   if (isNum(refP) && refP > 0) {
     liqHtml = '<div class="liq-grid">' +
-      '<div class="liq-col"><div class="lh c-bull">🎯 Imán Short Squeeze (liq. cortos arriba)</div>' +
+      '<div class="liq-col"><div class="lh c-bull">Cortos abiertos ahora: se liquidarían en</div>' +
       '<div class="liq-ln"><span>Cortos 50x (+1,9 %)</span><b>' + fpx(refP * 1.019) + '</b></div>' +
       '<div class="liq-ln"><span>Cortos 25x (+3,8 %)</span><b>' + fpx(refP * 1.038) + '</b></div>' +
       '<div class="liq-ln"><span>Cortos 10x (+9,5 %)</span><b>' + fpx(refP * 1.095) + '</b></div></div>' +
-      '<div class="liq-col"><div class="lh c-bear">🧲 Imán Short Selling (liq. largos abajo)</div>' +
+      '<div class="liq-col"><div class="lh c-bear">Largos abiertos ahora: se liquidarían en</div>' +
       '<div class="liq-ln"><span>Largos 50x (−1,9 %)</span><b>' + fpx(refP * 0.981) + '</b></div>' +
       '<div class="liq-ln"><span>Largos 25x (−3,8 %)</span><b>' + fpx(refP * 0.962) + '</b></div>' +
       '<div class="liq-ln"><span>Largos 10x (−9,5 %)</span><b>' + fpx(refP * 0.905) + '</b></div></div></div>';
   }
-  if (liqHtml) liqHtml += '<div class="card-sub" style="margin-top:6px">Niveles teóricos según apalancamiento (≈ 1/apalancamiento): no son datos de liquidaciones reales.</div>';
+  if (liqHtml) liqHtml += '<div class="card-sub" style="margin-top:6px">Cuentas de apalancamiento (≈ 1/apalancamiento) para una posición abierta ahora: se mueven con el precio. No son liquidaciones reales ni un imán: dónde están las de verdad depende de a qué precio entraron las posiciones existentes.</div>';
   var sqBoxHtml = '<div class="sq-box"><div class="kick">⚡ Detector en vivo · Short Squeeze vs Short Selling · heurístico (puntaje no validado)</div>' +
     '<div class="sq-meters">' +
     '<div class="sq-m"><div class="sq-m-h"><span class="c-bull">Short Squeeze</span><span>' + sqScore + '/100 · ' + esc(sqState) + '</span></div>' +
@@ -9789,7 +9797,7 @@ function renderMicro() {
     '<div class="micro-grid">' +
     tile('Funding (8h)', mc && isNum(mc.funding) ? fpct(mc.funding, 4) : 'N/D', mc && isNum(mc.fundingApr) ? 'APR ' + fpct(mc.fundingApr, 1) : 'sin perpetuo', fCls) +
     tile('Open Interest', mc && isNum(mc.oiUsd) ? fvol(mc.oiUsd) + ' $' : 'N/D', mc && isNum(mc.oiChg24h) ? '24h ' + fpct(mc.oiChg24h, 1) + (isNum(mc.oiChg1h) ? ' · 1h ' + fpct(mc.oiChg1h, 1) : '') : '—', oiCls) +
-    tile('Flujo OI vs Precio', oiDiag, mc && isNum(mc.basis) ? 'Basis ' + fpct(mc.basis, 3) : '—') +
+    tile('Flujo OI vs Precio', oiDiag, (mc && isNum(mc.oiChg24h) && tk && isNum(tk.chg) ? 'OI ' + fpct(mc.oiChg24h, 1) + ' · precio ' + fpct(tk.chg, 1) + ' (24 h)' : '') + (mc && isNum(mc.basis) ? (mc && isNum(mc.oiChg24h) ? ' · ' : '') + 'basis ' + fpct(mc.basis, 3) : '')) +
     tile('Long/Short Global', mc && isNum(mc.lsRatio) ? fnum(mc.lsRatio, 2) : 'N/D', mc && isNum(mc.longAcc) ? fshare(mc.longAcc) + ' cuentas Long' + (isNum(mc.lsZ) ? ' · ' + fsig(mc.lsZ, 1) + ' σ vs. 7 días' : '') : '—') +
     '</div>' + obHtml + sqBoxHtml;
 }
@@ -9831,7 +9839,13 @@ function applyCal(an, fc) {
   if (!fc || fc._calDone) return fc;
   fc._calDone = true;
   var cal = null;
-  try { cal = V.forecastCalibrate(an); } catch (e) { cal = null; }
+  // v15.5.9: la calibración usa el régimen del marco mayor de cada vela, igual que la lectura en vivo y la prueba de ventaja
+  var regC = null;
+  try {
+    var htfIdC = V.htfFor(an.tf, S.set.regimeHtf), htfCl = S.data[htfIdC] && S.data[htfIdC].closed;
+    if (htfCl && htfCl.length > 60 && htfIdC !== an.tf) { regC = V.htfRegimeSeries(an.c, htfCl); regC.key = htfIdC + '|' + htfCl[htfCl.length - 1].t + '|' + htfCl.length; }
+  } catch (eR) { regC = null; }
+  try { cal = V.forecastCalibrate(an, regC); } catch (e) { cal = null; }
   if (!cal || !cal.fits) { fc.cal = null; return fc; }
   fc.horizons.forEach(function (h, idx) {
     var fit = cal.fits[idx];
@@ -9967,9 +9981,7 @@ function renderAnticipo() {
   }
   // v15.5.8: cuántos factores tiran para cada lado (mismo umbral que el acuerdo). «Se cancelan» era falso cuando 4 de 5 tiraban
   // abajo y el semanal arriba; y el «Acuerdo 0» de una lectura neutra no decía nada.
-  var vts6 = [fc.trendF, fc.flowF, fc.htfF, fc.magnetF, fc.mtfF];
-  if (fc.bookOk) vts6.push(fc.bookF);
-  if (isNum(fc.posF) && Math.abs(fc.posF) > 0.2) vts6.push(fc.posF);
+  var vts6 = [fc.trendF, fc.flowF, fc.htfF, fc.magnetF];   // v15.5.9: los mismos que entran en el porcentaje
   var vDn6 = 0, vUp6 = 0;
   vts6.forEach(function (v) { if (!isNum(v) || Math.abs(v) < 0.12) return; if (v < 0) vDn6++; else vUp6++; });
   var nV6 = vDn6 + vUp6;
@@ -10038,8 +10050,11 @@ function renderAnticipo() {
   }
   if (noSk6) clockNarr += ' Son lecturas de factores sin ventaja medida (en 45 pares ninguna temporalidad le ganó a la tasa base): muestran si coinciden, no para dónde va.';
   var clockHtml = '<div class="fc-h" style="margin:10px 12px 0">Acuerdo entre temporalidades</div><div class="fc-clock">' + clockCells + '</div><div class="fc-cal">' + clockNarr + '</div>';
-  function facBar(name, v, known, naTxt) {
+  function facBar(name, v, known, naTxt, ctxOnly) {
+    // v15.5.9: los factores que solo existen en vivo se muestran apagados y no suman al porcentaje
+    if (ctxOnly) name += ' <i style="font-style:normal;font-size:.62rem;color:var(--tx3)">no suma</i>';
     if (known === false) return '<div class="fc-f"><span>' + name + '</span><div class="fc-track"><span class="mid"></span></div><b class="c-mut">' + (naTxt || 'n/d') + '</b></div>';
+    if (ctxOnly) { var magC = Math.min(1, Math.abs(v)), leftC = v >= 0 ? 50 : 50 - magC * 50; return '<div class="fc-f"><span>' + name + '</span><div class="fc-track"><span class="mid"></span><i style="left:' + leftC.toFixed(1) + '%;width:' + (magC * 50).toFixed(1) + '%;background:var(--tx3)"></i></div><b class="c-mut">' + (v > 0 ? '+' : '') + Math.round(v * 100) + '</b></div>'; }
     var mag = Math.min(1, Math.abs(v)), left = v >= 0 ? 50 : 50 - mag * 50;
     var col = v > 0.08 ? 'var(--bull)' : v < -0.08 ? 'var(--bear)' : 'var(--tx3)';
     var cls = v > 0.08 ? 'c-bull' : v < -0.08 ? 'c-bear' : 'c-mut';
@@ -10063,15 +10078,18 @@ function renderAnticipo() {
       : '<div class="fc-meter"><span>Acuerdo</span><b class="' + (noSk6 ? 'c-mut' : callCls6 === 'bull' ? 'c-bull' : 'c-bear') + '">' + (nV6 ? Math.round((callCls6 === 'bull' ? vUp6 : vDn6) / nV6 * 100) : 0) + '</b><i>' + nV6 + ' factores</i></div></div>') +
     hz + calHtml + clockHtml +
     '<div class="fc-fac">' +
-    facBar('Tendencia', fc.trendF) + facBar('Flujo', fc.flowF) + facBar('HTF ' + esc(V.htfFor(tf, S.set.regimeHtf).toUpperCase()), fc.htfF) + facBar('Valor', fc.magnetF) + facBar('Libro', fc.bookF, fc.bookOk, S.obook && V.TFMAP[tf].ms > 3e5 ? 'n/a' : 'n/d') + facBar('Posición', fc.posF, Math.abs(fc.posF) > 0.05 || !!(S.micro && isNum(S.micro.funding))) + facBar('Multi-TF', fc.mtfF) +
+    facBar('Tendencia', fc.trendF) + facBar('Flujo', fc.flowF) + facBar('HTF ' + esc(V.htfFor(tf, S.set.regimeHtf).toUpperCase()), fc.htfF) + facBar('Valor', fc.magnetF) + facBar('Libro', fc.bookF, fc.bookOk, S.obook && V.TFMAP[tf].ms > 3e5 ? 'n/a' : 'n/d', true) + facBar('Posición', fc.posF, Math.abs(fc.posF) > 0.05 || !!(S.micro && isNum(S.micro.funding)), null, true) + facBar('Multi-TF', fc.mtfF, true, null, true) +
+    '<div class="card-sub" style="padding:2px 0 0">Libro, Posición y Multi-TF solo existen en vivo: no hay historia para probarlos, así que no entran en el porcentaje. El porcentaje es exactamente el modelo que se prueba vela por vela arriba.</div>' +
     '</div>' +
     '<div class="fc-meta"><span>Deriva Kalman <b>' + drift + '</b></span><span>Vol EWMA <b>' + fnum(fc.sig * 100, 2) + ' %</b>/vela</span><span>Bobina <b>' + Math.round(fc.coil * 100) + '</b></span><span>Régimen ' + regName + ' hace <b>' + fc.regAge + '</b> velas</span><span><b>' + fc.regChg + '</b> cambios de régimen en las últimas ' + fc.regWin + ' velas</span></div>' +
     '<div class="fc-block"><div class="fc-h">Qué puede dispararse antes del movimiento</div>' + sus + '</div>' +
-    '<div class="fc-split"><div><div class="fc-h">Disparadores</div>' +
-    '<div class="fc-trig"><span class="c-bull">Arriba</span> cierre sobre <b>' + (fc.upLvl ? fpx(fc.upLvl) : '—') + '</b><div class="s">aceptación: el cono deja de ser simétrico</div></div>' +
-    '<div class="fc-trig"><span class="c-bear">Abajo</span> cierre bajo <b>' + (fc.dnLvl ? fpx(fc.dnLvl) : '—') + '</b><div class="s">el sesgo actual queda invalidado si era alcista</div></div></div>' +
+    '<div class="fc-split"><div><div class="fc-h">Niveles de estructura</div>' +
+    // v15.5.9: qué nivel es y a qué distancia; son referencias de estructura, no señales probadas
+    '<div class="fc-trig"><span class="c-bull">Arriba</span> cierre sobre <b>' + (fc.upLvl ? fpx(fc.upLvl) : '—') + '</b><div class="s">' + (fc.upLvl ? esc(fc.upName || 'nivel') + ' · ' + fsig((fc.upLvl / fc.px - 1) * 100, 1) + ' %' : 'sin nivel cercano') + '</div></div>' +
+    '<div class="fc-trig"><span class="c-bear">Abajo</span> cierre bajo <b>' + (fc.dnLvl ? fpx(fc.dnLvl) : '—') + '</b><div class="s">' + (fc.dnLvl ? esc(fc.dnName || 'nivel') + ' · ' + fsig((fc.dnLvl / fc.px - 1) * 100, 1) + ' %' : 'sin nivel cercano') + '</div></div>' +
+    '<div class="s c-mut" style="font-size:.7rem;margin-top:2px">Referencias de la estructura reciente, no señales probadas.</div></div>' +
     '<div><div class="fc-h">Imanes más cercanos</div><div class="fc-h2">Arriba</div>' + magRows(upM, 'Sin imán cercano arriba.') + '<div class="fc-h2">Abajo</div>' + magRows(dnM, 'Sin imán cercano abajo.') + '</div></div>' +
-    '<div class="note">Los pesos de los factores son fijos (no salen de un ajuste). Medido fuera de muestra sobre 45 pares de Binance spot (1h, 4h y 1d, hasta 8 años), este nowcast no le gana a la tasa base: Brier Skill entre −1 % y −2,5 % y AUC ≈ 0,50. Por eso arriba se muestra su prueba en esta serie y el número queda como lectura descriptiva. La banda es la volatilidad EWMA (λ 0,94); el rango con cobertura medida está en «Anticipo v2». En el gráfico, capa «Pronóstico», con el precio al borde derecho. La alarma de montaje (bobina, spring, upthrust) se prende en Alertas y no reemplaza a una regla con respaldo.</div>';
+    '<div class="note">Los pesos de los factores son fijos (no salen de un ajuste). Con la misma prueba de arriba sobre 45 pares de Binance spot (últimas 3000 velas de 1h, 4h y 1d), este nowcast no le gana a la tasa base: Brier Skill mediano entre −0,7 % y −1,4 %, ningún par de los 135 con ventaja y AUC ≈ 0,50. Por eso arriba se muestra su prueba en esta serie y el número queda como lectura descriptiva. La banda es la volatilidad EWMA (λ 0,94); el rango con cobertura medida está en «Anticipo v2». En el gráfico, capa «Pronóstico», con el precio al borde derecho. La alarma de montaje (bobina, spring, upthrust) se prende en Alertas y no reemplaza a una regla con respaldo.</div>';
 }
 function renderRadar() { if (typeof renderQuickRead === 'function') renderQuickRead(); if (typeof renderIgnition === 'function') renderIgnition(); if (typeof renderSessionsCard === 'function') renderSessionsCard(); if (typeof renderAnticipo2 === 'function') { try { renderAnticipo2(); } catch (eA2) { if (window.console) console.warn('Anticipo v2', eA2); } } renderAnticipo(); if (typeof renderAdaptiveForecastStrip === 'function') renderAdaptiveForecastStrip(); renderVerdict(); renderMicro(); if (typeof renderMacroPro === 'function') renderMacroPro(); renderForming(); renderPlan(); renderMtf(); if (typeof updateStickyQuote === 'function') updateStickyQuote(); }
 function renderVerdict() {
@@ -12121,9 +12139,12 @@ function a2Skill(tf) {
     S.a2.busy['sk|' + key] = 1;
     a2Queue(function () {
       var reg = htf && htf.length > 60 && htfId !== tf ? V.htfRegimeSeries(an.c, htf) : null, v = null;
+      // v15.5.9: el mismo Hurst que usa la lectura en vivo (antes la historia usaba 0,5 fijo: se probaba otro modelo)
+      var clsH = an.c.map(function (k) { return k.c; });
       try {
         v = V2.dirSkill(an.c, 6, function (i) {
-          var fc = V.forecastNow(an, { i: i, htfDir: reg ? reg.dir[i] : 0 });
+          var hv = V.hurstRS(clsH, i, 100);
+          var fc = V.forecastNow(an, { i: i, htfDir: reg ? reg.dir[i] : 0, hurst: isNum(hv) ? hv : 0.5 });
           return fc && fc.horizons && fc.horizons[2] ? fc.horizons[2].pUp : NaN;
         }, { from: Math.max(300, an.start + 60), cost: costRT(), tfMs: V.TFMAP[tf].ms });
       } catch (e) { v = null; }
@@ -12253,7 +12274,7 @@ function renderAnticipo2() {
       '<div><span>Llamadas fuertes</span><b>' + (sk.strongN ? a2Pct(sk.strongHit, 0) : '—') + '</b><i>' + (sk.strongN ? 'n ' + sk.strongN + ' · neto ' + fsig(sk.strongNet * 1e4, 0) + ' pb' + (isNum(sk.strongRefNet) ? '<br>sin ventaja: ' + a2Pct(sk.strongRefHit, 0) + ' · ' + fsig(sk.strongRefNet * 1e4, 0) + ' pb' : '') : 'ninguna') + '</i></div></div>' +
       '<div class="a2-cal">' + cal + '</div>' +
       '<div class="a2-lead">' + (sk.skill ? '✅ En esta serie el nowcast le ganó a la climatología fuera de muestra. Es la excepción: seguilo en el marcador en vivo antes de arriesgar capital.' : '⚠️ Sin ventaja medible: la dirección de las próximas 6 velas se comporta como ruido para este modelo. Probabilidad honesta de suba: <b>' + Math.round(sk.base * 100) + ' %</b> (la tasa base de los últimos ' + fnum(sk.days, 0) + ' días; cambia según la ventana, así que tomala como «cerca de la mitad», no como un número fino). Operar ese número cuesta ' + fnum(costRT() * 1e4, 0) + ' pb por ida y vuelta sin ventaja que los pague.') + '</div>' +
-      '<div class="a2-sub">Se evalúa un pronóstico cada 6 velas (sin solape) contra la climatología que se conocía en ese momento. El mismo protocolo sobre 45 pares de Binance spot dio Brier Skill entre −1 % y −2,5 % en 1h, 4h y 1d, y modelos nuevos con 40 variables tampoco superaron a la tasa base: la dirección de corto plazo no es la ventaja.</div>';
+      '<div class="a2-sub">Se evalúa un pronóstico cada 6 velas (sin solape) contra la climatología que se conocía en ese momento. El mismo protocolo sobre 45 pares de Binance spot (últimas 3000 velas) dio Brier Skill mediano entre −0,7 % y −1,4 % en 1h, 4h y 1d, sin ningún par con ventaja, y modelos nuevos con 40 variables tampoco superaron a la tasa base: la dirección de corto plazo no es la ventaja.</div>';
   }
   // registros direccionales de esta vela (para el marcador)
   try {

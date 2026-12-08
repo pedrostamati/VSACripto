@@ -1,6 +1,12 @@
-# VSA & Orderflow v15.5.8 · Anticipo validado
+# VSA & Orderflow v15.5.9 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.9 (el número que se ve es el que se probó)
+1. **Lectura en vivo = modelo probado**: el porcentaje del Anticipo clásico sumaba tres factores que solo existen en vivo (libro, posición y multi-TF); la prueba de ventaja y la calibración nunca los vieron. Además la prueba usaba Hurst 0,5 fijo y la calibración no usaba el régimen del marco mayor. En BTC 1D, con los datos de la prueba, en vivo daba 47,4 % y el modelo probado 53,0 %. Ahora esos tres factores se muestran apagados («no suma») y el porcentaje es exactamente el modelo que se prueba; la prueba y la calibración usan el Hurst y el régimen de cada vela, igual que en vivo. El multi-TF, además, promediaba reglas sin evidencia de 1m y 5m: pasaba de −14 a −100 en una hora.
+2. **Investigación repetida con el protocolo nuevo** (45 pares, últimas 3000 velas, misma prueba de la app): Brier Skill mediano −0,70 % en 1h, −1,44 % en 4h y −1,15 % en 1d (con Hurst 0,5 eran −0,46 %, −1,17 % y −0,83 %); AUC mediana 0,48–0,53; ningún par de los 135 con ventaja. Los textos de la app citan estos números.
+3. **Salida en spot contra el ruido**: la referencia del motor de 7 pilares (mínimo de la última vela) se compara con la banda del 80 % de 1 vela del modelo de volatilidad. En BTC 1D estaba a −3,3 %, dentro de la banda de ±7,35 %: un día normal la toca.
+4. **Textos**: los «imanes» de liquidación pasan a ser lo que son (cuentas para una posición abierta ahora, que se mueven con el precio); «Disparadores» pasa a «Niveles de estructura», con el nombre del nivel y su distancia; el flujo de OI dice «Salen largos» con los números (no se distingue un cierre de una liquidación); la posición usa el L/S contra su semana; el botón «−» de la Lectura Rápida queda en la línea del título.
 
 ## v15.5.8 (lo visto en el celular a las 3:50)
 1. **Botón «−» que desaparecía**: el tape de trades repinta el DOM hasta 60 veces por segundo, y el observador que vuelve a poner los botones de minimizar esperaba 60 ms sin cambios antes de correr; con trades llegando, la espera se reiniciaba sin fin y las fichas que se re-dibujan solas (Anticipo v2) quedaban sin botón. Ahora corre como mucho cada 250 ms, pero siempre corre (en la prueba, con cambios cada 10 ms, el botón volvió en 82 ms). Lo mismo para el estado de los desplegables. El tape ya no se repinta cuando su pestaña no está a la vista (ahorra batería).
