@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>VSA &amp; Orderflow v15.5.12 · Anticipo validado &amp; Quant Suite</title>
+  <title>VSA &amp; Orderflow v15.5.13 · Anticipo validado &amp; Quant Suite</title>
   <meta name="description" content="Terminal cuantitativa VSA &amp; Orderflow v15.5 (Anticipo v2: volatilidad HAR con cobertura medida, régimen diario y marcador en vivo): 70 reglas, Edge Lab OOS con Brier Score, Anticipo calibrado, Ranking Cross-Sectional, Paper Trading y alertas 24/7.">
   <meta name="theme-color" content="#090d16">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -943,7 +943,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
     <div class="brand">
       <svg class="logo-img" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><defs><linearGradient id="vsaLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="36" height="36" rx="9" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/><rect x="7" y="19" width="4" height="10" rx="1.5" fill="#38bdf8"/><rect x="13" y="13" width="4" height="16" rx="1.5" fill="url(#vsaLg)"/><rect x="19" y="16" width="4" height="13" rx="1.5" fill="#10b981"/><rect x="25" y="8" width="4" height="21" rx="1.5" fill="#34d399"/><path d="M7 14 L15 9 L21 12 L28 6" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="brand-txt">
-        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.12</span></div>
+        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.13</span></div>
         <div class="brand-s">Anticipo validado · volatilidad · régimen · marcador en vivo</div>
       </div>
     </div>
@@ -1089,6 +1089,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
         <summary>Cómo se calcula todo esto (v15.5 · sin trampas)</summary>
         <div class="method-body">
           <p><b>Solo velas cerradas y cero sesgo de futuro.</b> Cada regla se evalúa sobre velas cerradas (reloj del servidor de Binance). Perfil de volumen (60 velas previas), VWAP anclado, medias, ATR, régimen de volatilidad y puntajes z usan estrictamente datos previos. Entrada siempre en la apertura de la vela siguiente.</p>
+          <p><b>Novedades v15.5.13:</b> donde la app mostraba dos números para lo mismo, o un número con una explicación que no cerraba, ahora están conciliados. Las dos bandas «80 %» (EWMA en el Anticipo clásico, HAR en el Anticipo v2) muestran su cobertura medida en el mismo tramo y dicen si cada una cumplió (en BTC 1D, a 6 velas, 81 % y 80 %: las dos). Sin ventaja medida, el Anticipo clásico ya no muestra un dato de calibración de muestra chica y con solape («cerca de 53 %, arriba el 59 %», n=68) que contradecía a la prueba sin solape (52–58 %: arriba el 49 %, n=188). «3 de 4 factores tiran abajo, pero combinados marcan 53 % arriba» ahora dice por qué: el HTF 1W, arriba al máximo, pesa más que los tres juntos. El R² de la tabla del Anticipo v2 es de esta serie (9 % en BTC 1D a 6 velas); el 33–58 % de la validación junta los 45 pares, y por eso es más alto: también cuenta que unos pares son más volátiles que otros (serie por serie, la mediana es 18–19 % en 1h y 4h y 8 % en 1d). El «movimiento típico» es la mediana; los promedios por quintil quedan arriba por los movimientos grandes. El Aprendizaje adaptativo aclara que su tasa base es la de su ventana. El desequilibrio del libro se mide a la misma distancia de cada lado: con las ventas hasta +0,39 % y las compras hasta −1,03 %, la misma liquidez de los dos lados daba +12 % (alcanzaba para sumar puntos de short squeeze); ahora da 0 %.</p>
           <p><b>Novedades v15.5.12 (auditoría completa):</b> los datos multi-exchange (Coinbase, CVD spot/perps, basis) quedan atados a su par: al cambiar de par durante una consulta, el panel y el pilar «Distribución Spot / Perps» podían mostrar los del par anterior hasta 90 s. Soportes/resistencias, su alarma y los mapas de liquidación miden distancia y «EN ZONA» contra el precio en vivo (antes contra el cierre de la última vela cerrada: en 1D, el de ayer). El escáner de imanes y el comparador muestran el precio y el cambio de 24 h en vivo (antes, el cierre de la última vela de 1 h), usan tu umbral y RVOL, y la ventana de 7 días ya no depende de la temporalidad que estés mirando. La tira y la barra de amplitud usan el mismo cálculo. El marcador registra solo resultados de la vela vigente. Las explicaciones de alarmas, los montajes y la narrativa del Anticipo dejan de prometer lo que no está medido.</p>
           <p><b>Novedades v15.5.11:</b> el Anticipo v2 guardaba un solo resultado por temporalidad y nunca volvía a calcular un par ya calculado en la misma vela: al volver a BTC después de mirar ETH, mostraba las bandas, la alarma de movimiento grande y la prueba de honestidad de ETH, y el marcador las registraba como de BTC. Ahora cada par tiene lo suyo; los rangos del marcador registrados antes de esta versión quedan fuera de la cuenta (siguen en el CSV) y los Anticipos viejos se comparan contra 50 %. El aviso de movimiento grande va en ámbar (no dice para qué lado), «−0,00 %» pasa a «0,00 %» y el libro profundo explica que también se vuelve a bajar al cruzar una pared.</p>
           <p><b>Novedades v15.5.10:</b> la amplitud del mercado (tira de calor y barra Risk-On/Off) es una sola y solo cuenta cripto: excluye stables nuevas detectadas por su anclaje a 1 USD (RWUSD, U), oro tokenizado, envueltos y acciones tokenizadas, y los que se movieron menos de ±0,5 % no votan; el ranking cross-sectional deja de premiar stables y oro por «baja volatilidad» y usa un puntaje robusto que una moneda +100 % no deforma; el pilar de funding del motor de 7 pilares mide solo funding (antes sumaba VENTA con funding negativo por la baja de 24 h); sin ventaja medida, el cono del Anticipo clásico ya no se inclina y la tabla muestra el ancho (±); el libro profundo se vuelve a bajar cuando el precio cruza una pared; reglas con neto negativo pasan de «débil» a «no cubre costos»; imanes y niveles con el mismo precio se nombran juntos.</p>
@@ -1290,7 +1291,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 </div>
 
   <script>
-/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-09.v15.5.12 (auditoría completa) */
+/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-09.v15.5.13 (auditoría completa + métricas repetidas) */
 /* ============================================================================
    VSA & ORDERFLOW · NÚCLEO CUANTITATIVO (v3.0)
    Corre igual en el navegador y en Node.js (pruebas). No toca el DOM ni la red.
@@ -2981,7 +2982,10 @@ function forecastNow(an, ctx) {
     var pUp = 1 / (1 + Math.exp(-Math.max(-6, Math.min(6, z)) * 1.15));
     var mu = Math.tanh(z) * 0.32 * sig * Math.sqrt(h);
     var b80 = 1.28155 * sig * Math.sqrt(h), b50 = 0.67449 * sig * Math.sqrt(h);
-    return { h: h, pUp: pUp, z: z, mu: mu, px: px * Math.exp(mu), lo80: px * Math.exp(mu - b80), hi80: px * Math.exp(mu + b80), lo50: px * Math.exp(mu - b50), hi50: px * Math.exp(mu + b50) };
+    var hzO = { h: h, pUp: pUp, z: z, mu: mu, px: px * Math.exp(mu), lo80: px * Math.exp(mu - b80), hi80: px * Math.exp(mu + b80), lo50: px * Math.exp(mu - b50), hi50: px * Math.exp(mu + b50) };
+    // v15.5.13: aporte de cada término a la combinación (solo en vivo y a 6 velas), para que el texto diga qué la inclina
+    if (h === 6 && !ctx.calib) hzO.parts = { trend: 1.15 * wTrend * trendF, flow: 1.25 * wFlow * flowF, htf: 0.95 * wHtf * htfF, mag: 0.75 * wMag * magnetF, coil: 1.0 * wCoil * coilDir };
+    return hzO;
   });
   if (ctx.calib) return { horizons: horizons };
   var z6 = horizons[2].z;
@@ -3252,6 +3256,14 @@ function harForecast(c, opts) {
   var tfMs = opts.tfMs || 36e5, P = harPrep(c, tfMs), hs = opts.hs || [1, 6, 24], lambda = isNum(opts.lambda) ? opts.lambda : 30;
   var X = new Array(n), i;
   for (i = 0; i < n; i++) X[i] = harX(c, P, i);
+  // v15.5.13: la volatilidad del Anticipo clásico (EWMA λ 0,94 de retornos log, la misma fórmula que ewmaLogSig) para medir la
+  // cobertura real de su banda «80 %» en los mismos puntos y con el mismo método que la banda HAR.
+  var sEw = new Float64Array(n), vEw = 0, nEw = 0;
+  for (i = 1; i < n; i++) {
+    var rEw = c[i].c > 0 && c[i - 1].c > 0 ? Math.log(c[i].c / c[i - 1].c) : NaN;
+    if (isNum(rEw)) { vEw = nEw ? 0.94 * vEw + 0.06 * rEw * rEw : rEw * rEw; nEw++; }
+    sEw[i] = nEw >= 30 && vEw > 0 ? Math.sqrt(vEw) : NaN;
+  }
   var px = c[n - 1].c, out = { n: n, px: px, tfMs: tfMs, hs: [], at: c[n - 1].t };
   hs.forEach(function (h) {
     var rows = []; for (i = 130; i < n; i++) if (X[i]) rows.push(i);
@@ -3285,7 +3297,7 @@ function harForecast(c, opts) {
     oos.forEach(function (o) { sst += (o.y - ym) * (o.y - ym); sseH += (o.y - o.yh) * (o.y - o.yh); sseE += (o.y - o.ew) * (o.y - o.ew); });
     // cobertura honesta con conformal ADAPTATIVO: para cada punto, cuantiles de |z| de los últimos W residuos ya
     // realizados (se excluyen los h más recientes, cuyo resultado todavía no se conocía). Medido en la segunda mitad.
-    var W = opts.confW || 500, half = Math.floor(oos.length / 2), cov80 = 0, nB = 0, bB = 0, bR = 0;
+    var W = opts.confW || 500, half = Math.floor(oos.length / 2), cov80 = 0, nB = 0, bB = 0, bR = 0, covEw = 0, nEwB = 0;
     var zArr = oos.map(function (o) { return o.z; });
     var absR = oos.map(function (o) { return Math.abs(o.ret); }).sort(function (a, b) { return a - b; }), medMove = quantile(absR, 0.5);
     function cdfPos(sorted, v) { var lo = 0, hi = sorted.length; while (lo < hi) { var md = (lo + hi) >> 1; if (sorted[md] <= v) lo = md + 1; else hi = md; } return lo / sorted.length; }
@@ -3294,6 +3306,7 @@ function harForecast(c, opts) {
       var e = i - h, win = zArr.slice(Math.max(0, e - W), e).sort(function (a, b) { return a - b; });
       if (win.length < 100) continue;
       nB++; if (zArr[i] <= quantile(win, 0.8)) cov80++;
+      var sgE = sEw[oos[i].i]; if (isNum(sgE) && sgE > 0) { nEwB++; if (Math.abs(oos[i].ret) <= 1.28155 * sgE * Math.sqrt(h)) covEw++; }
       // validación de P(movimiento mayor a lo normal) con la misma ventana (Brier contra 0,5)
       var pB = 1 - cdfPos(win, medMove / (Math.exp(oos[i].yh) * Math.sqrt(h))), yb = Math.abs(oos[i].ret) > medMove ? 1 : 0;
       bB += (pB - yb) * (pB - yb); bR += (0.5 - yb) * (0.5 - yb);
@@ -3324,7 +3337,7 @@ function harForecast(c, opts) {
       b50: q50 * sigH, b80: q80 * sigH, b95: q95 * sigH,
       lo80: px * Math.exp(-q80 * sigH), hi80: px * Math.exp(q80 * sigH), lo95: px * Math.exp(-q95 * sigH), hi95: px * Math.exp(q95 * sigH),
       medMove: medMove, pBig: 1 - lo2 / zAll.length, volPct: lo3 / yhs.length,
-      r2: sst > 0 ? 1 - sseH / sst : NaN, r2Ew: sst > 0 ? 1 - sseE / sst : NaN, cov80: nB ? cov80 / nB : NaN, nOos: oos.length,
+      r2: sst > 0 ? 1 - sseH / sst : NaN, r2Ew: sst > 0 ? 1 - sseE / sst : NaN, cov80: nB ? cov80 / nB : NaN, cov80Ew: nEwB ? covEw / nEwB : NaN, nOos: oos.length,
       bssBig: bR > 0 ? 1 - bB / bR : NaN, quint: qm
     });
   });
@@ -3459,7 +3472,7 @@ function trackStats(list) {
   return by;
 }
 
-var API = { v: '15.5.12', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
+var API = { v: '15.5.13', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
   tsmomRule: tsmomRule, TS_L: TS_L, dirSkill: dirSkill, trackKey: trackKey, trackResolve: trackResolve, trackStats: trackStats, wilson: wilson };
 root.VSA2 = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3469,7 +3482,7 @@ root.VSA2 = API;
    ============================================================================ */
 (function (root) {
 'use strict';
-var VSA_BUILD = 'v15.5.12';
+var VSA_BUILD = 'v15.5.13';
 if (typeof window !== 'undefined' && window.__vsaDidBoot && window.__vsaBuild !== VSA_BUILD) {
   window.__vsaBuild = VSA_BUILD;
   try { location.reload(); } catch (eR) {}
@@ -3728,18 +3741,23 @@ function depthWalls(market, sym) {
     if (!bids.length || !asks.length) return null;
     var mid = (+bids[0][0] + +asks[0][0]) / 2;
     function side(rows) {
-      var best = null, far = 0, near = 0;
+      var best = null, far = 0, pts = [];
       rows.forEach(function (r) {
         var p = +r[0], q = +r[1], d = Math.abs(p / mid - 1), usd = p * q;
         if (d > far) far = d;
-        if (d <= 0.005) near += usd;
+        pts.push([d, usd]);
         if (d >= 0.0005 && (!best || usd > best.usd)) best = { p: p, usd: usd };
       });
-      return { wall: best || { p: 0, usd: 0 }, reach: far, near: near, last: +rows[rows.length - 1][0] };
+      return { wall: best || { p: 0, usd: 0 }, reach: far, pts: pts, last: +rows[rows.length - 1][0] };
     }
     var B = side(bids), A = side(asks);
+    // v15.5.13: ventana simétrica. Si los 1000 niveles de un lado no llegan a 0,5 % (el 9/12 las ventas llegaban a +0,39 %), se medía
+    // ese lado en menos distancia que el otro y el desequilibrio quedaba sesgado. Ahora los dos lados se miden hasta el alcance del más corto.
+    var win = Math.min(0.005, B.reach, A.reach);
+    function within(sd) { var s = 0; sd.pts.forEach(function (x) { if (x[0] <= win) s += x[1]; }); return s; }
+    var bN = within(B), aN = within(A);
     return { mid: mid, bidWall: B.wall, askWall: A.wall, reachLo: -B.reach, reachHi: A.reach, pLo: B.last, pHi: A.last,
-      imb: B.near + A.near > 0 ? (B.near - A.near) / (B.near + A.near) : 0, bidNear: B.near, askNear: A.near, at: Date.now() };
+      imb: bN + aN > 0 ? (bN - aN) / (bN + aN) : 0, bidNear: bN, askNear: aN, win: win, at: Date.now() };
   });
 }
 // v15.5.4: el L/S de cuentas de BTC está casi siempre arriba de 1,35, así que sumaba puntos de «long squeeze» de forma permanente.
@@ -7049,7 +7067,7 @@ function renderAdaptiveForecastStrip() {
   div.className = 'adp-strip';
   var pUpPct = Math.round(adp.pUp * 100), pDnPct = 100 - pUpPct;
   var bssPct = adp.bss * 100;
-  var call = !adp.reliable ? 'SIN VENTAJA MEDIDA (tasa base ' + Math.round(adp.base * 100) + ' % · últimos ' + fnum(adp.days, 0) + ' d)'
+  var call = !adp.reliable ? 'SIN VENTAJA MEDIDA (su tasa base: ' + Math.round(adp.base * 100) + ' % en ' + fnum(adp.days, 0) + ' d)'
     : pUpPct >= 56 ? 'SESGO ALCISTA ADAPTATIVO (' + pUpPct + '% ↑)'
     : pDnPct >= 56 ? 'SESGO BAJISTA ADAPTATIVO (' + pDnPct + '% ↓)'
     : 'NEUTRO (' + pUpPct + '% ↑ / ' + pDnPct + '% ↓)';
@@ -7060,9 +7078,9 @@ function renderAdaptiveForecastStrip() {
     '<div class="adp-grid">' +
     (adp.reliable
       ? '<div class="adp-box"><span class="k">Prob. Suba / Baja (6v)</span><span class="v"><span class="c-bull">' + pUpPct + '% ↑</span> / <span class="c-bear">' + pDnPct + '% ↓</span></span></div>'
-      : '<div class="adp-box"><span class="k">Prob. Suba / Baja (6v)</span><span class="v c-mut">' + Math.round(adp.base * 100) + '% ↑ / ' + (100 - Math.round(adp.base * 100)) + '% ↓</span><span style="display:block;font-size:.72rem;font-weight:600;color:var(--tx3)">tasa base · el modelo marca ' + Math.round(adp.pRaw * 100) + ' % sin ventaja</span></div>') +
+      : '<div class="adp-box"><span class="k">Prob. Suba / Baja (6v)</span><span class="v c-mut">' + Math.round(adp.base * 100) + '% ↑ / ' + (100 - Math.round(adp.base * 100)) + '% ↓</span><span style="display:block;font-size:.72rem;font-weight:600;color:var(--tx3)">tasa base de su ventana (' + fnum(adp.days, 0) + ' d)' + (function () { var sk = typeof a2SkillV === 'function' ? a2SkillV(tf) : null; return sk && isNum(sk.base) && Math.round(sk.base * 100) !== Math.round(adp.base * 100) ? '; la del Anticipo v2, con ' + fnum(sk.days, 0) + ' d, es ' + Math.round(sk.base * 100) + ' %' : ''; })() + ' · el modelo marca ' + Math.round(adp.pRaw * 100) + ' % sin ventaja</span></div>') +
     '<div class="adp-box"><span class="k">Brier Skill OOS (BSS)</span><span class="v ' + (adp.reliable ? 'c-bull' : 'c-warn') + '">' + fsig(bssPct, 2) + ' %' + (isNum(adp.t) ? ' · t ' + fsig(adp.t, 2) : '') + '</span></div>' +
-    '<div class="adp-box"><span class="k">Acierto OOS sesgo fuerte</span><span class="v">' + (isNum(adp.strongHit) ? fnum(adp.strongHit * 100, 1) + '% (n=' + adp.strongN + ')' + (isNum(adp.strongRef) ? '<span style="display:block;font-size:.72rem;font-weight:600;color:var(--tx3)">sin ventaja daría ' + fnum(adp.strongRef * 100, 0) + ' %</span>' : '') : '—') + '</span></div>' +
+    '<div class="adp-box"><span class="k">Acierto OOS sesgo fuerte</span><span class="v">' + (isNum(adp.strongHit) ? fnum(adp.strongHit * 100, 1) + ' % (n=' + adp.strongN + ')' + (isNum(adp.strongRef) ? '<span style="display:block;font-size:.72rem;font-weight:600;color:var(--tx3)">sin ventaja daría ' + fnum(adp.strongRef * 100, 0) + ' %</span>' : '') : '—') + '</span></div>' +
     '</div><div class="card-sub" style="margin-top:6px"><b>Factores dominantes hoy:</b> ' + esc(drvTxt) + '</div>';
   el.appendChild(div);
 }
@@ -9828,13 +9846,13 @@ function renderMicro() {
     var awDist = mid0 > 0 && aw.p > 0 ? fpct(aw.p / mid0 - 1) + (awGone ? ' · ya la cruzó' : '') : '';
     if (dp) { bidPct = (dp.imb + 1) * 50; obiCls = dp.imb >= 0.15 ? 'c-bull' : dp.imb <= -0.15 ? 'c-bear' : 'c-mut'; }
     obHtml = '<div class="ob-bar-wrap">' +
-      '<div class="ob-bar-lbl"><span>' + (dp ? 'Libro ±0,5 % · desequilibrio <b class="' + obiCls + '">' + fpct(dp.imb, 1) + '</b>' : 'Libro Top 20 · OBI <b class="' + obiCls + '">' + fpct(ob.obi, 1) + '</b>') + '</span><span>Spread <b>' + fnum(ob.spreadBps, 2) + ' bps</b></span></div>' +
+      '<div class="ob-bar-lbl"><span>' + (dp ? 'Libro ±' + fnum((isNum(dp.win) ? dp.win : 0.005) * 100, 2) + ' % · desequilibrio <b class="' + obiCls + '">' + fpct(dp.imb, 1) + '</b>' : 'Libro Top 20 · OBI <b class="' + obiCls + '">' + fpct(ob.obi, 1) + '</b>') + '</span><span>Spread <b>' + fnum(ob.spreadBps, 2) + ' bps</b></span></div>' +
       '<div class="ob-bar"><i style="width:' + bidPct.toFixed(1) + '%"></i><span class="mid"></span></div>' +
       '<div class="card-sub" style="margin-top:4px">' + (dp ? 'Top 20 (centavos alrededor del precio): ' + fpct(ob.obi, 0) + '; salta de un extremo al otro en segundos' : 'El top 20 cubre centavos alrededor del precio: su desequilibrio dura segundos o minutos') + (tfLong ? ' y no entra en el pronóstico de ' + esc(V.TFMAP[S.set.tf].label) : '') + '.</div>' +
       '<div class="grid2" style="margin-top:7px">' +
       tile('Pared Compradora (Bid Wall)', bw.p > 0 ? fpx(bw.p) : '—', fvol(bw.usd) + ' USDT (' + bwDist + ')', bwGone ? 'c-mut' : 'c-bull') +
       tile('Pared Vendedora (Ask Wall)', aw.p > 0 ? fpx(aw.p) : '—', fvol(aw.usd) + ' USDT (' + awDist + ')', awGone ? 'c-mut' : 'c-bear') +
-      '</div>' + (dp ? '<div class="card-sub">Orden suelta más grande de cada lado en los 1000 niveles del libro (llega de ' + fpct((dp.pLo > 0 && mid0 > 0 ? dp.pLo / mid0 - 1 : dp.reachLo)) + ' a ' + fpct((dp.pHi > 0 && mid0 > 0 ? dp.pHi / mid0 - 1 : dp.reachHi)) + ' del precio actual), sin contar el primer 0,05 %. Se baja cada 5 min, si el precio se movió 0,25 % o si cruzó una de las dos paredes. Se mueven y se cancelan: no son soporte ni resistencia garantizados.</div>' : '<div class="card-sub">Cargando el libro profundo (1000 niveles)…</div>') + '</div>';
+      '</div>' + (dp ? '<div class="card-sub">Orden suelta más grande de cada lado en los 1000 niveles del libro (llega de ' + fpct((dp.pLo > 0 && mid0 > 0 ? dp.pLo / mid0 - 1 : dp.reachLo)) + ' a ' + fpct((dp.pHi > 0 && mid0 > 0 ? dp.pHi / mid0 - 1 : dp.reachHi)) + ' del precio actual), sin contar el primer 0,05 %. El desequilibrio se mide en ±' + fnum((isNum(dp.win) ? dp.win : 0.005) * 100, 2) + ' %, la misma distancia a cada lado' + (isNum(dp.win) && dp.win < 0.0049 ? ' (hasta donde llega el lado más corto; el máximo es ±0,5 %)' : '') + '. Se baja cada 5 min, si el precio se movió 0,25 % o si cruzó una de las dos paredes. Se mueven y se cancelan: no son soporte ni resistencia garantizados.</div>' : '<div class="card-sub">Cargando el libro profundo (1000 niveles)…</div>') + '</div>';
   }
 
   // ─── Radar en vivo de Short Squeeze, Short Selling y Zonas de Liquidación ───
@@ -9851,7 +9869,7 @@ function renderMicro() {
   }
   if (mc && isNum(mc.oiChg24h) && mc.oiChg24h > 0.02) { sqScore += 18; sqWhy.push('OI 24 h ' + fpct(mc.oiChg24h, 1)); }
   if (mc && isNum(mc.lsRatio) && (isNum(mc.lsZ) ? mc.lsZ < -1 : mc.lsRatio < 0.95)) { sqScore += 12; sqWhy.push('L/S ' + fnum(mc.lsRatio, 2) + (isNum(mc.lsZ) ? ' (' + fsig(mc.lsZ, 1) + ' σ contra su semana)' : '')); }
-  if (dpS && dpS.imb > 0.12) { sqScore += Math.min(20, Math.round(dpS.imb * 40)); sqWhy.push('libro ±0,5 % ' + fpct(dpS.imb, 0)); }
+  if (dpS && dpS.imb > 0.12) { sqScore += Math.min(20, Math.round(dpS.imb * 40)); sqWhy.push('libro ±' + fnum((isNum(dpS.win) ? dpS.win : 0.005) * 100, 2) + ' % ' + fpct(dpS.imb, 0)); }
   if (xCur && isNum(xCur.shareZ) && xCur.shareZ > 0.8) { sqScore += 15; sqWhy.push('compras agresivas (z ' + fsig(xCur.shareZ, 1) + ')'); }
   if (fCur.indexOf(57) >= 0 || fCur.indexOf(35) >= 0) { sqScore = Math.max(sqScore, 88); sqWhy.push('regla V57/V35 en la vela'); }
   else if (fCur.indexOf(58) >= 0 || fCur.indexOf(17) >= 0) { sqScore = Math.max(sqScore, 68); sqWhy.push('regla V58/V17 en la vela'); }
@@ -9864,7 +9882,7 @@ function renderMicro() {
   }
   if (mc && isNum(mc.oiChg24h) && mc.oiChg24h > 0.02) { ssScore += 18; ssWhy.push('OI 24 h ' + fpct(mc.oiChg24h, 1)); }
   if (mc && isNum(mc.lsRatio) && (isNum(mc.lsZ) ? mc.lsZ > 1 : mc.lsRatio > 1.35)) { ssScore += 12; ssWhy.push('L/S ' + fnum(mc.lsRatio, 2) + (isNum(mc.lsZ) ? ' (' + fsig(mc.lsZ, 1) + ' σ contra su semana)' : '')); }
-  if (dpS && dpS.imb < -0.12) { ssScore += Math.min(20, Math.round(-dpS.imb * 40)); ssWhy.push('libro ±0,5 % ' + fpct(dpS.imb, 0)); }
+  if (dpS && dpS.imb < -0.12) { ssScore += Math.min(20, Math.round(-dpS.imb * 40)); ssWhy.push('libro ±' + fnum((isNum(dpS.win) ? dpS.win : 0.005) * 100, 2) + ' % ' + fpct(dpS.imb, 0)); }
   if (xCur && isNum(xCur.shareZ) && xCur.shareZ < -0.8) { ssScore += 15; ssWhy.push('ventas agresivas (z ' + fsig(xCur.shareZ, 1) + ')'); }
   if (fCur.indexOf(59) >= 0 || fCur.indexOf(36) >= 0) { ssScore = Math.max(ssScore, 88); ssWhy.push('regla V59/V36 en la vela'); }
   else if (fCur.indexOf(60) >= 0 || fCur.indexOf(18) >= 0) { ssScore = Math.max(ssScore, 68); ssWhy.push('regla V60/V18 en la vela'); }
@@ -10048,6 +10066,13 @@ function fcSkillOk(tf) {
   var v = typeof a2SkillV === 'function' && S.a2 ? a2SkillV(tf) : null;
   return !!(v && v.skill);
 }
+// v15.5.13: la banda del clásico es EWMA con supuesto normal; su cobertura real a 6 velas se mide en el mismo tramo que la del Anticipo v2
+function fcEwNote(tf) {
+  var c = S.a2 && S.a2.har && typeof a2Id === 'function' ? S.a2.har[a2Id(tf)] : null, h6 = c && c.v && c.v.hs ? c.v.hs.filter(function (x) { return x.h === 6; })[0] : null;
+  if (!h6 || !isNum(h6.cov80Ew)) return '';
+  var both = isNum(h6.cov80) && typeof a2CovPair === 'function';
+  return ' La banda de esta tabla es EWMA (λ 0,94) con supuesto normal: a 6 velas, en esta serie cubrió el <b>' + Math.round(h6.cov80Ew * 100) + ' %</b> de los cierres' + (isNum(h6.cov80) ? ' y la del Anticipo v2 el ' + Math.round(h6.cov80 * 100) + ' %' : '') + (both ? ': ' + a2CovPair(h6.cov80Ew, h6.cov80, 'esta', 'la del Anticipo v2') + a2R2Txt(h6, 'la del Anticipo v2', 'esta') : '') + '.';
+}
 function untiltForecast(fc) {
   if (!fc || fc.untilted || !(fc.px > 0)) return fc;
   var px = fc.px;
@@ -10146,8 +10171,32 @@ function renderAnticipo() {
   var vDn6 = 0, vUp6 = 0;
   vts6.forEach(function (v) { if (!isNum(v) || Math.abs(v) < 0.12) return; if (v < 0) vDn6++; else vUp6++; });
   var nV6 = vDn6 + vUp6;
-  var mixTxt6 = vDn6 >= 3 && vDn6 >= 2 * vUp6 ? vDn6 + ' de ' + nV6 + ' factores tiran abajo, pero combinados marcan ' + p6 + ' % arriba a 6 velas, cerca de la mitad'
-    : vUp6 >= 3 && vUp6 >= 2 * vDn6 ? vUp6 + ' de ' + nV6 + ' factores tiran arriba, pero combinados marcan ' + p6 + ' % arriba a 6 velas, cerca de la mitad'
+  // v15.5.13: si la mayoría tira para un lado y la combinación queda cerca de la mitad (o del otro lado), se dice qué la inclina.
+  // El 9/12 en BTC 1D decía «3 de 4 factores tiran abajo, pero combinados marcan 53 % arriba» sin explicar por qué: el HTF 1W,
+  // arriba al máximo, pesaba más que tendencia, flujo y valor juntos. Ahora lo nombra.
+  var pC6 = isNum(h6.pRaw) ? Math.round(h6.pRaw * 100) : p6;   // la combinación de los factores, antes de recalibrar
+  function mixWhy6(sideMaj, nMaj) {
+    var pt = h6.parts;
+    if (!pt) return ', pero combinados';
+    var NM = { trend: 'la tendencia', flow: 'el flujo', htf: 'el HTF ' + esc(V.htfFor(tf, S.set.regimeHtf).toUpperCase()), mag: 'el factor valor', coil: 'la bobina (volatilidad comprimida, inclinada por el HTF, el flujo y el VWAP)' };
+    var FK = { trend: 'trendF', flow: 'flowF', htf: 'htfF', mag: 'magnetF' }, maj = 0, opp = [];
+    Object.keys(NM).forEach(function (k) {
+      var v = pt[k]; if (!isNum(v) || !v) return;
+      if (Math.sign(v) === sideMaj) { if (k !== 'coil' && Math.abs(fc[FK[k]]) >= 0.12) maj += Math.abs(v); }
+      else opp.push(k);
+    });
+    opp.sort(function (a, b) { return Math.abs(pt[b]) - Math.abs(pt[a]); });
+    var oSum = 0; opp.forEach(function (k) { oSum += Math.abs(pt[k]); });
+    var dirO = sideMaj < 0 ? 'arriba' : 'abajo', los = nMaj === 4 ? 'los cuatro' : nMaj === 3 ? 'los tres' : 'los ' + nMaj;
+    if (opp.length && oSum > maj) {
+      var one = opp.length === 1 || Math.abs(pt[opp[0]]) > maj;
+      return ', pero ' + (one ? NM[opp[0]] + ' tira ' : NM[opp[0]] + ' y ' + NM[opp[1]] + ' tiran ') + dirO + ' y ' + (one ? 'pesa' : 'pesan') + ' más que ' + los + ' juntos: combinados';
+    }
+    if (opp.length && Math.abs(pt[opp[0]]) >= 0.5 * maj) return ', pero ' + NM[opp[0]] + ' tira ' + dirO + ' y compensa buena parte: combinados';
+    return ', pero tiran poco: combinados';
+  }
+  var mixTxt6 = vDn6 >= 3 && vDn6 >= 2 * vUp6 ? vDn6 + ' de ' + nV6 + ' factores tiran abajo' + mixWhy6(-1, vDn6) + ' marcan ' + pC6 + ' % arriba a 6 velas, cerca de la mitad'
+    : vUp6 >= 3 && vUp6 >= 2 * vDn6 ? vUp6 + ' de ' + nV6 + ' factores tiran arriba' + mixWhy6(1, vUp6) + ' marcan ' + pC6 + ' % arriba a 6 velas, cerca de la mitad'
     : nV6 ? 'Los factores se reparten (' + vDn6 + ' abajo, ' + vUp6 + ' arriba) y marcan ' + p6 + ' % arriba a 6 velas'
     : 'Los factores no marcan nada (' + p6 + ' % arriba a 6 velas)';
   var narr;
@@ -10179,7 +10228,11 @@ function renderAnticipo() {
       return '<div class="fc-c' + hot + '">' + h.h + '</div><div class="fc-c' + hot + ' ' + (noSk6 ? 'c-mut' : h.pUp >= 0.545 ? 'c-bull' : h.pUp <= 0.455 ? 'c-bear' : '') + '"' + tip + '>' + Math.round(pShow(h) * 100) + ' %</div><div class="fc-c' + hot + '">' + (fc.untilted ? '±' + fnum(h.b80 * 100, 1) + ' %' : fpx(h.px)) + '</div><div class="fc-c' + hot + '">' + fpx(h.lo80) + ' – ' + fpx(h.hi80) + '</div>';
     }).join('') + '</div>';
   var calHtml;
-  if (fc.cal && fc.cal.ok) {
+  // v15.5.13: sin ventaja medida, la tabla muestra la lectura cruda y la recalibración no se usa. El párrafo mostraba igual «cerca de 53 %,
+  // arriba el 59 % (n=68)», de una muestra chica y con solape que contradecía a la prueba sin solape de arriba (52–58 %: arriba el 49 %, n=188).
+  if (noSk6) {
+    calHtml = '<div class="fc-cal">Sin ventaja medida, la tabla muestra la lectura cruda de los factores y la recalibración no se usa. La prueba de dirección, con pronósticos sin solape, está en el aviso de arriba y en el Anticipo v2.' + fcEwNote(tf) + ' El cono no se toca: es la volatilidad, no la probabilidad.</div>';
+  } else if (fc.cal && fc.cal.ok) {
     var q = fc.cal.quote;
     var qTxt = q ? ' Cuando el modelo marcaba cerca de ' + Math.round((h6.pRaw || h6.pUp) * 100) + ' %, el cierre quedó arriba el <b>' + Math.round(q.hit * 100) + ' %</b> de las veces (n=' + q.n + ').' : '';
     var slope = !fc.cal.applied ? ' La corrección no mejoraba ese historial, así que el porcentaje de la tabla queda como el modelo.'
@@ -10188,7 +10241,7 @@ function renderAnticipo() {
       : (fc.cal.b > 1.12 ? ' En esta serie el modelo se quedaba corto: pendiente ' + fnum(fc.cal.b, 2) + '. El número de la tabla ya está corregido.'
       : ' Pendiente ' + fnum(fc.cal.b, 2) + '. El número de la tabla ya está corregido.'));
     var oosTxt = fc.cal.nTest ? ' La corrección se ajustó con el 70 % más viejo y se probó en los <b>' + fc.cal.nTest + '</b> cierres más recientes: Brier ' + fnum(fc.cal.brier0, 4) + ' sin corregir contra ' + fnum(fc.cal.brier1, 4) + ' corregido.' : '';
-    calHtml = '<div class="fc-cal">Medido vela por vela, sin mirar el futuro, sobre <b>' + fc.cal.n + '</b> cierres de ' + esc(T.label) + '.' + qTxt + oosTxt + slope + ' Calibrar no crea ventaja: solo acerca el número a lo que pasó. El cono no se toca: es la volatilidad, no la probabilidad.</div>';
+    calHtml = '<div class="fc-cal">Medido vela por vela, sin mirar el futuro, sobre <b>' + fc.cal.n + '</b> cierres de ' + esc(T.label) + ' (con solape; la prueba sin solape está en el Anticipo v2).' + qTxt + oosTxt + slope + fcEwNote(tf) + ' Calibrar no crea ventaja: solo acerca el número a lo que pasó. El cono no se toca: es la volatilidad, no la probabilidad.</div>';
   } else calHtml = '<div class="fc-cal">Todavía no hay muestra para calibrar esta temporalidad (hacen falta unas 160 velas con desenlace). El porcentaje es el modelo crudo, encogido de fábrica.</div>';
   var skillHtml = typeof a2SkillBanner === 'function' ? a2SkillBanner(tf, an) : '';
   var clock = agreementClock();
@@ -10242,7 +10295,7 @@ function renderAnticipo() {
     hz + calHtml + clockHtml +
     '<div class="fc-fac">' +
     facBar('Tendencia', fc.trendF) + facBar('Flujo', fc.flowF) + facBar('HTF ' + esc(V.htfFor(tf, S.set.regimeHtf).toUpperCase()), fc.htfF) + facBar('Valor', fc.magnetF) + '<div class="fc-fsub">Solo en vivo · no suman al porcentaje</div>' + facBar('Libro', fc.bookF, fc.bookOk, S.obook && V.TFMAP[tf].ms > 3e5 ? 'n/a' : 'n/d', true) + facBar('Posición', fc.posF, Math.abs(fc.posF) > 0.05 || !!(S.micro && isNum(S.micro.funding)), null, true) + facBar('Multi-TF', fc.mtfF, true, null, true) +
-    '<div class="card-sub" style="padding:2px 0 0">Libro, Posición y Multi-TF solo existen en vivo: no hay historia para probarlos, así que no entran en el porcentaje. El porcentaje es exactamente el modelo que se prueba vela por vela arriba.</div>' +
+    '<div class="card-sub" style="padding:2px 0 0">Libro, Posición y Multi-TF solo existen en vivo: no hay historia para probarlos, así que no entran en el porcentaje. El porcentaje es exactamente el modelo que se prueba vela por vela arriba.' + (fc.coil > 0 ? ' Con la bobina activa (' + Math.round(fc.coil * 100) + '), también suma su inclinación, que sale del HTF, el flujo y el VWAP.' : '') + '</div>' +
     '</div>' +
     '<div class="fc-meta"><span>Deriva Kalman <b>' + drift + '</b></span><span>Vol EWMA <b>' + fnum(fc.sig * 100, 2) + ' %</b>/vela</span><span>Bobina <b>' + Math.round(fc.coil * 100) + '</b></span><span>Régimen ' + regName + ' hace <b>' + fc.regAge + '</b> velas</span><span><b>' + fc.regChg + '</b> cambios de régimen en las últimas ' + fc.regWin + ' velas</span></div>' +
     '<div class="fc-block"><div class="fc-h">Qué puede dispararse antes del movimiento</div>' + sus + '</div>' +
@@ -10252,7 +10305,7 @@ function renderAnticipo() {
     '<div class="fc-trig"><span class="c-bear">Abajo</span> cierre bajo <b>' + (fc.dnLvl ? fpx(fc.dnLvl) : '—') + '</b><div class="s">' + (fc.dnLvl ? esc(fc.dnName || 'nivel') + ' · ' + fsig((fc.dnLvl / fc.px - 1) * 100, 1) + ' %' : 'sin nivel cercano') + '</div></div>' +
     '<div class="s c-mut" style="font-size:.7rem;margin-top:2px">Referencias de la estructura reciente, no señales probadas.</div></div>' +
     '<div><div class="fc-h">Imanes más cercanos</div><div class="fc-h2">Arriba</div>' + magRows(upM, 'Sin imán cercano arriba.') + '<div class="fc-h2">Abajo</div>' + magRows(dnM, 'Sin imán cercano abajo.') + '</div></div>' +
-    '<div class="note">Los pesos de los factores son fijos (no salen de un ajuste). Con la misma prueba de arriba sobre 45 pares de Binance spot (últimas 3000 velas de 1h, 4h y 1d), este nowcast no le gana a la tasa base: Brier Skill mediano entre −0,7 % y −1,4 %, ningún par de los 135 con ventaja y AUC ≈ 0,50. Por eso arriba se muestra su prueba en esta serie y el número queda como lectura descriptiva. La banda es la volatilidad EWMA (λ 0,94); el rango con cobertura medida está en «Anticipo v2». En el gráfico, capa «Pronóstico», con el precio al borde derecho. La alarma de montaje (bobina, spring, upthrust) se prende en Alertas y no reemplaza a una regla con respaldo.</div>';
+    '<div class="note">Los pesos de los factores son fijos (no salen de un ajuste). Con la misma prueba de arriba sobre 45 pares de Binance spot (últimas 3000 velas de 1h, 4h y 1d), este nowcast no le gana a la tasa base: Brier Skill mediano entre −0,7 % y −1,4 %, ningún par de los 135 con ventaja y AUC ≈ 0,50. Por eso arriba se muestra su prueba en esta serie y el número queda como lectura descriptiva. La banda es la volatilidad EWMA (λ 0,94); su cobertura medida está en el párrafo de la tabla, y el rango HAR del «Anticipo v2» se adapta mejor al momento. En el gráfico, capa «Pronóstico», con el precio al borde derecho. La alarma de montaje (bobina, spring, upthrust) se prende en Alertas y no reemplaza a una regla con respaldo.</div>';
 }
 function renderRadar() { if (typeof renderQuickRead === 'function') renderQuickRead(); if (typeof renderIgnition === 'function') renderIgnition(); if (typeof renderSessionsCard === 'function') renderSessionsCard(); if (typeof renderAnticipo2 === 'function') { try { renderAnticipo2(); } catch (eA2) { if (window.console) console.warn('Anticipo v2', eA2); } } renderAnticipo(); if (typeof renderAdaptiveForecastStrip === 'function') renderAdaptiveForecastStrip(); renderVerdict(); renderMicro(); if (typeof renderMacroPro === 'function') renderMacroPro(); renderForming(); renderPlan(); renderMtf(); if (typeof updateStickyQuote === 'function') updateStickyQuote(); }
 function renderVerdict() {
@@ -12386,10 +12439,30 @@ function a2Hz(h, tf) {
 }
 function a2HarOk(x) { return x && isNum(x.r2) && x.r2 > 0.02 && x.r2 > x.r2Ew; }
 // v15.5.3: las bandas parten del último cierre (así se registran en el marcador), no del precio en vivo: se dice desde dónde y hasta cuándo
+// v15.5.13: cobertura medida de las dos bandas «80 %» a 6 velas, para que no haya dos números sin explicación en la misma pantalla.
+// Se describe lo medido: «cumplió» dentro de ±2,5 puntos del 80 %; si no, si fue más ancha o más angosta de lo prometido.
+function a2CovWord(c) { return c > 0.825 ? 'fue más ancha de lo necesario' : c < 0.775 ? 'se quedó corta' : 'cumplió'; }
+function a2CovPair(cEw, cHar, nEw, nHar) {
+  var a = a2CovWord(cEw), b = a2CovWord(cHar);
+  return a === 'cumplió' && b === 'cumplió' ? 'las dos cumplieron' : nEw + ' ' + a + ' y ' + nHar + ' ' + b;
+}
+function a2R2Txt(h6, nHar, nEw) {
+  if (!isNum(h6.r2) || !isNum(h6.r2Ew)) return '';
+  var a = Math.round(h6.r2 * 100), b = Math.round(h6.r2Ew * 100);
+  return a > b ? '; en esta serie ' + nHar + ' explica más de la volatilidad futura (R² ' + a + ' % contra ' + b + ' %)'
+    : b > a ? '; en esta serie ' + nEw + ' explica más de la volatilidad futura (R² ' + b + ' % contra ' + a + ' %)'
+    : '; en esta serie las dos explican lo mismo de la volatilidad futura (R² ' + a + ' %)';
+}
+function a2EwNote(tf) {
+  var c = S.a2.har[a2Id(tf)], h6 = c && c.v && c.v.hs ? c.v.hs.filter(function (x) { return x.h === 6; })[0] : null;
+  if (!h6 || !isNum(h6.cov80Ew) || !isNum(h6.cov80)) return '';
+  // medido el 9/12: BTC 1D a 6 velas, clásico 81 % y HAR 80 %; las dos cumplen en promedio y difieren en cuánto se adaptan al momento
+  return ' A 6 velas, en esta serie la banda «80 %» del clásico cubrió el <b>' + Math.round(h6.cov80Ew * 100) + ' %</b> de los cierres y la de acá el <b>' + Math.round(h6.cov80 * 100) + ' %</b> (mismo tramo y método): ' + a2CovPair(h6.cov80Ew, h6.cov80, 'la del clásico', 'la de acá') + '. Hoy difieren porque cada una estima distinto la volatilidad de los próximos días' + a2R2Txt(h6, 'la de acá', 'la del clásico') + '.';
+}
 function a2Anchor(L, tf) {
   var ms = V.TFMAP[tf].ms, live = S.ticker && S.ticker.last > 0 ? S.ticker.last : NaN;
   return '<div class="a2-sub">Bandas medidas desde el último cierre (<b>' + esc(ftime(L.t + ms, 'clock')) + '</b> · <b>' + fpx(L.c) + '</b>), igual que en el marcador. «1 vela» es la que cierra ' + (new Date(L.t + 2 * ms).toDateString() === new Date().toDateString() ? 'hoy a las ' : 'el ') + esc(ftime(L.t + 2 * ms, 'clock')) + '.' +
-    (isNum(live) ? ' Precio ahora: ' + fpx(live) + ' (<span class="' + (live >= L.c ? 'c-bull' : 'c-bear') + '">' + fsig((live / L.c - 1) * 100, 2) + ' %</span> desde ese cierre). El Anticipo clásico centra su banda en el precio actual: por eso sus rangos no coinciden con estos.' : '') + '</div>';
+    (isNum(live) ? ' Precio ahora: ' + fpx(live) + ' (<span class="' + (live >= L.c ? 'c-bull' : 'c-bear') + '">' + fsig((live / L.c - 1) * 100, 2) + ' %</span> desde ese cierre). El Anticipo clásico centra su banda en el precio actual y usa otra volatilidad (EWMA): por eso sus rangos no coinciden con estos.' : '') + a2EwNote(tf) + '</div>';
 }
 function a2SkillBanner(tf, an) {
   if (S.demo || !V2) return '';
@@ -12426,10 +12499,11 @@ function renderAnticipo2() {
   else {
     var h6 = har.hs.filter(function (x) { return x.h === 6; })[0] || har.hs[0], ok6 = a2HarOk(h6);
     var lead = ok6
-      ? 'En ' + a2Hz(h6.h, tf).toLowerCase() + ' la banda del 80 % es <b>±' + a2Pct(h6.b80, 2) + '</b> (en esta serie, el ' + a2Pct(h6.cov80, 0) + ' de las veces el cierre cayó dentro). Probabilidad de que supere el movimiento típico (±' + a2Pct(h6.medMove, 2) + '): <b>' + a2Pct(h6.pBig, 0) + '</b>' + (isNum(h6.bssBig) && h6.bssBig > 0 ? '.' : ' <span class="c-mut">(en este par esa probabilidad no le ganó a decir 50 %)</span>.')
+      ? 'En ' + a2Hz(h6.h, tf).toLowerCase() + ' la banda del 80 % es <b>±' + a2Pct(h6.b80, 2) + '</b> (en esta serie, el ' + a2Pct(h6.cov80, 0) + ' de las veces el cierre cayó dentro). Probabilidad de que supere el movimiento típico (la mediana, ±' + a2Pct(h6.medMove, 2) + '): <b>' + a2Pct(h6.pBig, 0) + '</b>' + (isNum(h6.bssBig) && h6.bssBig > 0 ? '.' : ' <span class="c-mut">(en este par esa probabilidad no le ganó a decir 50 %)</span>.')
       : 'En ' + a2Hz(h6.h, tf).toLowerCase() + ' la volatilidad no se deja anticipar mejor que con el promedio en esta serie (R² ' + a2Pct(h6.r2) + '). La banda de abajo es igual de honesta en cobertura, pero no cambia mucho de un día a otro.';
     var reg = '', sep = h6.quint && h6.quint[0] > 0 ? h6.quint[4] / h6.quint[0] : NaN, sepOk = isNum(sep) && sep >= 1.4;
-    var sepTxt = 'movimiento medio a ' + h6.h + ' velas: ' + a2Pct(h6.quint[4], 2) + ' en el quintil de vol pronosticada más alto contra ' + a2Pct(h6.quint[0], 2) + ' en el más bajo';
+    // v15.5.13: «promedio», no «medio»: junto a la mediana (el «típico») parecía que el quintil más bajo se movía más que lo típico
+    var sepTxt = 'movimiento promedio a ' + h6.h + ' velas: ' + a2Pct(h6.quint[4], 2) + ' en el quintil de vol pronosticada más alto contra ' + a2Pct(h6.quint[0], 2) + ' en el más bajo' + (isNum(h6.medMove) && h6.quint[0] > h6.medMove ? '; los promedios quedan arriba de la mediana por los movimientos grandes' : '');
     if (ok6 && h6.volPct >= 0.8) reg = sepOk
       ? '<div class="a2-pill warn">Se viene movimiento grande: la vol pronosticada está en el ' + Math.max(1, Math.round((1 - h6.volPct) * 100)) + ' % más alto de su historia (' + sepTxt + '). No dice para qué lado.</div>'
       : '<div class="a2-pill">Vol pronosticada alta (en el ' + Math.max(1, Math.round((1 - h6.volPct) * 100)) + ' % más alto), pero en este par el pronóstico separa poco (' + sepTxt + '). No lo uses como alarma.</div>';
@@ -12452,7 +12526,7 @@ function renderAnticipo2() {
   function tsBox(name, x) {
     if (x === undefined) return '<div class="a2-box"><div class="a2-bt">' + esc(name) + '</div><div class="a2-wait">Cargando velas diarias…</div></div>';
     if (!x) return '<div class="a2-box"><div class="a2-bt">' + esc(name) + '</div><div class="a2-wait">Menos de 200 días de historia: no se puede medir.</div></div>';
-    var mom = V2.TS_L.map(function (Lb, i) { var m = x.mom[i]; return '<span class="' + (m > 0 ? 'c-bull' : 'c-bear') + '">' + Lb + 'd ' + (isNum(m) ? fsig((Math.exp(m) - 1) * 100, 1) + '%' : '—') + '</span>'; }).join(' · ');
+    var mom = V2.TS_L.map(function (Lb, i) { var m = x.mom[i]; return '<span class="' + (m > 0 ? 'c-bull' : 'c-bear') + '">' + Lb + 'd ' + (isNum(m) ? fsig((Math.exp(m) - 1) * 100, 1) + ' %' : '—') + '</span>'; }).join(' · ');
     var better = x.rule.sharpe > x.bh.sharpe;
     return '<div class="a2-box"><div class="a2-bt">' + esc(name) + ' <span class="chip ' + (x.inNow ? 'bull' : 'bear') + '">' + (x.inNow ? 'ADENTRO · alcista' : 'AFUERA · bajista') + '</span></div>' +
       '<div class="a2-bs">' + x.votes + ' de 3 momentos positivos · hace ' + x.sinceDays + ' días en este estado</div><div class="a2-bs">' + mom + '</div>' +
@@ -12516,7 +12590,7 @@ function renderAnticipo2() {
     '<div class="a2-sec"><div class="fc-h">2 · Régimen de varias semanas (momentum diario)</div>' + s2 + '</div>' +
     '<div class="a2-sec"><div class="fc-h">3 · Dirección a 6 velas: prueba de honestidad</div>' + s3 + '</div>' +
     '<div class="a2-sec"><div class="fc-h">4 · Marcador en vivo (fuera de muestra real)</div>' + s4 + '</div>' +
-    '</div><div class="note">Validado antes de publicar sobre 45 pares de Binance spot: la volatilidad HAR explicó 33–58 % de la volatilidad futura a 6–24 velas (agrupado) contra 20–44 % del EWMA; por par, le ganó al EWMA en 43–45 de 45 pares en 1h y 4h. La dirección a horas o días no superó a la tasa base con ningún modelo. Lo que se anticipa de verdad es cuánto se va a mover y en qué régimen estás, no para dónde va la próxima vela.</div>';
+    '</div><div class="note">Validado antes de publicar sobre 45 pares de Binance spot, serie por serie como en la tabla: a 6 velas, la volatilidad HAR explicó en la mediana el 18–19 % de la volatilidad futura en 1h y 4h y el 8 % en 1d, contra 0–12 % y 1 % del EWMA, y le ganó al EWMA en 41–44 de los 45 pares a 6 y 24 velas. Con los 45 pares juntos el R² sube a 33–58 % (contra 20–44 % del EWMA), porque también cuenta que unos pares son más volátiles que otros. La dirección a horas o días no superó a la tasa base con ningún modelo. Lo que se anticipa de verdad es cuánto se va a mover y en qué régimen estás, no para dónde va la próxima vela.</div>';
   var bC = $('#a2Csv'), bX = $('#a2Clr');
   if (bC) bC.onclick = a2Csv;
   if (bX) bX.onclick = function () { if (!confirmLite('¿Borrar todo el marcador en vivo?')) return; S.trk.list = []; S.trk.keys = {}; a2SaveTrk(); render('radar'); toast('Marcador borrado'); };
