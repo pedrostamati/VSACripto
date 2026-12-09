@@ -1,6 +1,50 @@
-# VSA & Orderflow v15.5.14 · Anticipo validado
+# VSA & Orderflow v15.5.15 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.15 · restaurar un backup recarga los datos (capturas del 9/12, 15:19–15:22)
+**Confirmado en el celular:** lo de v15.5.14 funciona.
+- Los gatillos dicen dónde quedan contra el precio de ahora.
+- El reloj coincide con la tabla (1D a 1 vela: 57 % en los dos).
+- La explicación de los factores cubre el empate («se reparten (2 abajo, 2 arriba); pesa más el HTF 1W»).
+- El libro mide todo desde la misma foto.
+- El OI ya no suma a los dos detectores.
+
+**El problema de esta ronda.** En Futuros, la app mostraba la historia de Spot.
+- La prueba de dirección, la tasa base y los cubos de calibración eran idénticos a los de Spot: 448 pronósticos en 2.688 días, cuando Futuros tiene 390 en 2.340 porque el perpetuo existe desde el 8/9/2019.
+- Las últimas velas, en cambio, eran de Futuros: la vela del 8/12 quedó con el volumen de Futuros contra un promedio de Spot. Su RVOL pasó de 0,88x a 5,05x, disparó V09 «Clímax vendedor / capitulación» y armó un plan de compra que no existía.
+- El listado de Futuros nunca se bajó: la tira decía «SIN MUESTRA».
+
+**Causa.** Restaurar un backup (y también «Cargar desde GitHub») reemplazaba los ajustes, incluido el mercado, sin volver a bajar los datos. La app quedaba con los datos del mercado anterior; las actualizaciones siguientes (precio, últimas velas, funding) ya venían del nuevo.
+
+**Reproducción con Futuros simulado distinto de Spot** (velas desde el listado, precio ×0,9996, volumen ×8), arrancando en Spot y restaurando un backup de Futuros:
+
+| | v15.5.14 | v15.5.15 |
+|---|---|---|
+| Velas 1D | 2.999 (desde 23/9/2018, Spot) | 2.649 (desde 8/9/2019, Futuros) |
+| Prueba de dirección | 448 / 2.688 días (la de Spot) | 390 / 2.340 días |
+| Fila 1D | V09 «Clímax vendedor», neto +4,10 % (como en la captura) | V64, sin V09 falso |
+| Listado de Futuros | 5 pares (solo favoritas) | 702 pares |
+
+**Corregido**
+1. Restaurar un backup o cargar la configuración de GitHub recarga los datos si cambian el mercado, el par o la historia, y baja el listado del mercado nuevo.
+2. Red de seguridad: los datos guardan con qué mercado, par e historia se bajaron. Si por cualquier camino no coinciden con los ajustes, se recarga todo en el segundo siguiente. Probado cambiando el par por detrás: a los segundos ya estaban los datos de ETH.
+3. El listado de 24 h (amplitud, tira y buscador) se renueva cada 2 minutos. Antes se bajaba una sola vez al abrir la app y, con la app abierta horas, la amplitud mostraba cambios viejos.
+4. **Plan operativo.** El «acierto necesario para empatar» (33,8 %) se mostraba al lado del acierto de la evidencia (76,9 %), que mide otra cosa: cerrar en positivo a 6 velas, sin stop ni objetivo.
+   - Ahora se compara con la misma operación (stop, objetivo y plazo) en la historia del par. En las pruebas dio, por ejemplo, «ganaron 26,0 % de 100 operaciones» o «34,6 % de 52».
+   - El plazo dice si difiere del de la evidencia: «12 velas (plazo máximo del plan; la evidencia mide a 6)».
+5. **Detalles.**
+   - «vs. vela cualquiera» pasa a «exceso sobre una vela cualquiera», porque es la diferencia, no el rendimiento de una vela cualquiera.
+   - La etiqueta de sesiones pasa a «FRANJA DE LIQUIDEZ BAJA (típico 0,82x)»: es el volumen típico de esa franja, no el de ahora.
+
+**Verificado**
+- **Recorrido completo:** 33 controles, sin fallas ni errores de JavaScript, con controles nuevos para el plan y la evidencia.
+- **Pruebas nuevas:** restaurar un backup de Spot a Futuros, y la red de seguridad.
+- **Otras pruebas:** libro asimétrico, pestañas, escáner, carrera multi-exchange y regresión entre pares. Sin fallas.
+
+**Lo que no cubre**
+- Futuros reales siguen sin poder probarse desde este servidor. Por eso esta prueba usa un Futuros simulado que, a diferencia de antes, no es igual a Spot.
+- El backend no cambió desde v15.5.10.
 
 ## v15.5.14 · revisado en Futuros (capturas del 9/12, 13:21–13:23)
 **Confirmado en el celular:** lo de v15.5.13 funciona.
