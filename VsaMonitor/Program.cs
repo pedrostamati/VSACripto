@@ -663,21 +663,29 @@ public static class Program
             if (resp.IsSuccessStatusCode)
             {
                 using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
-                int up = 0, tot = 0;
+                // v15.5.10: la misma amplitud que la app. Antes contaba todo par USDT con más de 20 M de volumen: USDC, FDUSD, RWUSD, U
+                // (stables), oro tokenizado y acciones tokenizadas votaban como «cripto en verde» con un +0,01 %.
+                int up = 0, dn = 0, flat = 0, outN = 0;
+                var chgs = new List<double>();
                 foreach (var el in doc.RootElement.EnumerateArray())
                 {
                     string? sym = el.TryGetProperty("symbol", out var sEl) ? sEl.GetString() : null;
                     if (sym == null || !sym.EndsWith("USDT", StringComparison.Ordinal)) continue;
-                    double qv = el.TryGetProperty("quoteVolume", out var qEl) && double.TryParse(qEl.GetString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var qVal) ? qVal : 0;
-                    if (qv < 20_000_000) continue;
-                    double chg = el.TryGetProperty("priceChangePercent", out var cEl) && double.TryParse(cEl.GetString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var cVal) ? cVal : 0;
-                    tot++; if (chg > 0) up++;
+                    double qv = JsonNum(el, "quoteVolume");
+                    if (qv < 5_000_000) continue;
+                    double chg = JsonNum(el, "priceChangePercent");
+                    if (IsNonCryptoForBreadth(sym, JsonNum(el, "lastPrice"), JsonNum(el, "highPrice"), JsonNum(el, "lowPrice"))) { outN++; continue; }
+                    chgs.Add(chg);
+                    if (chg > 0.5) up++; else if (chg < -0.5) dn++; else flat++;
                 }
-                if (tot >= 10)
+                int tot = chgs.Count, mv = up + dn;
+                if (tot >= 10 && mv >= 8)
                 {
-                    double pct = (double)up / tot * 100.0;
-                    string mode = pct >= 62 ? "RISK-ON (alcista)" : pct <= 38 ? "RISK-OFF (defensivo)" : "NEUTRAL";
-                    breadthLine = $"\n🌡️ Amplitud Global ({tot} pares líquidos): {pct:0}% en verde · {mode}";
+                    chgs.Sort();
+                    double med = tot % 2 == 1 ? chgs[tot / 2] : (chgs[tot / 2 - 1] + chgs[tot / 2]) / 2.0;
+                    double pct = (double)up / mv * 100.0;
+                    string mode = pct >= 62 && med > 0.5 ? "RISK-ON (alcista)" : pct <= 38 && med < -0.5 ? "RISK-OFF (defensivo)" : "NEUTRAL";
+                    breadthLine = $"\n🌡️ Amplitud cripto ({tot} pares > 5 M): {up}↑ {dn}↓ {flat} planos (±0,5 %) → {pct:0}% de los que se movieron suben · mediana {med:+0.00;-0.00}% · {mode}" + (outN > 0 ? $" (sin {outN} no cripto)" : "");
                 }
             }
         }
@@ -685,9 +693,31 @@ public static class Program
 
         var nextMacro = MacroEventsUtc().Where(e => e.At > nowUtc).Take(2).ToList();
         string fomcLine = nextMacro.Count > 0 ? "\n📅 Próximos eventos macro: " + string.Join(" · ", nextMacro.Select(e => $"{e.Kind} {e.At:yyyy-MM-dd HH:mm} UTC (en {(int)(e.At - nowUtc).TotalHours}h)")) : "";
-        string msg = $"☀️ REPORTE DIARIO VSA & ORDERFLOW v15.5.7 ({today}){breadthLine}{ocLine}{fomcLine}\n{BuildPaperAuditSummary(paper)}\n🎯 Recordatorio: priorizá señales en Killzone Londres/NY y respetá tu Kill Switch diario.";
+        string msg = $"☀️ REPORTE DIARIO VSA & ORDERFLOW v15.5.10 ({today}){breadthLine}{ocLine}{fomcLine}\n{BuildPaperAuditSummary(paper)}\n🎯 Recordatorio: priorizá señales en Killzone Londres/NY y respetá tu Kill Switch diario.";
         await SendTelegramAsync(tgToken, tgChat, msg);
         state.LastDailyReportDate = today;
+    }
+
+    private static double JsonNum(JsonElement el, string name)
+    {
+        if (!el.TryGetProperty(name, out var v)) return 0;
+        if (v.ValueKind == JsonValueKind.Number) return v.GetDouble();
+        return double.TryParse(v.GetString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var d) ? d : 0;
+    }
+
+    // v15.5.10: pares que no miden el apetito por cripto (mismo criterio que la app)
+    private static readonly HashSet<string> BreadthStables = new(StringComparer.Ordinal) { "USDCUSDT", "FDUSDUSDT", "TUSDUSDT", "BUSDUSDT", "DAIUSDT", "USDEUSDT", "USDPUSDT", "EURUSDT", "XUSDUSDT", "RLUSDUSDT", "USD1USDT", "BFUSDUSDT", "PYUSDUSDT", "USDSUSDT", "RWUSDUSDT", "UUSDT" };
+    private static readonly HashSet<string> BreadthNonCrypto = new(StringComparer.Ordinal) { "PAXGUSDT", "XAUTUSDT", "WBTCUSDT", "WBETHUSDT", "BNSOLUSDT", "EURIUSDT", "AEURUSDT" };
+    private static readonly HashSet<string> CryptoEndsB = new(StringComparer.Ordinal) { "BNB", "DGB", "TRB", "CKB", "SHIB", "MOB", "PHB", "VIB", "AMB", "ARB", "BB", "YB" };
+    internal static bool IsNonCryptoForBreadth(string sym, double last, double hi, double lo)
+    {
+        if (BreadthStables.Contains(sym) || BreadthNonCrypto.Contains(sym)) return true;
+        if (sym.EndsWith("UPUSDT", StringComparison.Ordinal) || sym.EndsWith("DOWNUSDT", StringComparison.Ordinal) || sym.EndsWith("BULLUSDT", StringComparison.Ordinal) || sym.EndsWith("BEARUSDT", StringComparison.Ordinal)) return true;
+        if (last > 0 && Math.Abs(last - 1) < 0.012 && hi > 0 && lo > 0 && (hi - lo) / last < 0.008) return true;   // anclado a 1 USD
+        string b = sym.Substring(0, sym.Length - 4);
+        // acciones y ETF tokenizados de Binance spot: ticker bursátil + «B» (NVDAB, SOXLB, SPCXB…)
+        if (b.Length >= 3 && b[^1] == 'B' && !CryptoEndsB.Contains(b) && !char.IsDigit(b[0])) return true;
+        return false;
     }
 
     private static async Task<string> FetchStablecoinFlowLineAsync(CancellationToken ct)
