@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>VSA &amp; Orderflow v15.5.14 · Anticipo validado &amp; Quant Suite</title>
+  <title>VSA &amp; Orderflow v15.5.15 · Anticipo validado &amp; Quant Suite</title>
   <meta name="description" content="Terminal cuantitativa VSA &amp; Orderflow v15.5 (Anticipo v2: volatilidad HAR con cobertura medida, régimen diario y marcador en vivo): 70 reglas, Edge Lab OOS con Brier Score, Anticipo calibrado, Ranking Cross-Sectional, Paper Trading y alertas 24/7.">
   <meta name="theme-color" content="#090d16">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -943,7 +943,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
     <div class="brand">
       <svg class="logo-img" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><defs><linearGradient id="vsaLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="36" height="36" rx="9" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/><rect x="7" y="19" width="4" height="10" rx="1.5" fill="#38bdf8"/><rect x="13" y="13" width="4" height="16" rx="1.5" fill="url(#vsaLg)"/><rect x="19" y="16" width="4" height="13" rx="1.5" fill="#10b981"/><rect x="25" y="8" width="4" height="21" rx="1.5" fill="#34d399"/><path d="M7 14 L15 9 L21 12 L28 6" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="brand-txt">
-        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.14</span></div>
+        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.15</span></div>
         <div class="brand-s">Anticipo validado · volatilidad · régimen · marcador en vivo</div>
       </div>
     </div>
@@ -1089,6 +1089,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
         <summary>Cómo se calcula todo esto (v15.5 · sin trampas)</summary>
         <div class="method-body">
           <p><b>Solo velas cerradas y cero sesgo de futuro.</b> Cada regla se evalúa sobre velas cerradas (reloj del servidor de Binance). Perfil de volumen (60 velas previas), VWAP anclado, medias, ATR, régimen de volatilidad y puntajes z usan estrictamente datos previos. Entrada siempre en la apertura de la vela siguiente.</p>
+          <p><b>Novedades v15.5.15:</b> restaurar un backup (o cargar la configuración de GitHub) que cambia de mercado, de par o de historia ahora recarga todo. Antes solo cambiaba los ajustes: la app quedaba en Futuros con la historia de Spot y las últimas velas de Futuros pegadas encima (2.688 días en vez de 2.340, la prueba de dirección de Spot, una vela del 8/12 con 5 veces su volumen que disparaba V09 «Clímax vendedor») y sin el listado de Futuros (la tira decía «SIN MUESTRA»). Además, si por cualquier otro camino el mercado o el par no coinciden con los datos cargados, se recarga solo. El listado de 24 h (amplitud, tira y buscador) se renueva cada 2 minutos (antes, una sola vez al abrir). En el Plan operativo, el acierto para empatar se compara con la misma operación (stop, objetivo y plazo) en la historia del par, y no con el acierto de la evidencia, que mide otra cosa. «vs. vela cualquiera» pasa a «exceso sobre una vela cualquiera», y la etiqueta de liquidez de las sesiones aclara que es la típica de la franja.</p>
           <p><b>Novedades v15.5.14 (revisado en Futuros):</b> el desequilibrio del libro, su alcance y su ventana salen de la misma foto del libro y se miden contra el precio de ese momento, que la tarjeta muestra con la hora (antes el alcance se medía contra el precio de ahora y la ventana contra el de entonces, y podía decir ±0,27 % con un lado que llegaba a +0,20 %); el libro se vuelve a bajar si el precio se mueve 0,1 % (antes 0,25 %). Los detectores de squeeze leen el OI con el precio, igual que la ficha «Flujo OI vs Precio»: una suba de OI con el precio subiendo (entran largos) suma al long squeeze y ya no a los dos lados. Los gatillos del motor de 7 pilares dicen dónde quedan contra el precio de ahora y contra la banda de 1 vela (en Futuros solo daban los niveles, armados con la vela cerrada). El reloj de temporalidades muestra el mismo número que la tabla del Anticipo (sin ventaja, la lectura cruda: antes 54 % en el reloj y 56 % en la tabla). La explicación de los factores vale para cualquier mayoría («2 de 3 factores tiran abajo, pero el HTF 1W tira arriba y pesa más que los dos juntos»). Si ninguna de las dos bandas anticipa la volatilidad, la nota ya no dice que una «explica más», y el R² sale con el mismo formato en todos lados. «Régimen bajista hace 20 velas» pasa a «Medias 50/200: bajista», para no confundirlo con el régimen de momentum del Anticipo v2. La tira de amplitud se recalcula apenas llega el catálogo.</p>
           <p><b>Novedades v15.5.13:</b> donde la app mostraba dos números para lo mismo, o un número con una explicación que no cerraba, ahora están conciliados. Las dos bandas «80 %» (EWMA en el Anticipo clásico, HAR en el Anticipo v2) muestran su cobertura medida en el mismo tramo y dicen si cada una cumplió (en BTC 1D, a 6 velas, 81 % y 80 %: las dos). Sin ventaja medida, el Anticipo clásico ya no muestra un dato de calibración de muestra chica y con solape («cerca de 53 %, arriba el 59 %», n=68) que contradecía a la prueba sin solape (52–58 %: arriba el 49 %, n=188). «3 de 4 factores tiran abajo, pero combinados marcan 53 % arriba» ahora dice por qué: el HTF 1W, arriba al máximo, pesa más que los tres juntos. El R² de la tabla del Anticipo v2 es de esta serie (9 % en BTC 1D a 6 velas); el 33–58 % de la validación junta los 45 pares, y por eso es más alto: también cuenta que unos pares son más volátiles que otros (serie por serie, la mediana es 18–19 % en 1h y 4h y 8 % en 1d). El «movimiento típico» es la mediana; los promedios por quintil quedan arriba por los movimientos grandes. El Aprendizaje adaptativo aclara que su tasa base es la de su ventana. El desequilibrio del libro se mide a la misma distancia de cada lado: con las ventas hasta +0,39 % y las compras hasta −1,03 %, la misma liquidez de los dos lados daba +12 % (alcanzaba para sumar puntos de short squeeze); ahora da 0 %.</p>
           <p><b>Novedades v15.5.12 (auditoría completa):</b> los datos multi-exchange (Coinbase, CVD spot/perps, basis) quedan atados a su par: al cambiar de par durante una consulta, el panel y el pilar «Distribución Spot / Perps» podían mostrar los del par anterior hasta 90 s. Soportes/resistencias, su alarma y los mapas de liquidación miden distancia y «EN ZONA» contra el precio en vivo (antes contra el cierre de la última vela cerrada: en 1D, el de ayer). El escáner de imanes y el comparador muestran el precio y el cambio de 24 h en vivo (antes, el cierre de la última vela de 1 h), usan tu umbral y RVOL, y la ventana de 7 días ya no depende de la temporalidad que estés mirando. La tira y la barra de amplitud usan el mismo cálculo. El marcador registra solo resultados de la vela vigente. Las explicaciones de alarmas, los montajes y la narrativa del Anticipo dejan de prometer lo que no está medido.</p>
@@ -1292,7 +1293,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 </div>
 
   <script>
-/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-09.v15.5.14 (auditoría completa + métricas repetidas + Futuros) */
+/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-09.v15.5.15 (auditoría completa + métricas repetidas + Futuros + restaurar backup) */
 /* ============================================================================
    VSA & ORDERFLOW · NÚCLEO CUANTITATIVO (v3.0)
    Corre igual en el navegador y en Node.js (pruebas). No toca el DOM ni la red.
@@ -3473,7 +3474,7 @@ function trackStats(list) {
   return by;
 }
 
-var API = { v: '15.5.14', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
+var API = { v: '15.5.15', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
   tsmomRule: tsmomRule, TS_L: TS_L, dirSkill: dirSkill, trackKey: trackKey, trackResolve: trackResolve, trackStats: trackStats, wilson: wilson };
 root.VSA2 = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3483,7 +3484,7 @@ root.VSA2 = API;
    ============================================================================ */
 (function (root) {
 'use strict';
-var VSA_BUILD = 'v15.5.14';
+var VSA_BUILD = 'v15.5.15';
 if (typeof window !== 'undefined' && window.__vsaDidBoot && window.__vsaBuild !== VSA_BUILD) {
   window.__vsaBuild = VSA_BUILD;
   try { location.reload(); } catch (eR) {}
@@ -4172,7 +4173,7 @@ function pullFromGitHub() {
     fetch(apiUrl, { headers: headers, cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) {
-        var cfg = JSON.parse(b64ToUtf8(j.content));
+        var cfg = JSON.parse(b64ToUtf8(j.content)), prevG = settingsSnap();
         if (cfg.market === 'spot' || cfg.market === 'futures') S.set.market = cfg.market;
         if (Array.isArray(cfg.symbols) && cfg.symbols.length) S.set.scanList = cfg.symbols.slice(0, 25);
         if (Array.isArray(cfg.favorites) && cfg.favorites.length) S.set.favs = cfg.favorites.slice(0, 40);
@@ -4186,7 +4187,7 @@ function pullFromGitHub() {
           });
           saveAlerts();
         }
-        saveSettings(); render('all'); toast('Configuración cargada desde GitHub ✓', 3000);
+        saveSettings(); try { fillSymbols(); } catch (_) {} settingsSwapped(prevG); render('all'); toast('Configuración cargada desde GitHub ✓', 3000);
       }, function () { toast('No se pudo leer config.json desde GitHub', 4000); });
   } catch (e) { toast('Error al leer desde GitHub', 4000); }
 }
@@ -4274,7 +4275,7 @@ function evLine(x, bias, h) {
     s.push('neto ' + fpct(x.net) + (isNum(x.tNet) && x.n >= 10 ? ' (t ' + fnum(x.tNet, 1) + ')' : ''));
   } else s.push('mov. medio ' + fpct(x.mean));
   // v15.5.7: el p es el de la prueba de permutación del exceso (contra entrar en una vela cualquiera), no el del neto: se muestran juntos
-  s.push('vs. vela cualquiera ' + fpct(x.excess) + (isNum(x.p) ? ' (p ' + fnum(x.p, 4) + (x.bh ? ' BH✓' : (x.bhH ? ' BH(h)✓' : '')) + ')' : ''));
+  s.push('exceso sobre una vela cualquiera ' + fpct(x.excess) + (isNum(x.p) ? ' (p ' + fnum(x.p, 4) + (x.bh ? ' BH✓' : (x.bhH ? ' BH(h)✓' : '')) + ')' : ''));
   return s.join(' · ');
 }
 function labelFor(an, tf, id) {
@@ -8164,7 +8165,8 @@ function computeSessionStatus(nowMs, an1h) {
   // v15.5.3: la etiqueta de liquidez sale del volumen medido de la franja activa en este par (antes era fija por horario)
   if (isNum(active.avgRvol)) {
     var rvA = active.avgRvol;
-    liqLevel = (rvA >= 1.25 ? 'LIQUIDEZ ALTA' : rvA >= 0.95 ? 'LIQUIDEZ MEDIA' : 'LIQUIDEZ BAJA') + ' (' + fnum(rvA, 2) + 'x en esta franja)';
+    // v15.5.15: es el volumen típico de la franja en las velas de 1 h cargadas, no el de ahora (que puede ser 5 veces lo normal)
+    liqLevel = 'FRANJA DE LIQUIDEZ ' + (rvA >= 1.25 ? 'ALTA' : rvA >= 0.95 ? 'MEDIA' : 'BAJA') + ' (típico ' + fnum(rvA, 2) + 'x)';
     liqCls = rvA >= 1.25 ? 'bull' : rvA >= 0.95 ? 'warn' : 'mut';
   }
   var bestSess = sessions.slice().sort(function (a, b) { return (b.avgRvol || 0) - (a.avgRvol || 0); })[0];
@@ -9250,6 +9252,7 @@ function applyBackupJsonText(rawText) {
     var clean = String(rawText || '').replace(/^\uFEFF/, '').trim();
     var bk = JSON.parse(clean);
     if (!bk || typeof bk !== 'object') throw new Error('JSON vacío');
+    var prevSet = settingsSnap();
     if (bk.settings) { S.set = validate(Object.assign(JSON.parse(JSON.stringify(DEF)), bk.settings)); saveSettings(); }
     if (Array.isArray(bk.alerts)) { S.alerts = bk.alerts; if (typeof saveAlerts === 'function') saveAlerts(); }
     if (Array.isArray(bk.journal)) { S.journal = bk.journal; if (typeof saveV11Journal === 'function') saveV11Journal(); else if (typeof saveJournal === 'function') saveJournal(); }
@@ -9283,6 +9286,7 @@ function applyBackupJsonText(rawText) {
     if (typeof decorateCollapsibleCards === 'function') decorateCollapsibleCards();
     // v15.5.2: el orden de fichas del backup se aplica en el momento (antes recién al reabrir la app)
     if (typeof decorateDraggableCards === 'function') try { document.querySelectorAll('.view').forEach(function (v) { delete v.dataset.orderApplied; }); decorateDraggableCards(); } catch (_) {}
+    settingsSwapped(prevSet);
     toast('Backup restaurado correctamente ✓', 3200);
     return true;
   } catch (err) {
@@ -9461,6 +9465,7 @@ function loadAll() {
   var g = ++S.gen, m = mk();
   // v15.5.12: S.sym se vacía hasta resolver el par nuevo: un mensaje tardío de la cinta del par anterior ya no puede escribir su precio
   S.demo = null; resetData(); S.sym = null; S.loading = true; render('all');
+  S.loadedFor = { mk: m, sym: S.set.sym, hist: S.set.hist };   // v15.5.15: con qué mercado, par e historia se cargaron los datos
   var want = S.set.sym;
   return D.syncTime(m).catch(function () { return null; }).then(function () {
     if (g !== S.gen) return null;
@@ -9554,7 +9559,12 @@ function tick() {
     if (S.demo || S.loading || document.hidden) return;
     if (S.loadErr && S.retryAllAt && Date.now() >= S.retryAllAt) { S.retryAllAt = 0; loadAll(); return; }
     if (!S.sym) return;
+    // v15.5.15: red de seguridad: si mercado, par o historia cambiaron por un camino que no recargó, se recarga todo
+    if (S.loadedFor && (S.loadedFor.mk !== mk() || S.loadedFor.sym !== S.set.sym || S.loadedFor.hist !== S.set.hist)) { loadAll(); return; }
     var nowL = Date.now(), nowS = D.now(), g = S.gen;
+    // v15.5.15: el listado de 24 h (amplitud, tira, buscador) se renueva cada 2 min; antes se bajaba una sola vez al abrir la app
+    var cmT = mk();
+    if (!S.catalog.loading[cmT] && nowL - ((S.catAt || {})[cmT] || 0) >= 120000 && nowL - ((S.catTry || {})[cmT] || 0) >= 30000) loadCatalog(cmT);
     if (nowL < D.Net.pausedUntil) { render('status'); return; }
     if (nowL - D.Net.offsetAt > 600000) { D.Net.offsetAt = nowL; D.syncTime(mk()).catch(function () {}); }
     V.TF.forEach(function (t) {
@@ -10495,6 +10505,23 @@ function renderForming() {
 }
 // v15.5.1: un plan solo es operable si su regla tiene evidencia (BH por par o validación del Laboratorio)
 function planHasEvidence(p) { return !!(p && (p.label === 'respaldo' || p.label === 'prometedora' || p.label === 'universo' || p.label === 'candidata')); }
+// v15.5.15: el «acierto para empatar» es el de una operación con stop, objetivo y plazo; se compara con esa misma operación en la
+// historia del par (sin operaciones superpuestas, sin las que el final de la serie corta antes de tiempo). Antes se mostraba al lado
+// el acierto de la evidencia (cerrar en positivo a h velas, sin stop ni objetivo): 33,8 % contra 76,9 % parecía un margen enorme y
+// eran dos medidas distintas.
+function planBracketHist(p, tf) {
+  var an = S.an[tf]; if (!an || !p || !p.rule || !p.pol || S.demo || !V.simTrade) return null;
+  var c = an.c, n = an.n, wins = 0, tot = 0, sum = 0, ex = { be1r: S.set.be1r, trailAtr: S.set.trailAtr };
+  for (var i = an.start; i < n - 1; i++) {
+    var f = an.fired[i]; if (!f || f.indexOf(p.rule.id) < 0) continue;
+    var t = V.simTrade(c, an.atr, i, p.side, n, p.pol.slAtr, p.pol.rr, p.maxBars, p.cost, ex);
+    if (!t) continue;
+    if (t.why === 'tiempo' && t.bars < p.maxBars) break;   // la serie termina antes del plazo
+    tot++; sum += t.net; if (t.net > 0) wins++;
+    i = t.exitIdx;
+  }
+  return tot ? { n: tot, hit: wins / tot, avg: sum / tot } : null;
+}
 function renderPlan() {
   var el = $('#cPlan'), tf = S.set.tf, T = V.TFMAP[tf], p = planFor(tf), pol = (p && p.pol) || { slAtr: S.set.slAtr, rr: S.set.rr, maxBars: S.set.maxBars };
   var head = '<div class="card-head"><div class="card-title">Plan operativo · ' + T.label + ' (' + esc(mkLabel()) + ')</div><span class="card-sub">stop ' + fnum(pol.slAtr, 1) + ' ATR · obj ' + fnum(pol.rr, 1) + 'R' + (p && p.book ? ' · salida validada' : '') + '</span></div>';
@@ -10534,16 +10561,18 @@ function renderPlan() {
   if (isNum(p.drift) && p.drift > 0.5) warn.push('El precio ya avanzó ' + fsig(p.drift, 2) + ' ATR a favor desde la apertura de la vela actual. Entrar tarde empeora la relación riesgo/beneficio.');
   var isLong = p.side > 0;
   var tile = function (t, v, s, cls) { return '<div class="tile"><div class="t">' + t + '</div><div class="lv-v ' + (cls || '') + '">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; };
-  var hist = ev && ev.n && r.bias ? fshare(ev.hit) + ' (IC ' + fshare(ev.ci[0]) + '–' + fshare(ev.ci[1]) + ')' : '—';
+  var brk = planBracketHist(p, tf);
+  var brkTxt = (brk ? 'En este par, con este stop, objetivo y plazo: ganaron ' + fshare(brk.hit) + ' de ' + brk.n + ' operaciones (neto medio ' + fpct(brk.avg) + ').' : 'Esta regla no tiene operaciones previas en este par para medirlo con este stop y objetivo.') +
+    (ev && ev.n && r.bias ? ' El acierto de la evidencia (' + fshare(ev.hit) + ' a ' + (p.h || ev.h) + ' velas) mide otra cosa: cerrar en positivo a ese plazo, sin stop ni objetivo.' : '');
   el.innerHTML = head + ruleHead + evx + noEvBox +
     '<div class="levels">' +
     tile('Entrada (ref.)', fpx(p.ref), isLong ? 'COMPRA (Long)' : 'VENTA (Short)', isLong ? 'c-bull' : 'c-bear') +
     tile('Stop Loss', fpx(p.sl), fpct((p.sl - p.ref) / p.ref) + ' · ' + fnum(pol.slAtr, 1) + ' ATR', 'c-bear') +
     tile('1R (parcial)', fpx(p.tp1), fpct((p.tp1 - p.ref) / p.ref), 'c-bull') +
     tile('Objetivo ' + fnum(pol.rr, 1) + 'R', fpx(p.tp), fpct((p.tp - p.ref) / p.ref), 'c-bull') +
-    tile('Vence', ftime(p.expiry, 'clock'), p.maxBars + ' velas de ' + T.label) +
+    tile('Vence', ftime(p.expiry, 'clock'), p.maxBars + ' velas de ' + T.label + (p.h && p.h !== p.maxBars && !p.book ? ' (plazo máximo del plan; la evidencia mide a ' + p.h + ')' : '')) +
     tile('Costos ida y vuelta', fnum(p.cost * 100, 2) + ' %', isNum(p.costR) ? '= ' + fnum(p.costR, 2) + ' R por operación' : mkLabel() + ' + deslizamiento', p.costR > 0.25 ? 'c-bear' : '') +
-    '<div class="tile wide"><div class="t">Acierto necesario para empatar (stop/objetivo)</div><div class="lv-v">' + fshare(p.be) + '</div><div class="s">' + (p.book && be0 ? 'Acierto histórico en el universo: ' + fshare(be0.hit) + ' · ' + be0.nSym + ' pares' : 'Acierto neto histórico en h=' + (p.h || S.set.h || 6) + ' velas: ' + hist) + '</div></div>' +
+    '<div class="tile wide"><div class="t">Acierto necesario para empatar (stop/objetivo)</div><div class="lv-v">' + fshare(p.be) + '</div><div class="s">' + (p.book && be0 ? 'Acierto histórico en el universo: ' + fshare(be0.hit) + ' · ' + be0.nSym + ' pares' : brkTxt) + '</div></div>' +
     '</div>' +
     (warn.length ? '<div class="warnbox">' + warn.join('<br>') + '</div>' : '') +
     '<div class="pad row-btns" style="padding-top:0"><button type="button" class="pbtn sm" id="planCopy">Copiar plan</button><button type="button" class="abtn sm" id="planPaper"' + (S.demo ? ' disabled' : '') + '>⚡ Ejecutar en Paper</button><button type="button" class="pbtn sm" id="planSave"' + (S.demo ? ' disabled' : '') + '>Diario real</button><button type="button" class="pbtn sm" id="planRisk">Calcular tamaño</button></div>';
@@ -11544,13 +11573,27 @@ function setSetting(key, val) {
   render('all');
 }
 
+// v15.5.15: un backup o la configuración de GitHub pueden cambiar mercado, par o historia, y hay que recargar como lo hace setSetting.
+// Antes solo se cambiaban los ajustes: el 9/12 a las 15:19 la app mostraba Futuros con la historia de Spot (2.688 días en vez de 2.340,
+// la misma prueba de dirección que Spot), las últimas velas de Futuros pegadas encima (RVOL de la vela del 8/12: 5,05x en vez de
+// 0,88x, con lo que disparaba V09 «Clímax vendedor») y sin el listado de Futuros (la tira decía «SIN MUESTRA»).
+function settingsSnap() { return { market: S.set.market, sym: S.set.sym, hist: S.set.hist, thr: S.set.thr, rvol: S.set.rvol }; }
+function settingsSwapped(prev) {
+  if (!prev) return;
+  var mkCh = prev.market !== S.set.market;
+  if (mkCh) { loadCatalog(mk()); S.scan.rows = []; }
+  if (mkCh || prev.sym !== S.set.sym || prev.hist !== S.set.hist) { S.riskBuilt = false; loadAll(); }
+  else if (prev.thr !== S.set.thr || prev.rvol !== S.set.rvol) reanalyzeAll();
+}
 function loadCatalog(m) {
   m = m || mk();
   if (S.demo || S.catalog.loading[m]) return;
   S.catalog.loading[m] = true;
+  S.catTry = S.catTry || {}; S.catTry[m] = Date.now();
   D.allTickers(m).then(function (list) {
     S.catalog.loading[m] = false;
     S.catalog[m] = list;
+    S.catAt = S.catAt || {}; S.catAt[m] = Date.now();
     renderFavBar();
     if (typeof paintHeat === 'function') paintHeat();
     if (!$('#symPanel').hidden) renderSymSearch();
