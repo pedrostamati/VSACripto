@@ -1,6 +1,59 @@
-# VSA & Orderflow v15.5.10 · Anticipo validado
+# VSA & Orderflow v15.5.12 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.12 · auditoría completa (no un parche por captura)
+**Método.** En lugar de corregir lo que mostraba cada tanda de capturas:
+- **Revisión de código por clase de falla:** cada caché, cada marca «en cálculo» y cada respuesta asíncrona que escribe en el estado (¿respeta par, mercado y generación?), y cada lugar que usa «el precio» (¿en vivo o el cierre de la última vela cerrada?).
+- **Recorrido automático con invariantes, con datos reales:**
+  - Navega BTC, ETH y SOL en 1D, 4H y 1H, Spot y Futuros, con idas, vueltas y cambios rápidos, y mide a los 4, 15 y 45 s.
+  - Revisa que cada precio de cada tarjeta esté en la escala del par mirado.
+  - Revisa que los datos que aparecen en varias tarjetas coincidan: funding, banda de 1 vela, Brier Skill, tasa base, régimen de amplitud, régimen diario y CVD spot.
+  - Busca textos rotos («undefined», «NaN», «−0,00») y errores de JavaScript.
+- **Barrido de pestañas:** Edge, Gráfico, Paper/Reglas y Escáner, disparando sus botones.
+- **Pruebas dirigidas** a cada falla encontrada: con la versión anterior la falla se reproduce, con la nueva no.
+
+**Encontrado y corregido**
+1. **Datos multi-exchange sin par** (Coinbase premium, CVD spot y perps, basis): se guardaban sin controlar de qué par eran, y los usaban el pilar «Distribución Spot / Perps», la Lectura Rápida y el panel. Si cambiabas de par mientras la consulta seguía en curso, la nueva se salteaba («ocupado») y quedaba la del par anterior hasta 90 s.
+   - Prueba dirigida: la consulta de ETH tarda 7 s y a los 2 s se pasa a BTC.
+   - v15.5.11: el panel queda en ETH a los 9, 15 y 30 s.
+   - v15.5.12: queda en BTC todo el tiempo, porque al terminar la consulta vieja se pide enseguida la del par nuevo.
+   - El funding de Binance dentro de ese cálculo solo se toma si es del mismo par.
+2. **Soportes y resistencias, su alarma («PRECIO EN SOPORTE FUERTE S1») y los mapas de liquidación** medían la distancia, el lado y el «EN ZONA» contra el cierre de la última vela cerrada: en 1D, el de ayer. La alarma podía sonar con el precio lejos, o no sonar con el precio encima. Ahora se mide contra el precio en vivo; las zonas se siguen armando con velas cerradas. Esto afecta al pilar «Imán de liquidez», al panel de liquidaciones, al gráfico y a la tarjeta de soportes y resistencias.
+3. **Escáner de imanes y comparador:**
+   - El «Precio» era el cierre de la última vela de 1 h cerrada: a las 23:47 decía BTC 47.724,78 con el precio en 47.18x, y el cambio de 24 h estaba igual de viejo.
+   - La ventana de 7 días del mapa de liquidación usaba la temporalidad que estabas mirando: en 1D, 20 horas de velas de 1 h en vez de 168.
+   - El análisis ignoraba tu umbral y tu RVOL, porque las opciones iban en el argumento equivocado.
+   - Todo corregido.
+4. **Cambio de par:** un mensaje tardío de la cinta en vivo del par anterior podía escribir su precio en la cabecera mientras cargaba el nuevo.
+5. **Amplitud:** la tira y la barra la calculaban cada una en su momento. Con la amplitud justo en el umbral (37–38 %), una decía RISK-OFF y la otra NEUTRAL durante hasta 20 s; lo detectó el recorrido. Ahora hay un solo cálculo cada 20 s para las dos.
+6. **Marcador:** registra solo resultados calculados para la vela vigente. Justo después de un cierre, mientras se recalculaba, podía registrar para la vela nueva la banda de la vela anterior.
+7. **Ranking cross-sectional:** dice de qué mercado es y avisa si cambiaste de mercado.
+8. **Textos con promesas no medidas:**
+   - Explicaciones de alarmas: bobina («explosión direccional en 3 a 12 velas»), short y long squeeze (afirmaban como hecho lo que es un puntaje heurístico), upthrust (describía un rechazo ya consumado en un pre-aviso), divergencia («agotamiento»), mempool y TTM.
+   - Montajes: Upthrust, Spring, Bobina y Divergencias.
+   - Narrativa del Anticipo clásico: «la expansión suele salir en ~N velas», «el sesgo aguanta», «tiende a volver al valor».
+   - Textos de DeFiLlama: «anticipa explosiones», «suelen liderar los ciclos alcistas».
+   - Ahora dicen lo que está medido y lo que no.
+9. **Respaldo:** las posiciones Paper restauradas no pueden volver marcadas como «en proceso». Si volvían así, dejaban de conciliarse contra las velas.
+
+**Verificado sin hallazgos**
+- Recorrido completo: en todos los pasos, precios en escala y datos repetidos iguales entre tarjetas, sin errores de JavaScript.
+- Pestañas: sin textos rotos ni errores.
+- Regresión del Anticipo v2 entre pares (BTC → ETH → BTC): bien.
+
+**Lo que no cubre**
+- Futuros reales: este servidor recibe 451 de fapi. En las pruebas, Futuros usó velas de spot y funding, interés abierto y largos/cortos simulados.
+- La tipografía exacta de tu teléfono.
+- El paso de las 21:00 (cierre diario) no se simuló; lo cubre la lógica de «resultado vigente» del punto 6.
+- Las definiciones del glosario (conceptos con «suele…» de la jerga del mercado): no son salidas de la app y no se tocaron.
+- El backend no cambió.
+
+## v15.5.11 (lo visto en el celular a las 22:57 del 8/12)
+1. **El Anticipo v2 de BTC mostraba datos de ETH**: guardaba un solo resultado por temporalidad (HAR y prueba de dirección) y la marca «en cálculo» nunca se borraba. Al volver a un par ya calculado en la misma vela no se recalculaba y quedaba el resultado del último par mirado hasta el próximo cierre. En la captura de las 22:57, BTC 1D mostraba el rango de ETH (1.323,72 – 1.543,04, que es ETH ±7,67 % alrededor de su cierre de 1.429,18), su alarma «Se viene movimiento grande» y su prueba de honestidad (Brier Skill +0,91 %, AUC 0,545, tasa base 52 %). Lo propio de BTC en ese momento: ±7,44 % (43.932,59 – 50.986,00), sin alarma de movimiento grande (el pronóstico separa poco en BTC: 5,34 % contra 4,36 % entre quintiles) y Brier Skill −1,99 %, AUC 0,500, tasa base 50 %. Reproducido en la v15.5.10 y corregido en la v15.5.11 con la misma secuencia BTC → ETH → BTC: ahora cada mercado|par|temporalidad tiene su resultado, la marca se borra al terminar y el rango se arma siempre desde el cierre que nombra el texto.
+2. **El mismo error contaminaba el marcador en vivo**: el rango del 80 % de BTC se registraba con la banda de ETH, y el Anticipo con la tasa base del par anterior. Los registros nuevos llevan versión. Los rangos registrados antes de esta versión: los pendientes se borran (el registro correcto de esa vela entra al abrir el par) y los vencidos quedan en el CSV pero fuera de la estadística. Los Anticipos viejos conservan su probabilidad (que sí era del par) y se comparan contra 50 %. Lo mismo se aplica al restaurar un respaldo. El CSV agrega la columna «version».
+3. **Ignición**: el «±X % en el Anticipo v2» del lado VENTA usaba la misma banda: ahora es la del par.
+4. **Detalles**: el aviso de movimiento grande va en ámbar (no dice para qué lado; el rojo sugería baja); «Δ −0,00 %» pasa a «0,00 %» (el signo se decide después de redondear); el encabezado «Lectura» de la tabla del Anticipo clásico ya no se parte; la nota del libro profundo dice que también se vuelve a bajar al cruzar una pared; «(6 contra 50 %)» pasa a «(6 registros viejos contra 50 %)».
 
 ## v15.5.10 (lo visto en el celular a las 12:55 del 8/12)
 1. **Amplitud del mercado limpia y única**: la tira de calor y la barra Risk-On/Off usaban universos y reglas distintas y contaban cualquier par USDT. En el listado en vivo de Binance del 8/12 a las 13:05, 15 de los 61 pares con más de 5 M de volumen no eran cripto: acciones y ETF tokenizados (NVDAB, SOXLB, SPCXB, MSTRB…), dos stables nuevas que no estaban en la lista (RWUSD y U, precio 1,0001–1,0005, rango 0,02–0,05 %) y oro tokenizado (XAUT, PAXG). De las 9 «subas» de la tira, 5 eran U (+0,01 %), XAUT (+0,67 %), PAXG (+0,65 %), SPCXB (+0,54 %) y TRX (+0,23 %). Ahora hay una sola amplitud: sin stables (lista + detector de anclaje a 1 USD: |precio − 1| < 1,2 % y rango de 24 h < 0,8 %), oro, envueltos (WBTC, WBETH, BNSOL), euro ni acciones tokenizadas (ticker bursátil + «B»; las criptos con base terminada en B están en una lista), y lo que se movió menos de ±0,5 % no vota. Mismo momento: 11 suben, 30 bajan, 5 planas → 27 % de las que se movieron, mediana −1,63 % → RISK-OFF. El chip muestra el porcentaje y el detalle.
