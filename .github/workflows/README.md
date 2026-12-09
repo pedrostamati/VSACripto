@@ -1,6 +1,61 @@
-# VSA & Orderflow v15.5.12 · Anticipo validado
+# VSA & Orderflow v15.5.13 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.13 · números repetidos conciliados (capturas del 9/12, 09:35–09:37)
+**Confirmado en el celular:** las correcciones de v15.5.12 funcionan.
+- El Anticipo v2 de BTC muestra lo suyo: ±7,44 %, Brier Skill −1,99 %, tasa base 50 %.
+- El marcador deja afuera los 10 rangos registrados antes de v15.5.11.
+- El funding del pilar es del par.
+- Las distancias a los niveles se miden contra el precio en vivo.
+
+**La clase de falla que quedaba:** el mismo concepto con dos números en dos lugares, o un número con una explicación que no cerraba. Se revisaron todos los conceptos que aparecen más de una vez.
+
+1. **Desequilibrio del libro.** Se sumaba ±0,5 % fijo de cada lado. El 9/12 a las 09:35, las ventas de los 1000 niveles llegaban solo a +0,39 % y las compras a −1,03 %: un lado se medía en 0,39 % y el otro en 0,5 %.
+   - Prueba dirigida, con la misma liquidez por punto de distancia en los dos lados (el resultado correcto es 0 %): v15.5.12 daba +12,3 %, que alcanza para sumar puntos de short squeeze (el umbral es 12 %). v15.5.13 da 0,0 %.
+   - Ahora los dos lados se miden hasta el alcance del más corto (máximo ±0,5 %). La barra y los detectores dicen la ventana usada («Libro ±0,39 %»).
+2. **Dos bandas «80 %».** El Anticipo clásico usa EWMA (λ 0,94) con supuesto normal; el Anticipo v2 usa HAR con calibración conformal.
+   - Ahora el Anticipo v2 mide también la cobertura de la banda EWMA, en el mismo tramo y con el mismo método.
+   - Las dos tarjetas muestran las dos coberturas y dicen si cada banda cumplió (dentro de ±2,5 puntos del 80 %).
+
+   Medido el 9/12, a 6 velas:
+
+   | Par y temporalidad | Banda EWMA (clásico) | Banda HAR (v2) | R² HAR / EWMA |
+   |---|---|---|---|
+   | BTC 1D | 81 % | 80 % | 9 % / 3 % |
+   | BTC 1H | 81 % | 78 % | 40 % / 28 % |
+   | ETH 4H | 84 % (más ancha de lo necesario) | 80 % | 17 % / 3 % |
+
+   En 45 pares, la mediana de cobertura de la banda EWMA a 6 velas es 81–82 %: cumple en promedio. La HAR explica más de la volatilidad futura: le ganó en 41–44 de los 45 pares a 6 y 24 velas.
+3. **Dato de calibración que contradecía a la prueba.** Sin ventaja medida, el Anticipo clásico seguía mostrando «cuando el modelo marcaba cerca de 53 %, el cierre quedó arriba el 59 % (n=68)». Era una muestra chica y con pronósticos solapados. La prueba sin solape del mismo tramo decía otra cosa: entre 52 y 58 %, arriba el 49 % (n=188).
+   - Ahora, sin ventaja, el párrafo dice que la tabla es la lectura cruda y remite a la prueba sin solape.
+   - Con ventaja, el párrafo aclara «con solape».
+4. **«3 de 4 factores tiran abajo, pero combinados marcan 53 % arriba».** Era cierto, pero no decía por qué: el HTF 1W, arriba al máximo, pesa más que tendencia, flujo y valor juntos. Ahora lo dice. En BTC 1H, hoy: «el HTF 4H tira abajo y pesa más que los tres juntos». La tarjeta también aclara que, con la bobina activa, su inclinación suma al porcentaje.
+5. **Dos R².** La tabla del Anticipo v2 muestra el R² de la serie (BTC 1D a 6 velas: 9 %), y la nota de validación decía «33–58 % (agrupado)». Las dos cifras son ciertas.
+   - El 33–58 % junta los 45 pares, y ahí también cuenta que unos pares son más volátiles que otros.
+   - Serie por serie, la mediana es 18–19 % en 1h y 4h y 8 % en 1d. Se volvió a medir con el mismo núcleo que corre en la app.
+   - La nota ahora da las dos.
+6. **«Movimiento típico» y «movimiento medio».** El típico (3,32 %) es la mediana; los promedios por quintil (4,36–5,34 %) quedan arriba por los movimientos grandes. Antes parecía que hasta el quintil más tranquilo se movía más que lo típico.
+7. **Dos tasas base.** El Aprendizaje adaptativo decía 49 % y el Anticipo v2 50 %, porque miden ventanas distintas (995 y 2.688 días). Ahora el adaptativo dice «su tasa base: 49 % en 995 d» y, si difiere, cuál es la del Anticipo v2.
+8. **Detalles.**
+   - «50,6%» pasa a «50,6 %» y «24d −26,2%» a «24d −26,2 %».
+   - La nota del método ya no dice que la banda clásica no tiene cobertura medida.
+
+**Verificado**
+- **Recorrido completo:** BTC, ETH y SOL; 1D, 4H y 1H; Spot y Futuros; idas, vueltas y cambios rápidos (33 controles). Sin fallas de invariantes ni errores de JavaScript.
+- **Invariantes nuevos:**
+  - La cobertura de la banda EWMA es la misma en las dos tarjetas.
+  - La cobertura HAR a 6 velas es la misma en la tabla, en el texto y en las dos notas.
+  - La ventana del libro es la misma en la barra y en los detectores.
+  - La tasa base que cita el adaptativo es la del Anticipo v2.
+  - Si el texto dice que un término «pesa más», la combinación queda de su lado.
+- **Otras pruebas:** pestañas, escáner, carrera multi-exchange, y regresión del Anticipo v2 entre pares con migración del marcador. Sin fallas.
+
+**Lo que no cubre**
+- Futuros reales: este servidor recibe 451 de fapi, así que se simularon.
+- La tipografía exacta de tu teléfono.
+- El cierre de las 21:00 no se simuló.
+- El backend no cambió desde v15.5.10.
 
 ## v15.5.12 · auditoría completa (no un parche por captura)
 **Método.** En lugar de corregir lo que mostraba cada tanda de capturas:
