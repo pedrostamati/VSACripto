@@ -1,6 +1,55 @@
-# VSA & Orderflow v15.5.13 · Anticipo validado
+# VSA & Orderflow v15.5.14 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.14 · revisado en Futuros (capturas del 9/12, 13:21–13:23)
+**Confirmado en el celular:** lo de v15.5.13 funciona.
+- Las dos bandas muestran su cobertura medida (81 % y 80 %).
+- La nota de validación separa el R² por serie del R² con los 45 pares juntos.
+- El «movimiento típico» dice que es la mediana.
+- La tasa base del adaptativo dice su ventana.
+- El libro se mide a la misma distancia de cada lado.
+
+**Encontrado en Futuros y corregido.** Es el mismo tipo de falla: dos números o dos lecturas que no cierran entre sí.
+
+1. **Libro: alcance y ventana medidos contra precios distintos.** La tarjeta decía «llega de −0,35 % a +0,20 % del precio actual» y «se mide en ±0,27 % (hasta donde llega el lado más corto)». El alcance se medía contra el precio de ahora y la ventana contra el precio de cuando se bajó el libro.
+   - Ahora alcance, ventana y desequilibrio salen de la misma foto del libro y se miden contra el precio de ese momento. La tarjeta dice cuándo se bajó y con qué precio.
+   - No se hizo al revés (todo contra el precio de ahora) porque, con un libro de hace minutos, eso inventa un sesgo: si el precio subió, del lado de las compras faltan las órdenes que lo siguieron.
+   - El libro se vuelve a bajar si el precio se mueve 0,1 % (antes, 0,25 %).
+2. **La misma suba de OI sumaba a los dos detectores.** «OI 24 h +8,7 %» aparecía como motivo de short squeeze y de long squeeze a la vez, mientras la ficha «Flujo OI vs Precio» decía «Entran largos».
+   - Ahora el OI se lee junto con el precio, igual que en la ficha: si entran o salen largos, suma al long squeeze; si entran o salen cortos, al short squeeze.
+   - Con los datos de la captura, el short squeeze baja de 62 a 44. El long squeeze sigue en 18, ahora con el motivo «entran largos».
+3. **Gatillo del motor de 7 pilares en Futuros, sin contexto.** Decía «esperar quiebre bajo 46.182,90 · SL 51.233,94». Con el precio en 50.604,70, el gatillo estaba a −8,7 % y el SL a +1,2 %, y la tarjeta no lo decía. Los niveles salen de la última vela cerrada.
+   - Ahora los tres gatillos (compra, venta en spot y venta en Futuros) dicen dónde quedan contra el último cierre y la banda de 1 vela, que es lo único medido, y contra el precio de ahora.
+   - Si el precio ya pasó el nivel, lo dice: «el gatillo se recalcula con el próximo cierre». Antes, después de una suba fuerte, podía pedir «esperar ruptura sobre» un nivel que ya se había superado.
+4. **Reloj de temporalidades distinto de la tabla.** En la misma tarjeta, el reloj decía «1D · ~24 H · 54 %» y la fila de 1 vela de la tabla, 56 %. El reloj usaba la probabilidad recalibrada; la tabla, como no hay ventaja medida, usa la lectura cruda. Ahora los dos muestran el mismo número.
+5. **«Los factores se reparten (2 abajo, 1 arriba) y marcan 54 % arriba»**, con «2/3 tiran abajo» al lado. La explicación de v15.5.13 solo cubría mayorías de 3 o más.
+   - Ahora vale para cualquier mayoría y para el empate: «2 de 3 factores tiran abajo, pero el HTF 1W tira arriba y pesa más que los dos juntos».
+   - Si la lectura va para un lado y la mayoría de los factores para el otro, también lo explica.
+6. **R² sin poder predictivo.** Arriba decía «la volatilidad no se deja anticipar mejor que con el promedio (R² 0,6 %)» y abajo, «la de acá explica más de la volatilidad futura (R² 1 % contra -5 %)».
+   - Ahora, si ninguna de las dos pasa el umbral del chip «vol sin poder predictivo» (2 %), la nota dice que ninguna anticipa la volatilidad a ese plazo.
+   - El R² sale con el mismo formato en todos lados: 0,6 % y −5 %, con signo menos.
+7. **Dos «regímenes» con edades distintas.** «Régimen bajista hace 20 velas» es el cruce de medias 50/200 en esta temporalidad; «AFUERA · bajista · hace 34 días» es el momentum diario del Anticipo v2. El primero ahora dice «Medias 50/200: bajista hace 20 velas».
+8. **Tira de amplitud trabada en «esperando el catálogo líquido».** El cálculo quedaba guardado 20 s aunque el catálogo llegara después. Ahora se recalcula apenas llega.
+9. **Detalles.**
+   - «49% ↑ / 51% ↓» pasa a «49 % ↑ / 51 % ↓», y «(-0,14)» a «(−0,14)».
+   - «Factores dominantes hoy» del adaptativo pasa a «Lo que más pesa en su lectura hoy (aporte)»: son aportes de otro modelo, no los factores del clásico.
+
+**Verificado**
+- **Recorrido completo:** 33 controles en Spot y en Futuros simulados. Sin fallas ni errores de JavaScript.
+- **Controles nuevos del recorrido:**
+  - El alcance y la ventana del libro coinciden.
+  - El OI no suma a los dos detectores.
+  - El reloj coincide con la tabla.
+  - La distancia del gatillo al precio está bien calculada.
+  - El R² no dice «explica más» cuando ninguna banda anticipa, usa un solo formato y lleva signo menos.
+- **Pruebas sobre el código tal como se publica:** la explicación de los factores, con 9 casos (entre ellos el de la captura), y el R², con 7.
+- **Otras pruebas:** libro asimétrico, pestañas, escáner, carrera multi-exchange y regresión del Anticipo v2 entre pares. Sin fallas.
+
+**Lo que no cubre**
+- Futuros reales: Binance bloquea este servidor, así que las pruebas usan velas de spot y simulan funding, OI y largos/cortos.
+- La tipografía exacta de tu teléfono y el cierre de las 21:00.
+- El backend no cambió desde v15.5.10.
 
 ## v15.5.13 · números repetidos conciliados (capturas del 9/12, 09:35–09:37)
 **Confirmado en el celular:** las correcciones de v15.5.12 funcionan.
