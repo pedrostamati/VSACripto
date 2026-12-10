@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>VSA &amp; Orderflow v15.5.15 · Anticipo validado &amp; Quant Suite</title>
+  <title>VSA &amp; Orderflow v15.5.16 · Anticipo validado &amp; Quant Suite</title>
   <meta name="description" content="Terminal cuantitativa VSA &amp; Orderflow v15.5 (Anticipo v2: volatilidad HAR con cobertura medida, régimen diario y marcador en vivo): 70 reglas, Edge Lab OOS con Brier Score, Anticipo calibrado, Ranking Cross-Sectional, Paper Trading y alertas 24/7.">
   <meta name="theme-color" content="#090d16">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -943,7 +943,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
     <div class="brand">
       <svg class="logo-img" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><defs><linearGradient id="vsaLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="36" height="36" rx="9" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/><rect x="7" y="19" width="4" height="10" rx="1.5" fill="#38bdf8"/><rect x="13" y="13" width="4" height="16" rx="1.5" fill="url(#vsaLg)"/><rect x="19" y="16" width="4" height="13" rx="1.5" fill="#10b981"/><rect x="25" y="8" width="4" height="21" rx="1.5" fill="#34d399"/><path d="M7 14 L15 9 L21 12 L28 6" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="brand-txt">
-        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.15</span></div>
+        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.16</span></div>
         <div class="brand-s">Anticipo validado · volatilidad · régimen · marcador en vivo</div>
       </div>
     </div>
@@ -1089,6 +1089,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
         <summary>Cómo se calcula todo esto (v15.5 · sin trampas)</summary>
         <div class="method-body">
           <p><b>Solo velas cerradas y cero sesgo de futuro.</b> Cada regla se evalúa sobre velas cerradas (reloj del servidor de Binance). Perfil de volumen (60 velas previas), VWAP anclado, medias, ATR, régimen de volatilidad y puntajes z usan estrictamente datos previos. Entrada siempre en la apertura de la vela siguiente.</p>
+          <p><b>Novedades v15.5.16 (revisado en Spot después del cierre diario):</b> el reloj de temporalidades cuenta solo las que van para el lado del acuerdo (decía «4 de 4 apuntan abajo» con 1D en «Arriba 55 %» y «En contra: 1D» en la misma frase). El marcador dice «mañana a las 00:00» en vez de «hoy a las 10/12, 00:00». El chip de la cabecera dice que es la tendencia de las medias 50/200, para no chocar con la lectura rápida, que mira las medias 21 y 50. En la tabla del Anticipo v2, cada horizonte dice si su banda cumplió (a 24 velas en BTC 1H cubrió el 73 %: se quedó corta). La barra «Libro» del Anticipo dice «≤5 m» en vez de «n/a»: solo cuenta en velas de 5 minutos o menos. El spread de menos de 0,01 bps ya no se muestra como 0,00. El cierre de las 21:00 se procesó bien: velas, régimen diario y marcador.</p>
           <p><b>Novedades v15.5.15:</b> restaurar un backup (o cargar la configuración de GitHub) que cambia de mercado, de par o de historia ahora recarga todo. Antes solo cambiaba los ajustes: la app quedaba en Futuros con la historia de Spot y las últimas velas de Futuros pegadas encima (2.688 días en vez de 2.340, la prueba de dirección de Spot, una vela del 8/12 con 5 veces su volumen que disparaba V09 «Clímax vendedor») y sin el listado de Futuros (la tira decía «SIN MUESTRA»). Además, si por cualquier otro camino el mercado o el par no coinciden con los datos cargados, se recarga solo. El listado de 24 h (amplitud, tira y buscador) se renueva cada 2 minutos (antes, una sola vez al abrir). En el Plan operativo, el acierto para empatar se compara con la misma operación (stop, objetivo y plazo) en la historia del par, y no con el acierto de la evidencia, que mide otra cosa. «vs. vela cualquiera» pasa a «exceso sobre una vela cualquiera», y la etiqueta de liquidez de las sesiones aclara que es la típica de la franja.</p>
           <p><b>Novedades v15.5.14 (revisado en Futuros):</b> el desequilibrio del libro, su alcance y su ventana salen de la misma foto del libro y se miden contra el precio de ese momento, que la tarjeta muestra con la hora (antes el alcance se medía contra el precio de ahora y la ventana contra el de entonces, y podía decir ±0,27 % con un lado que llegaba a +0,20 %); el libro se vuelve a bajar si el precio se mueve 0,1 % (antes 0,25 %). Los detectores de squeeze leen el OI con el precio, igual que la ficha «Flujo OI vs Precio»: una suba de OI con el precio subiendo (entran largos) suma al long squeeze y ya no a los dos lados. Los gatillos del motor de 7 pilares dicen dónde quedan contra el precio de ahora y contra la banda de 1 vela (en Futuros solo daban los niveles, armados con la vela cerrada). El reloj de temporalidades muestra el mismo número que la tabla del Anticipo (sin ventaja, la lectura cruda: antes 54 % en el reloj y 56 % en la tabla). La explicación de los factores vale para cualquier mayoría («2 de 3 factores tiran abajo, pero el HTF 1W tira arriba y pesa más que los dos juntos»). Si ninguna de las dos bandas anticipa la volatilidad, la nota ya no dice que una «explica más», y el R² sale con el mismo formato en todos lados. «Régimen bajista hace 20 velas» pasa a «Medias 50/200: bajista», para no confundirlo con el régimen de momentum del Anticipo v2. La tira de amplitud se recalcula apenas llega el catálogo.</p>
           <p><b>Novedades v15.5.13:</b> donde la app mostraba dos números para lo mismo, o un número con una explicación que no cerraba, ahora están conciliados. Las dos bandas «80 %» (EWMA en el Anticipo clásico, HAR en el Anticipo v2) muestran su cobertura medida en el mismo tramo y dicen si cada una cumplió (en BTC 1D, a 6 velas, 81 % y 80 %: las dos). Sin ventaja medida, el Anticipo clásico ya no muestra un dato de calibración de muestra chica y con solape («cerca de 53 %, arriba el 59 %», n=68) que contradecía a la prueba sin solape (52–58 %: arriba el 49 %, n=188). «3 de 4 factores tiran abajo, pero combinados marcan 53 % arriba» ahora dice por qué: el HTF 1W, arriba al máximo, pesa más que los tres juntos. El R² de la tabla del Anticipo v2 es de esta serie (9 % en BTC 1D a 6 velas); el 33–58 % de la validación junta los 45 pares, y por eso es más alto: también cuenta que unos pares son más volátiles que otros (serie por serie, la mediana es 18–19 % en 1h y 4h y 8 % en 1d). El «movimiento típico» es la mediana; los promedios por quintil quedan arriba por los movimientos grandes. El Aprendizaje adaptativo aclara que su tasa base es la de su ventana. El desequilibrio del libro se mide a la misma distancia de cada lado: con las ventas hasta +0,39 % y las compras hasta −1,03 %, la misma liquidez de los dos lados daba +12 % (alcanzaba para sumar puntos de short squeeze); ahora da 0 %.</p>
@@ -1293,7 +1294,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 </div>
 
   <script>
-/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-09.v15.5.15 (auditoría completa + métricas repetidas + Futuros + restaurar backup) */
+/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-09.v15.5.16 (auditoría completa + métricas repetidas + Futuros + restaurar backup + cierre diario en Spot) */
 /* ============================================================================
    VSA & ORDERFLOW · NÚCLEO CUANTITATIVO (v3.0)
    Corre igual en el navegador y en Node.js (pruebas). No toca el DOM ni la red.
@@ -3474,7 +3475,7 @@ function trackStats(list) {
   return by;
 }
 
-var API = { v: '15.5.15', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
+var API = { v: '15.5.16', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
   tsmomRule: tsmomRule, TS_L: TS_L, dirSkill: dirSkill, trackKey: trackKey, trackResolve: trackResolve, trackStats: trackStats, wilson: wilson };
 root.VSA2 = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3484,7 +3485,7 @@ root.VSA2 = API;
    ============================================================================ */
 (function (root) {
 'use strict';
-var VSA_BUILD = 'v15.5.15';
+var VSA_BUILD = 'v15.5.16';
 if (typeof window !== 'undefined' && window.__vsaDidBoot && window.__vsaBuild !== VSA_BUILD) {
   window.__vsaBuild = VSA_BUILD;
   try { location.reload(); } catch (eR) {}
@@ -9797,9 +9798,12 @@ function renderTicker() {
   var reg = $('#tReg'), an = S.an[S.set.tf];
   if (an) {
     var x = an.feats[an.n - 1];
-    var trTxt = x.trendReg > 0 ? 'Alcista' : x.trendReg < 0 ? 'Bajista' : 'Lateral';
+    // v15.5.16: el chip es la tendencia de fondo (medias 50/200 de esta temporalidad); sin decirlo, «Bajista» chocaba con la lectura
+    // rápida «Estructura alcista sobre EMA 21/50», que mira medias más cortas
+    var trTxt = (x.trendReg > 0 ? 'Alcista' : x.trendReg < 0 ? 'Bajista' : 'Lateral') + ' 50/200';
     var volTxt = isNum(x.volRank) ? (x.volRank > 0.75 ? ' · Vol. alta' : x.volRank < 0.25 ? ' · Vol. baja' : '') : '';
     reg.textContent = trTxt + volTxt;
+    reg.title = 'Tendencia de fondo: media de 50 contra media de 200 velas en ' + V.TFMAP[S.set.tf].label + '. La lectura rápida mira la estructura de corto plazo (medias 21 y 50).';
     reg.className = 'chip ' + (x.trendReg > 0 ? 'bull' : x.trendReg < 0 ? 'bear' : 'mut');
   } else { reg.textContent = '—'; reg.className = 'chip mut'; }
   $('#tHi').textContent = t ? fpx(t.hi) : '—'; $('#tLo').textContent = t ? fpx(t.lo) : '—';
@@ -9885,7 +9889,7 @@ function renderMicro() {
     var dlOk = !!(dp && dlX && isNum(dlX.imb));
     if (dp) { bidPct = dlOk ? (dlX.imb + 1) * 50 : 50; obiCls = !dlOk ? 'c-mut' : dlX.imb >= 0.15 ? 'c-bull' : dlX.imb <= -0.15 ? 'c-bear' : 'c-mut'; }
     obHtml = '<div class="ob-bar-wrap">' +
-      '<div class="ob-bar-lbl"><span>' + (dp ? (dlOk ? 'Libro ±' + fnum(dlX.win * 100, 2) + ' % · desequilibrio <b class="' + obiCls + '">' + fpct(dlX.imb, 1) + '</b>' + (dlX.age >= 60e3 ? ' · ' + ago(dlX.age) : '') : 'Libro profundo sin datos') : 'Libro Top 20 · OBI <b class="' + obiCls + '">' + fpct(ob.obi, 1) + '</b>') + '</span><span>Spread <b>' + fnum(ob.spreadBps, 2) + ' bps</b></span></div>' +
+      '<div class="ob-bar-lbl"><span>' + (dp ? (dlOk ? 'Libro ±' + fnum(dlX.win * 100, 2) + ' % · desequilibrio <b class="' + obiCls + '">' + fpct(dlX.imb, 1) + '</b>' + (dlX.age >= 60e3 ? ' · ' + ago(dlX.age) : '') : 'Libro profundo sin datos') : 'Libro Top 20 · OBI <b class="' + obiCls + '">' + fpct(ob.obi, 1) + '</b>') + '</span><span>Spread <b>' + (ob.spreadBps > 0 && ob.spreadBps < 0.005 ? '&lt;0,01' : fnum(ob.spreadBps, 2)) + ' bps</b></span></div>' +
       '<div class="ob-bar"><i style="width:' + bidPct.toFixed(1) + '%"></i><span class="mid"></span></div>' +
       '<div class="card-sub" style="margin-top:4px">' + (dp ? 'Top 20 (centavos alrededor del precio): ' + fpct(ob.obi, 0) + '; salta de un extremo al otro en segundos' : 'El top 20 cubre centavos alrededor del precio: su desequilibrio dura segundos o minutos') + (tfLong ? ' y no entra en el pronóstico de ' + esc(V.TFMAP[S.set.tf].label) : '') + '.</div>' +
       '<div class="grid2" style="margin-top:7px">' +
@@ -10173,7 +10177,9 @@ function agreementClock() {
       if (expiry == null || span < expiry) { expiry = span; limiter = r.label; }
     });
   } else side = 0;
-  return { rows: rows, side: side, up: up, dn: dn, n: up + dn, expiry: expiry, limiter: limiter, openEnded: openEnded };
+  // v15.5.16: «n» son las que apuntan al lado del acuerdo (antes, todas las que tenían lado: el 9/12 a las 22:18 decía «4 de 4 apuntan
+  // abajo» con 1D en «Arriba 55 %» y «En contra: 1D» en la misma frase)
+  return { rows: rows, side: side, up: up, dn: dn, n: side > 0 ? up : side < 0 ? dn : 0, expiry: expiry, limiter: limiter, openEnded: openEnded };
 }
 function currentForecast() {
   var an = S.an[S.set.tf];
@@ -10353,8 +10359,8 @@ function renderAnticipo() {
       : '<div class="fc-meter"><span>Acuerdo</span><b class="' + (noSk6 ? 'c-mut' : callCls6 === 'bull' ? 'c-bull' : 'c-bear') + '">' + (nV6 ? Math.round((callCls6 === 'bull' ? vUp6 : vDn6) / nV6 * 100) : 0) + '</b><i>' + nV6 + ' factores</i></div></div>') +
     hz + calHtml + clockHtml +
     '<div class="fc-fac">' +
-    facBar('Tendencia', fc.trendF) + facBar('Flujo', fc.flowF) + facBar('HTF ' + esc(V.htfFor(tf, S.set.regimeHtf).toUpperCase()), fc.htfF) + facBar('Valor', fc.magnetF) + '<div class="fc-fsub">Solo en vivo · no suman al porcentaje</div>' + facBar('Libro', fc.bookF, fc.bookOk, S.obook && V.TFMAP[tf].ms > 3e5 ? 'n/a' : 'n/d', true) + facBar('Posición', fc.posF, Math.abs(fc.posF) > 0.05 || !!(S.micro && isNum(S.micro.funding)), null, true) + facBar('Multi-TF', fc.mtfF, true, null, true) +
-    '<div class="card-sub" style="padding:2px 0 0">Libro, Posición y Multi-TF solo existen en vivo: no hay historia para probarlos, así que no entran en el porcentaje. El porcentaje es exactamente el modelo que se prueba vela por vela arriba.' + (fc.coil > 0 ? ' Con la bobina activa (' + Math.round(fc.coil * 100) + '), también suma su inclinación, que sale del HTF, el flujo y el VWAP.' : '') + '</div>' +
+    facBar('Tendencia', fc.trendF) + facBar('Flujo', fc.flowF) + facBar('HTF ' + esc(V.htfFor(tf, S.set.regimeHtf).toUpperCase()), fc.htfF) + facBar('Valor', fc.magnetF) + '<div class="fc-fsub">Solo en vivo · no suman al porcentaje</div>' + facBar('Libro', fc.bookF, fc.bookOk, S.obook && V.TFMAP[tf].ms > 3e5 ? '≤5 m' : 'n/d', true) + facBar('Posición', fc.posF, Math.abs(fc.posF) > 0.05 || !!(S.micro && isNum(S.micro.funding)), null, true) + facBar('Multi-TF', fc.mtfF, true, null, true) +
+    '<div class="card-sub" style="padding:2px 0 0">Libro, Posición y Multi-TF solo existen en vivo: no hay historia para probarlos, así que no entran en el porcentaje. El porcentaje es exactamente el modelo que se prueba vela por vela arriba.' + (V.TFMAP[tf].ms > 3e5 ? ' El libro solo se lee en velas de 5 min o menos: en velas más largas cambia muchas veces antes del cierre.' : '') + (fc.coil > 0 ? ' Con la bobina activa (' + Math.round(fc.coil * 100) + '), también suma su inclinación, que sale del HTF, el flujo y el VWAP.' : '') + '</div>' +
     '</div>' +
     '<div class="fc-meta"><span>Deriva Kalman <b>' + drift + '</b></span><span>Vol EWMA <b>' + fnum(fc.sig * 100, 2) + ' %</b>/vela</span><span>Bobina <b>' + Math.round(fc.coil * 100) + '</b></span><span>Medias 50/200: ' + regName + ' hace <b>' + fc.regAge + '</b> velas</span><span><b>' + fc.regChg + '</b> cambios en las últimas ' + fc.regWin + ' velas</span></div>' +
     '<div class="fc-block"><div class="fc-h">Qué puede dispararse antes del movimiento</div>' + sus + '</div>' +
@@ -12551,11 +12557,17 @@ function a2R2Txt(h6, nHar, nEw) {
     : h6.r2Ew > h6.r2 ? '; en esta serie ' + nEw + ' explica más de la volatilidad futura (R² ' + b + ' contra ' + a + ')'
     : '; en esta serie las dos explican lo mismo de la volatilidad futura (R² ' + a + ')';
 }
+// v15.5.16: el día y la hora salen del mismo instante (antes el día se miraba un instante antes del cierre: «hoy a las 10/12, 00:00»)
+function a2WhenTxt(t) {
+  var d = new Date(t), now = new Date(), tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  var hm = typeof FMT_T !== 'undefined' ? FMT_T.format(d) : ftime(t, 'clock');
+  return d.toDateString() === now.toDateString() ? 'hoy a las ' + esc(hm) : d.toDateString() === tom.toDateString() ? 'mañana a las ' + esc(hm) : 'el ' + esc(ftime(t, 'clock'));
+}
 function a2EwNote(tf) {
   var c = S.a2.har[a2Id(tf)], h6 = c && c.v && c.v.hs ? c.v.hs.filter(function (x) { return x.h === 6; })[0] : null;
   if (!h6 || !isNum(h6.cov80Ew) || !isNum(h6.cov80)) return '';
   // medido el 9/12: BTC 1D a 6 velas, clásico 81 % y HAR 80 %; las dos cumplen en promedio y difieren en cuánto se adaptan al momento
-  return ' A 6 velas, en esta serie la banda «80 %» del clásico cubrió el <b>' + Math.round(h6.cov80Ew * 100) + ' %</b> de los cierres y la de acá el <b>' + Math.round(h6.cov80 * 100) + ' %</b> (mismo tramo y método): ' + a2CovPair(h6.cov80Ew, h6.cov80, 'la del clásico', 'la de acá') + '. Hoy difieren porque cada una estima distinto la volatilidad de los próximos días' + a2R2Txt(h6, 'la de acá', 'la del clásico') + '.';
+  return ' A 6 velas, en esta serie la banda «80 %» del clásico cubrió el <b>' + Math.round(h6.cov80Ew * 100) + ' %</b> de los cierres y la de acá el <b>' + Math.round(h6.cov80 * 100) + ' %</b> (mismo tramo y método): ' + a2CovPair(h6.cov80Ew, h6.cov80, 'la del clásico', 'la de acá') + '. Hoy difieren porque cada una estima distinto la volatilidad de las próximas velas' + a2R2Txt(h6, 'la de acá', 'la del clásico') + '.';
 }
 function a2Anchor(L, tf) {
   var ms = V.TFMAP[tf].ms, live = S.ticker && S.ticker.last > 0 ? S.ticker.last : NaN;
@@ -12611,7 +12623,7 @@ function renderAnticipo2() {
       // v15.5.11: el rango se arma desde el mismo cierre que nombra el texto de abajo (L.c), no desde el guardado en el cálculo
       return '<tr><td class="a2-h">' + esc(a2Hz(x.h, tf)) + '</td><td class="num"><b>±' + a2Pct(x.b80, 2) + '</b></td><td class="num">' + fpx(L.c * Math.exp(-x.b80)) + ' – ' + fpx(L.c * Math.exp(x.b80)) + '</td><td class="num' + (bigOk ? '' : ' c-mut') + '">' + a2Pct(x.pBig, 0) + (bigOk ? '' : '*') + '</td></tr>' +
         '<tr class="a2-vr"><td colspan="4">' + (ok ? '<span class="chip bull">R² ' + a2R2(x.r2) + ' vs EWMA ' + a2R2(x.r2Ew) + '</span>' : '<span class="chip mut">vol sin poder predictivo</span>') +
-        ' <span class="a2-cov">cobertura medida ' + a2Pct(x.cov80, 0) + ' · P(&gt; típico) ' + (isNum(x.bssBig) ? 'BSS ' + fsig(x.bssBig * 100, 1) + ' %' : '—') + '</span></td></tr>';
+        ' <span class="a2-cov">cobertura medida ' + a2Pct(x.cov80, 0) + (isNum(x.cov80) && a2CovWord(x.cov80) !== 'cumplió' ? ' (' + a2CovWord(x.cov80) + ')' : '') + ' · P(&gt; típico) ' + (isNum(x.bssBig) ? 'BSS ' + fsig(x.bssBig * 100, 1) + ' %' : '—') + '</span></td></tr>';
     }).join('');
     s1 = '<div class="a2-lead">' + lead + '</div>' + reg +
       '<div class="a2-tw"><table class="a2-t"><thead><tr><th>Horizonte</th><th>±80 %</th><th>Rango 80 %</th><th>P(&gt;típ.)</th></tr></thead><tbody>' + rows + '</tbody></table></div>' + a2Anchor(L, tf) +
@@ -12666,7 +12678,7 @@ function renderAnticipo2() {
   var all = S.trk.list, done = all.filter(function (p) { return p.res && !p.res.void; }), pend = all.filter(function (p) { return !p.res; }).length;
   // v15.5.4: decir cuándo vence el próximo, para que «0 puntuados» no parezca una falla
   var nx = all.filter(function (p) { return !p.res && isNum(p.tEnd); }).sort(function (a, b) { return a.tEnd - b.tEnd; })[0];
-  var nxTxt = !nx ? '' : nx.tEnd <= D.now() ? ' Ya venció al menos uno: se puntúa en cuanto lleguen las velas.' : ' El próximo vence ' + (new Date(nx.tEnd).toDateString() === new Date().toDateString() ? 'hoy a las ' : 'el ') + esc(ftime(Math.ceil(nx.tEnd / 6e4) * 6e4, 'clock')) + ' (' + esc(nx.sym) + ' ' + esc(String(nx.tf).toUpperCase()) + ') y se puntúa la próxima vez que abras la app.';
+  var nxTxt = !nx ? '' : nx.tEnd <= D.now() ? ' Ya venció al menos uno: se puntúa en cuanto lleguen las velas.' : ' El próximo vence ' + a2WhenTxt(Math.ceil(nx.tEnd / 6e4) * 6e4) + ' (' + esc(nx.sym) + ' ' + esc(String(nx.tf).toUpperCase()) + ') y se puntúa la próxima vez que abras la app.';
   var legacyN = done.filter(a2Legacy).length;
   var stats = V2.trackStats(done.filter(function (p) { return !a2Legacy(p); })), NAMES = { anticipo: 'Anticipo (factores)', adaptativo: 'Aprendizaje adaptativo', pilares: '7 pilares (alarmas)', rango80: 'Rango HAR 80 %', regimen: 'Régimen diario' };
   // v15.5.6: con menos de 30 vencidos una fila no dice nada todavía: va en gris y con su intervalo (3 de 3 dentro de la banda es compatible con 53 %)
