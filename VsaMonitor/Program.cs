@@ -136,7 +136,7 @@ public static class Program
         while (!ct.IsCancellationRequested)
         {
             var wsUri = new Uri(isFutures
-                ? $"wss://fstream.binance.com/stream?streams={streams}"
+                ? $"wss://fstream.binance.com/public/stream?streams={streams}"   // v15.5.17: Binance exige la ruta /public para @depth desde el 23/04/2026
                 : $"{SpotWsBases[wsTry++ % SpotWsBases.Length]}/stream?streams={streams}");
             using var ws = new ClientWebSocket();
             ws.Options.KeepAliveInterval = TimeSpan.FromSeconds(20);
@@ -309,7 +309,7 @@ public static class Program
         while (!ct.IsCancellationRequested)
         {
             var wsUri = new Uri(isFutures
-                ? "wss://fstream.binance.com/ws/!ticker@arr"
+                ? "wss://fstream.binance.com/market/ws/!ticker@arr"   // v15.5.17: !ticker@arr va por /market desde el 23/04/2026
                 : $"{SpotWsBases[wsTry++ % SpotWsBases.Length]}/ws/!ticker@arr");
             using var ws = new ClientWebSocket();
             ws.Options.KeepAliveInterval = TimeSpan.FromSeconds(20);
