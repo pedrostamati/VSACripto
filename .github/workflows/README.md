@@ -1,6 +1,32 @@
-# VSA & Orderflow v15.5.15 · Anticipo validado
+# VSA & Orderflow v15.5.16 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.16 · Spot después del cierre diario (capturas del 9/12, 22:17–22:19)
+**El cierre de las 21:00 se procesó bien.**
+- La fila 1D muestra la vela nueva: cerró a las 21:00, con Δ +6,56 %.
+- El régimen diario pasó a «hace 35 días» y los retornos de 24, 60 y 120 días se recalcularon.
+- La FOMC salió del calendario.
+- El Anticipo v2 ancla las bandas en el último cierre de 1H (22:00 · 49.729,13).
+- Las dos bandas y las dos notas coinciden (80 % y 78 %; R² 40 % contra 28 %).
+- El listado de Spot está cargado: la tira muestra «RISK-ON 70 %».
+
+**Corregido**
+1. **Reloj de temporalidades:** decía «4 de 4 apuntan abajo» con 1D en «Arriba 55 %» y «En contra: 1D» en la misma frase. Contaba todas las temporalidades con lado, no solo las del lado del acuerdo. El error ya estaba y se vio ahora porque, desde v15.5.14, el reloj muestra la lectura cruda (1D: 55 %, que tiene lado).
+2. **Marcador:** decía «El próximo vence hoy a las 10/12, 00:00». Miraba el día un instante antes del cierre y mostraba la hora del cierre. Ahora dice «mañana a las 00:00».
+3. **Cabecera:** el chip «Bajista» (medias 50/200) chocaba con la lectura rápida «Estructura alcista sobre EMA 21/50», que mira medias más cortas. Ahora dice «Bajista 50/200» y explica la diferencia al tocarlo.
+4. **Tabla del Anticipo v2:** cada horizonte dice si su banda cumplió. En BTC 1H, a 24 velas, cubrió el 73 %: «se quedó corta».
+5. **Nota de bandas:** dice «la volatilidad de las próximas velas» y no «de los próximos días», que no aplica en 1H.
+6. **Barra «Libro» del Anticipo:** dice «≤5 m» en vez de «n/a», con la explicación: el libro solo cuenta en velas de 5 minutos o menos.
+7. **Spread:** si es menor que 0,01 bps, se muestra «<0,01» y no «0,00».
+
+**Verificado**
+- **Recorrido completo:** 33 controles con datos reales, sin fallas ni errores de JavaScript.
+- **Controles nuevos:**
+  - El reloj cuenta bien (2/2, 3/3, 4/4 en los 33 controles).
+  - El marcador no dice «hoy» con otra fecha.
+  - El chip de la cabecera dice «50/200».
+- **Otras pruebas:** restaurar un backup de Spot a Futuros, libro asimétrico, pestañas, escáner, carrera multi-exchange y regresión entre pares. Sin fallas.
 
 ## v15.5.15 · restaurar un backup recarga los datos (capturas del 9/12, 15:19–15:22)
 **Confirmado en el celular:** lo de v15.5.14 funciona.
