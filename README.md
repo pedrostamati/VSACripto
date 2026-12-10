@@ -1,6 +1,30 @@
-# VSA & Orderflow v15.5.16 · Anticipo validado
+# VSA & Orderflow v15.5.17 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.17 · Futuros con datos reales (capturas del 9/12 23:59 a 10/12 00:07, Spot y Futuros)
+**El problema de fondo: en Futuros no llegaban datos en vivo.** Binance dividió el WebSocket de Futuros USDT-M en rutas (`/public`, `/market`, `/private`) y desde el 23/04/2026 la dirección vieja no manda miniTicker, aggTrade ni liquidaciones. La app abría la conexión (punto verde, «Conectado en vivo») y no recibía nada: la cabecera se movía solo por REST cada ~30 s, la cinta de agresores quedaba vacía y las liquidaciones reales no llegaban. El backend (VsaMonitor) tenía el mismo problema en modo Futuros.
+
+**Corregido**
+1. **WebSocket de Futuros:** precio, cinta y liquidaciones por `wss://fstream.binance.com/market/...`; el backend usa `/public` para el libro y `/market` para `!ticker@arr`. «Conectado» ahora quiere decir «recibiendo datos»: si una conexión abre y no trae nada en 30 s, la píldora lo marca y se reconecta sola.
+2. **Open Interest en contratos:** antes se medía en dólares, que suben solos con el precio (con BTC +4,1 %, el OI en dólares daba +3,5 % y la ficha decía «Entran largos» aunque los contratos habían bajado). Ahora se mide en contratos, contra el OI de ahora (24 h y 1 h exactas), con el mismo umbral (±2 %) en la ficha y en los dos detectores. El L/S es el de los últimos 5 minutos.
+3. **Perpetuos TradFi fuera de la amplitud:** Futuros lista ~180 perpetuos de acciones, ETF, oro y plata (`contractType` TRADIFI_PERPETUAL). SOXL (+11,5 %) y el oro estaban 3.º y 4.º en la tira y votaban en «RISK-ON». Se leen del exchangeInfo y se excluyen de la amplitud, la tira y el Top del escáner (siguen en el buscador, marcados «TradFi»).
+4. **Reloj de temporalidades:** muestra el porcentaje del lado que nombra («Abajo 57 %»; decía «Abajo 43 %», que era el de suba).
+5. **Qué pesa más en la lectura:** sale del aporte de cada término. Decía «pesa más el flujo agresivo que la tendencia» con el HTF 4H en −100, que era el que más pesaba.
+6. **Subtítulo del Anticipo:** «lectura de factores · sin ventaja medida» en vez de «calibrado en esta serie» cuando la tabla muestra la lectura cruda.
+7. **Libro:** imanes, factor «Libro» y montaje usan el libro profundo de la tarjeta de Microestructura (los imanes decían «Pared bid 48.967,70» y la tarjeta 48.831,40). Las distancias a las paredes se miden contra el precio de la cabecera y se actualizan con cada tick. El top 20 dice cuánto abarca (en Futuros no son «centavos»).
+8. **Régimen diario:** siempre con velas diarias de Spot (es una regla de Spot): da lo mismo en Spot y en Futuros (antes Sharpe de comprar y mantener 0,54 contra 0,44).
+9. **Mismo 24 h en cabecera, estrella y tira** (en Futuros decían +4,19 % y +3,9 %).
+10. **Mapa de temporalidades:** COMPRA o VENTA en vez de «BREAKOUT», «FUERTE» solo con evidencia, y el lado de cada regla de «También activas»; nombres en hasta 3 renglones.
+11. **Píldora de APIs:** mientras reconsulta cuenta el último resultado (caía a «APIs 9/16…»).
+12. **Plan:** «ganaron 28 de 79 operaciones (35,4 %, prácticamente el necesario)» y por qué puede haber más ganadoras que las necesarias con neto negativo.
+13. **Textos:** Fear & Greed «Miedo extremo (ayer 5)»; «el modelo marca 55 % ↑»; «incluye 6 registros viejos, medidos contra 50 %»; «se puntúa solo en el minuto siguiente si la app está abierta»; ««1 vela» es la que cierra mañana a las 00:00»; la nota del gris solo si hay gris; p con dos decimales; negativos con «−»; detalle de los pilares de tendencia y compresión; el conteo «0 cambios en 81 velas» solo cuando dice algo; pie sin «com. ·».
+
+**Verificado**
+- Recorrido completo (33 controles, Spot y Futuros) con invariantes nuevas: reloj contra la lectura de cada temporalidad, qué pesa más contra las barras, subtítulo, paredes de imanes contra la tarjeta, distancias contra la cabecera, lado de las reglas, OI en contratos contra la ficha, TradFi fuera de la tira. Sin fallas.
+- Prueba nueva de Futuros en vivo con el WebSocket simulado como funciona Binance hoy: v15.5.16 falla 12 controles (ruta vieja sin datos, «Conectado en vivo» igual, TradFi en la tira, «Entran largos» con contratos en baja, reloj al revés…); v15.5.17 pasa todos, incluida la reconexión cuando la conexión deja de mandar datos.
+- Restaurar backup Spot → Futuros con datos de Futuros distintos: el régimen diario da idéntico en los dos mercados (v15.5.16 reproducía el −50 %/0,54 contra −49 %/0,44 de las capturas).
+- Backend compilado con .NET 8 sin advertencias.
 
 ## v15.5.16 · Spot después del cierre diario (capturas del 9/12, 22:17–22:19)
 **El cierre de las 21:00 se procesó bien.**
