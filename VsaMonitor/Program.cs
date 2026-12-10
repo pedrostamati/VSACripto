@@ -227,8 +227,9 @@ public static class Program
                     ? $"Pared Bid: {QuantEngine.FormatPrice(bwPx)} ({bwUsd / 1e6:0.00}M $)"
                     : $"Pared Ask: {QuantEngine.FormatPrice(awPx)} ({awUsd / 1e6:0.00}M $)";
                 Console.WriteLine($"[OBI EXTREMO] {sym} OBI={obi * 100:+0.0;-0.0}%");
+                // v15.5.18: aviso sin validar; el top 20 cambia en segundos (la app usa el libro profundo para lo que mide)
                 await SendTelegramAsync(tgToken, tgChat,
-                    $"🏛️ LIBRO DE ÓRDENES EXTREMO · ★ {sym} ({cfg.Market.ToUpperInvariant()})\nOBI Top 20: {obi * 100:+0.0;-0.0}% ({(bull ? "presión compradora" : "presión vendedora")})\n{wallTxt} · Spread: {spreadBps:0.00} bps");
+                    $"⚠️ AVISO SIN VALIDAR\n🏛️ LIBRO MUY DESEQUILIBRADO · ★ {sym} ({cfg.Market.ToUpperInvariant()})\nOBI top 20: {obi * 100:+0.0;-0.0}% ({(bull ? "más órdenes de compra" : "más órdenes de venta")} cerca del precio)\n{wallTxt} · Spread: {spreadBps:0.00} bps\n📘 Las 20 mejores puntas cambian en segundos y las órdenes se ponen y se sacan: no es una señal medida ni una entrada.");
             }
         }
     }
@@ -374,13 +375,21 @@ public static class Program
 
                 string key = alert.Key(cfg.Market);
                 long prev = state.FiredAlerts.GetValueOrDefault(key, 0);
+                bool up = alert.Dir.Equals("up", StringComparison.OrdinalIgnoreCase);
+                // v15.5.18: la repetible se rearma cuando el precio vuelve 0,15 % del otro lado. Antes mandaba un Telegram por minuto,
+                // las 24 h, mientras el precio siguiera pasado del objetivo.
+                if (alert.Repeat && state.WaitAlerts.GetValueOrDefault(key, false))
+                {
+                    if (up ? px <= alert.Target * (1 - 0.0015) : px >= alert.Target * (1 + 0.0015)) state.WaitAlerts.Remove(key);
+                    continue;
+                }
                 if (!alert.Repeat && prev > 0) continue;
                 if (alert.Repeat && prev > 0 && nowMs - prev < 60_000) continue;
 
-                bool up = alert.Dir.Equals("up", StringComparison.OrdinalIgnoreCase);
                 if (!(up ? px >= alert.Target : px <= alert.Target)) continue;
 
                 state.FiredAlerts[key] = nowMs;
+                if (alert.Repeat) state.WaitAlerts[key] = true;
                 string msg = $"{(up ? "🚨📈 SUBIÓ" : "🚨📉 BAJÓ")} {sym} ({cfg.Market.ToUpperInvariant()})\nPrecio WebSocket: {QuantEngine.FormatPrice(px)}\nObjetivo {(up ? "≥" : "≤")} {QuantEngine.FormatPrice(alert.Target)}";
                 Console.WriteLine($"[ALERTA PRECIO WS] {sym} @ {px}");
                 await SendTelegramAsync(tgToken, tgChat, msg);
@@ -559,9 +568,13 @@ public static class Program
                         if (opened) paperNote = $"\n🧪 Paper Trading: Ejecutado (BE1R={(useBe1r ? "ON" : "OFF")} · Trail={useTrail:0.0}ATR · Balance {paper.TotalEquity:N2} USDT)";
                     }
 
+                    // v15.5.18: «validada» solo para el libro de ventajas (fuera de muestra en el universo); la evidencia del par es «con
+                    // respaldo», como en la app. En spot una venta es una salida: no hay cortos (antes mandaba SL y objetivo de un corto).
+                    bool spotExit = !up && market == "spot";
+                    string kindTxt = useBook ? "VALIDADA" : "CON RESPALDO";
                     string headerTag = isCand
                         ? (up ? "🧪📈 CANDIDATA COMPRA (SOLO PAPER)" : "🧪📉 CANDIDATA VENTA (SOLO PAPER)")
-                        : (up ? "🚨📈 COMPRA VALIDADA" : "🚨📉 VENTA VALIDADA");
+                        : spotExit ? $"🚨📉 SALIDA {kindTxt}" : (up ? $"🚨📈 COMPRA {kindTxt}" : $"🚨📉 VENTA {kindTxt}");
                     string evLine = useBook
                         ? $"Libro OOS ({hit.EdgeLabel.ToUpperInvariant()}): E={(hit.EdgeExpectancyR ?? 0):+0.00;-0.00}R · cota -1σ={(hit.EdgeLowerBoundR ?? 0):+0.00;-0.00}R · t={hit.TNet:0.00} · n={hit.SampleCount}"
                         : $"Evidencia (h={hit.Horizon}v): n={hit.SampleCount} · acierto {hit.HitRate * 100:0.0}% · neto {hit.NetReturn * 100:+0.00;-0.00}% · p={hit.PValue:0.0000} (BH✓)";
@@ -571,7 +584,8 @@ public static class Program
                         $"Regla: {hit.Code} {hit.Name}\n" +
                         $"Régimen HTF ({htf.ToUpperInvariant()}): {hit.HtfRegime.Label} ({hit.HtfRegime.SpreadPct * 100:+0.00;-0.00}%) · Hurst: {(double.IsFinite(hit.Hurst) ? hit.Hurst.ToString("0.00", CultureInfo.InvariantCulture) : "—")}\n" +
                         $"{evLine}\n" +
-                        $"Ref: {QuantEngine.FormatPrice(px)} · SL: {QuantEngine.FormatPrice(sl)} · Obj {rrMult:0.0}R: {QuantEngine.FormatPrice(tp)}{microLine}{cbLine}{ocLine}{obLine}{paperNote}{BuildPlainStrategyGuidance(hit.Code, hit.Name, hit.Bias, isCand)}";
+                        (spotExit ? $"Si tenés {sym[..^4]}, la evidencia sugiere salir o reducir (precio {QuantEngine.FormatPrice(px)}); en spot no hay cortos." : $"Ref: {QuantEngine.FormatPrice(px)} · SL: {QuantEngine.FormatPrice(sl)} · Obj {rrMult:0.0}R: {QuantEngine.FormatPrice(tp)}") +
+                        $"{microLine}{cbLine}{ocLine}{obLine}{paperNote}{BuildPlainStrategyGuidance(hit.Code, hit.Name, hit.Bias, isCand)}";
 
                     Console.WriteLine($"[SEÑAL CONFIRMADA v15.4] {sym} {tf} {hit.Code}");
                     await SendTelegramAsync(tgToken, tgChat, msg);

@@ -263,6 +263,10 @@ public sealed class MonitorState
     [JsonPropertyName("obiAlerts")]
     public Dictionary<string, long> ObiAlerts { get; set; } = new();
 
+    // v15.5.18: alertas repetibles que ya sonaron y esperan que el precio vuelva del otro lado para rearmarse
+    [JsonPropertyName("waitAlerts")]
+    public Dictionary<string, bool> WaitAlerts { get; set; } = new();
+
     [JsonPropertyName("lastDailyReportDate")]
     public string LastDailyReportDate { get; set; } = "";
 }
