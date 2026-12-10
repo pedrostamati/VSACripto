@@ -1,6 +1,66 @@
-# VSA & Orderflow v15.5.17 · Anticipo validado
+# VSA & Orderflow v15.5.18 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.18 · Alertas revisadas (capturas del 10/12, 11:24–11:34, Spot y Futuros)
+**Lo que estaba mal en las alertas.** Las pruebas automáticas las tenían apagadas, así que nunca se ejercitaron. El 10/12 a las 11:34 sonó «PRECIO EN SOPORTE FUERTE S1 (8 toques)» con pasos para comprar y poner el stop, sobre un nivel que nadie midió. El aviso no decía que el régimen diario estaba AFUERA. Tampoco decía que una vela normal de 1H (±1,26 %) cruza entera esa zona (±0,27 %).
+
+**Corregido · alertas**
+1. **Un solo motor de avisos.** Cuatro avisos se evaluaban dentro del dibujo de su tarjeta: soportes/resistencias, RSI/divergencias/squeeze, 7 pilares e imán de liquidez. El de 7 pilares solo sonaba con el Radar a la vista y el del imán solo con la pestaña del mapa abierta. Ahora se evalúan cada segundo con el precio en vivo, en cualquier pestaña.
+2. **Suenan al entrar en la condición, no en cada vela.** Antes, con el precio adentro de un soporte, sonaba en cada vela. El RSI extremo sonaba en cada vela mientras durara. Ahora:
+   - Soporte o resistencia: suena al entrar a la zona, con el rol que le da el lado por donde entra. Se rearma cuando el precio se aleja 0,6 ATR, nunca antes de 20 min.
+   - RSI: suena en la primera vela del tramo extremo y se rearma cuando el RSI vuelve a 30 o a 70.
+   - Divergencia: una vez por pivote.
+   - 7 pilares: suena al pasar de 75 y se rearma cuando baja de 65.
+   - Imán: una vez por pozo.
+   - Al abrir la app o cambiar de par, observa 20 s sin sonar, porque los datos llegan de a partes.
+3. **Dos niveles.**
+   - «Alarma»: tus alertas de precio y las señales con respaldo o validadas. Suena hasta que la silencies.
+   - «Aviso sin validar»: todo lo demás. Suena 2 veces, lo dice en el cartel y no tapa una alarma que esté a la vista.
+4. **Textos honestos.**
+   - Sin «FUERTE» por cantidad de toques y sin pasos para comprar en niveles sin medir.
+   - Cada aviso dice el mercado, el régimen diario del Anticipo v2 y el rango normal de 1 vela.
+   - «SEÑAL DE COMPRA CONFIRMADA» pasa a «COMPRA CON RESPALDO», que es la etiqueta real de la regla.
+   - En Spot, una venta es «SALIDA», en la app y en el backend. El backend mandaba el SL y el objetivo de un corto.
+5. **Un solo Telegram por alerta**, con la explicación de pantalla. Varios avisos lo mandaban dos veces.
+6. **Los avisos se miden solos.** Cada uno queda en el marcador del Anticipo v2 y se puntúa a las 6 velas, en tres filas nuevas: «Avisos S/R», «Avisos RSI y squeeze» y «Avisos imán».
+7. **Alertas de precio.**
+   - Suenan al cruzar el objetivo.
+   - La repetible se rearma cuando el precio vuelve 0,15 % del otro lado. Antes sonaba cada 60 s mientras siguiera pasado; el backend mandaba un Telegram por minuto, las 24 h.
+   - Un objetivo que ya se cumple no se crea, porque sonaba al instante.
+8. **Historial.**
+   - Guarda las últimas 200 alarmas y todas las fijadas; antes no tenía tope.
+   - La campana cuenta las nuevas; antes mostraba el total («95»).
+   - Guarda el mercado, y «Abrir par» abre el par en su mercado.
+9. **On-chain y titulares.**
+   - Suenan una vez por episodio y se recuerdan entre aperturas. Antes volvían a sonar cada vez que abrías la app.
+   - La congestión de Bitcoin sale en ámbar.
+   - Los titulares se clasifican por palabra entera («bank» ya no cuenta como «ban») y ya no dicen «cisne negro».
+10. **Notificaciones en Android.** Salen por el service worker; con `new Notification()`, Chrome en Android no mostraba nada. Tocar la notificación abre la app.
+11. **Un solo lugar para los avisos.** Todos los avisos sin validar se prenden y apagan desde la tarjeta de alertas.
+
+**Corregido · capturas**
+1. La píldora muestra el avance de la carga: «CARGANDO 4/11».
+2. **Reloj de temporalidades.** Decía «El acuerdo se cae en 6,0 h, limitado por 15m» aunque 15m no giraba: 6 h son sus 24 velas. Ahora dice «se cae» solo si gira la temporalidad que manda. Si no gira, dice «aguanta al menos X, hasta donde ve 15m».
+3. **Bobina.** La nota, la ficha («Bobina 34/100 · armada») y los montajes usan el mismo umbral, 52. Ya no dice «bobina activa» y «No hay compresión» a la vez.
+4. **Imanes juntados.** Muestran el precio de cada nivel, por ejemplo «POC = Mín 20 · 47.495,05 / 47.505,40».
+5. **Fear & Greed.** «ayer N» va debajo del chip; antes se metía en la ficha de al lado.
+6. **Evento macro.** Dice «CPI · salió hace 54 min» y después el siguiente evento. Antes decía «CPI · 0 h» después del dato.
+7. **Cobertura de la banda.** Cumple si el 80 % entra en el intervalo de lo medido, con la muestra efectiva. Antes, con un margen fijo de ±2,5 puntos, el 77 % a 6 velas «se quedaba corto».
+8. **Aprendizaje adaptativo.** Con t ≤ −1,65 dice «PEOR QUE LA TASA BASE»; antes decía «sin ventaja medida». Ya no muestra factores que aportan 0,00.
+9. **Detector de squeeze.** Dice «libro −15 % a favor de las ventas (±0,50 % del precio)»; antes decía «libro ±0,50 % −15 %».
+
+**Verificado**
+- **Prueba nueva de alertas (40 controles).** Corre con las alertas prendidas, el WebSocket simulado y Telegram interceptado.
+  - El aviso de soporte suena una sola vez al entrar a la zona. Es nivel «aviso», no da pasos para comprar, dice el mercado, el régimen y el rango de 1 vela, manda un solo Telegram y queda en el marcador.
+  - Adentro de la zona no vuelve a sonar. Se rearma solo cuando el precio se aleja y pasaron 20 min.
+  - La alerta de precio suena al cruzar y se rearma del otro lado. Un objetivo ya cumplido se rechaza. Una alarma no queda tapada por un aviso.
+  - El historial tiene tope, la campana cuenta las nuevas y «Abrir par» abre el par en su mercado.
+  - v15.5.17 falla 26 controles y después se traba con la alarma sonando sin parar.
+- **Osciladores, imán y 7 pilares (15 controles), sin fallas.** El RSI avisa en la primera vela del tramo extremo y no en las tres siguientes (velas sintéticas). El imán avisa una vez cerca del pozo y no repite quieto. El motor de 7 pilares corre y guarda su rearme. Nada suena en la observación inicial.
+- **Recorrido completo, sin fallas.** Spot y Futuros, con invariantes nuevas para reloj, bobina, imanes, F&G, macro, adaptativo y squeeze. También pasan Futuros en vivo, restaurar backup, libro, pestañas, escáner, cambios rápidos de par y plan.
+- Backend compilado con .NET 8, sin advertencias.
+
 
 ## v15.5.17 · Futuros con datos reales (capturas del 9/12 23:59 a 10/12 00:07, Spot y Futuros)
 **El problema de fondo: en Futuros no llegaban datos en vivo.** Binance dividió el WebSocket de Futuros USDT-M en rutas (`/public`, `/market`, `/private`) y desde el 23/04/2026 la dirección vieja no manda miniTicker, aggTrade ni liquidaciones. La app abría la conexión (punto verde, «Conectado en vivo») y no recibía nada: la cabecera se movía solo por REST cada ~30 s, la cinta de agresores quedaba vacía y las liquidaciones reales no llegaban. El backend (VsaMonitor) tenía el mismo problema en modo Futuros.
