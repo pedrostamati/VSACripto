@@ -1,6 +1,21 @@
-# VSA & Orderflow v15.5.18 · Anticipo validado
+# VSA & Orderflow v15.5.19 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.19 · Capturas del 11/12 (Spot, 19:46–19:48)
+**Corregido**
+1. **7 pilares.** Con «NO OPERAR» (ningún lado llega a 55) o con un evento macro en curso, ya no hay gatillo, stop ni objetivo. Decía «esperar ruptura sobre 46.820,31 · SL … · Obj 2R …» con compra 44 contra venta 43. Cuando sí hay gatillo, aclara que su stop es propio del motor (1,35 ATR del gatillo) y no el del Plan, que sale de la regla. El detalle de pilares dice «lado COMPRA: 44 contra 43» en vez de «dominante».
+2. **Vela en formación.** Dice «Bobina armada (N/100)» solo si la bobina del Anticipo está armada (desde 52/100). Si no, dice «Rango comprimido» y el puntaje de la bobina. Decía «Bobina · la vela abierta sigue apretada» mientras el Anticipo decía «No hay bobina armada (37/100)».
+3. **Plan.** Ya no muestra dos recuadros con lo mismo («sin evidencia»). El botón de Paper dice qué se prueba: «Probar en Paper (sin evidencia)», o «Paper igual (bloqueada)» cuando el filtro duro de régimen bloquea la señal. Antes era «⚡ Ejecutar en Paper», destacado, debajo de «Bloqueado por Filtro Duro de Régimen».
+4. **Aprendizaje adaptativo.** El texto dice «el modelo marca 51 % ↑ y es peor que la tasa base», igual que el chip; antes decía «sin ventaja». El Brier Skill negativo con t ≤ −1,65 sale en rojo.
+5. **Encabezado.** Dice «ATR bajo» o «ATR alto»: era el percentil del ATR en 100 velas. Antes decía «Vol. baja», y en la línea de abajo «Vol 24 h» es el volumen.
+6. **Cuenta regresiva de la vela.** Ya no alterna cada segundo entre «cierra en 12 min 09 s» y «1H · 12 min 08 s».
+7. **Libro y Fear & Greed.** «hace 3 min» y el spread ya no se parten en dos renglones cruzados. El Fear & Greed muestra el número en el chip y, abajo, «Miedo extremo · ayer 5».
+8. **Tabla del Anticipo.** La columna sin ventaja medida se llama «Lectura ↑», para que se sepa de qué lado es el porcentaje.
+
+**Verificado**
+- Recorrido completo Spot y Futuros con invariantes nuevas para estos ocho puntos: sin fallas.
+- Pruebas de alertas (40 controles) y de osciladores, imán y 7 pilares (15 controles): sin fallas.
 
 ## v15.5.18 · Alertas revisadas (capturas del 10/12, 11:24–11:34, Spot y Futuros)
 **Lo que estaba mal en las alertas.** Las pruebas automáticas las tenían apagadas, así que nunca se ejercitaron. El 10/12 a las 11:34 sonó «PRECIO EN SOPORTE FUERTE S1 (8 toques)» con pasos para comprar y poner el stop, sobre un nivel que nadie midió. El aviso no decía que el régimen diario estaba AFUERA. Tampoco decía que una vela normal de 1H (±1,26 %) cruza entera esa zona (±0,27 %).
