@@ -1,6 +1,24 @@
-# VSA & Orderflow v15.5.19 · Anticipo validado
+# VSA & Orderflow v15.5.20 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.20 · Capturas del 13/12 (Spot BTC 1H, 23:19–23:21)
+**Corregido**
+1. **Aviso de soporte/resistencia.** A las 23:20 sonó «PROBANDO SOPORTE · entró desde arriba» con el precio subiendo adentro de la zona desde hacía más de un minuto: se asomó un instante sobre el borde (47.732,87) y volvió. Ahora cada zona tiene su estado: se arma recién cuando el precio estuvo afuera con margen (0,25 ATR más allá del borde) desde la última vez que estuvo adentro, y el lado por donde entra es el de ese margen. Las zonas se siguen por superposición cuando se recalculan. Con el tope de 12 toques dice «12 o más».
+2. **Niveles para la próxima vela.** Los niveles de estructura, los imanes «Mín/Máx 20», POC/VAH/VAL y el spring o upthrust de la vela abierta usaban las velas anteriores a la última cerrada (las ventanas de las reglas, que comparan una vela contra las previas). Decía «cierre bajo 47.569,75 · mínimo de 5 velas» e «imán Mín 20 · 47.440,44» con la vela de las 23:00 cerrada en 47.160,76. Ahora incluyen la última cerrada, y el POC es el mismo del pie del gráfico.
+3. **7 pilares.** El detalle muestra los siete con el lado al que suma cada uno («▲ COMPRA +14», «▼ VENTA +15», «suma a los dos», «no suma»). Con «COMPRA 14/100 (1/7)» el detalle mostraba solo el lado VENTA y no se veía cuál sumaba: era el imán de liquidez de arriba (cortos 60 %). La nota del stop dice que el del Plan es el de Ajustes (o el de la salida validada), no «el de la regla».
+4. **Medias 21/50.** La Lectura Rápida decía «Estructura lateral/en transición» y el pilar de tendencia «Bajo EMA21/50» con la misma vela: el pilar acepta la EMA21 hasta 0,2 % del otro lado de la EMA50 (estaba +0,08 %) y la Lectura Rápida no. Ahora usan la misma regla, también en el escáner, y el texto dice dónde está la EMA21. La Lectura Rápida aclara que el flujo es el de la última vela cerrada (decía «activa» con la vela abierta comprando).
+5. **Cobertura de las bandas «80 %».** El Anticipo clásico juzgaba con ±2,5 puntos fijos («esta fue más ancha de lo necesario» con 83 %) y el Anticipo v2 con el intervalo de la muestra efectiva («las dos cumplieron»). Ahora las dos tarjetas usan la misma regla.
+6. **Marcador en vivo.** Se registra un pronóstico por vela y cada uno mira 6 velas: dos seguidos del mismo par comparten 5 velas y no son dos pruebas. Cada uno cuenta por lo que no pisa al anterior («≈ N indep.»); los intervalos, el gris (menos de 30) y los textos de los avisos usan esa cuenta. Los vencidos que no se pudieron puntuar ya no dejan el retorno medio en NaN.
+7. **Funding.** Un solo par de umbrales en toda la app, a la misma distancia del neutro de Binance (+0,0100 %): −0,0050 % y +0,0250 %. El detector de squeeze sumaba puntos con −0,0005 % («funding negativo») y el pilar decía que no había cortos apiñados. La ficha de Microestructura y el factor «Posición» usan los mismos escalones.
+8. **Vela en formación.** Dice «Por ahora cumple» (la vela sigue abierta) y el porcentaje con un decimal: decía «Ya está: ya pinchó…» y «Falta: compras por encima del 55 % (ahora 55 %)» con 54,7 %. El Anticipo clásico, cuando dice «Sin montaje anticipatorio», nombra el spring o upthrust que se arma en la vela abierta.
+9. **Anticipo v2.** «1 vela» es la abierta y dice cuánto le falta para cerrar («mañana a las 00:00 (en 40 min)»). Si el precio ya salió de la banda de una fila, la fila dice «ya afuera» y el texto lo explica. Las mitades del régimen dicen «Sharpe por mitades: 1.ª … · 2.ª …».
+10. **Mapa de Liquidez y aviso de imán.** La grilla se corría con cada tick del precio: el mismo pozo caía a veces en un casillero y a veces en dos, y el «mayor pozo» saltaba entre dos parecidos (en BTC, 45.2xx y 43.1xx) con movimientos de décimas. Además, al llegar a un pozo de largos con el precio bajo el centro de su casillero, el pozo pasaba a «cortos» y desaparecía, así que el aviso de imán casi nunca sonaba (la prueba automática no encontraba ningún precio que lo hiciera sonar, ni en la v15.5.19). Ahora la grilla se ancla en el último cierre, el casillero del precio queda del lado con más liquidez, y el aviso vigila el pozo grande más cercano (al menos el 60 % del mayor de su lado).
+11. **Diseño.** El chip de la Lectura Rápida se parte en dos renglones en vez de cortarse en el borde.
+
+**Verificado**
+- Recorrido completo Spot y Futuros con invariantes nuevas para estos puntos: sin fallas.
+- Alertas (42 controles; la v15.5.19 falla el caso del borde), avisos de RSI, imán y 7 pilares (16 controles), marcador con registros que se pisan (10 controles), cálculo de la muestra efectiva (9 controles).
 
 ## v15.5.19 · Capturas del 11/12 (Spot, 19:46–19:48)
 **Corregido**
