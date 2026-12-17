@@ -254,8 +254,8 @@ public static class QuantEngine
 
     private static readonly RuleDef[] Rules =
     {
-        new(1, "V01", "Deriva bajista por falta de compradores", "LOWVOL", -1, x => x.DPa < -0.25 && x.Rvol < 0.75 && x.Clv < -0.20),
-        new(2, "V02", "Subida silenciosa sin oposición", "LOWVOL", 1, x => x.DPa > 0.25 && x.Rvol < 0.75 && x.Clv > 0.20),
+        new(1, "V01", "Deriva bajista con poco volumen", "LOWVOL", -1, x => x.DPa < -0.25 && x.Rvol < 0.75 && x.Clv < -0.20),
+        new(2, "V02", "Subida silenciosa con poco volumen", "LOWVOL", 1, x => x.DPa > 0.25 && x.Rvol < 0.75 && x.Clv > 0.20),
         new(3, "V03", "Secado de oferta (No Supply)", "LOWVOL", 1, x => x.Red && x.SpreadAtr < 0.75 && x.Rvol < 0.68 && x.C > x.E21),
         new(4, "V04", "Falta de demanda (No Demand)", "LOWVOL", -1, x => x.Green && x.SpreadAtr < 0.75 && x.Rvol < 0.68 && x.C < x.E21),
         new(5, "V05", "Retroceso con volumen decreciente", "LOWVOL", 1, x => x.E9 > x.E21 && x.DP < 0 && x.V < x.V1 && x.V1 < x.V2),
