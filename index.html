@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>VSA &amp; Orderflow v15.5.20 · Anticipo validado &amp; Quant Suite</title>
+  <title>VSA &amp; Orderflow v15.5.22 · Anticipo validado &amp; Quant Suite</title>
   <meta name="description" content="Terminal cuantitativa VSA &amp; Orderflow v15.5 (Anticipo v2: volatilidad HAR con cobertura medida, régimen diario y marcador en vivo): 70 reglas, Edge Lab OOS con Brier Score, Anticipo calibrado, Ranking Cross-Sectional, Paper Trading y alertas 24/7.">
   <meta name="theme-color" content="#090d16">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -330,6 +330,7 @@ select:focus, input:focus { border-color: var(--acc); box-shadow: 0 0 0 3px var(
 @keyframes alarmWarn { from { background: rgba(120,53,15,.88); } to { background: rgba(217,119,6,.95); } }
 .alarm-tier { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .3px; padding: 3px 8px; border-radius: 999px; margin-bottom: 8px; }
 .alarm-tier.av { background: rgba(245,158,11,.16); color: #f59e0b; border: 1px solid rgba(245,158,11,.5); }
+.alarm-also { margin-top: 10px; padding: 8px 10px; border: 1px dashed rgba(245,158,11,.55); border-radius: 10px; font-size: .82rem; text-align: left; }
 .alarm-tier.al { background: rgba(56,189,248,.14); color: #38bdf8; border: 1px solid rgba(56,189,248,.45); }
 @keyframes alarmBull { from { background: rgba(6,78,59,.88); } to { background: rgba(16,185,129,.95); } }
 @keyframes alarmBear { from { background: rgba(127,29,29,.88); } to { background: rgba(239,68,68,.95); } }
@@ -515,6 +516,7 @@ details.method summary { padding: 12px; font-weight: 800; font-size: 13px; curso
 .fc-fac { padding: 10px 12px 0; display: flex; flex-direction: column; gap: 5px; }
 .fc-f { display: grid; grid-template-columns: 78px minmax(0, 1fr) 36px; gap: 8px; align-items: center; font-size: .75rem; color: var(--tx2); font-weight: 700; }
 .fc-f b { text-align: right; font-variant-numeric: tabular-nums; }
+.fc-f > span i.fc-sub { display: block; font-style: normal; font-size: .62rem; font-weight: 600; color: var(--tx3); white-space: nowrap; }
 .fc-fsub { font-size: .64rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--tx3); border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 2px; }
 .fc-track { position: relative; height: 7px; background: var(--line); border-radius: 99px; }
 .fc-track .mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--tx3); }
@@ -572,6 +574,9 @@ details.method summary { padding: 12px; font-weight: 800; font-size: 13px; curso
 .a2-t th { background: var(--input); color: var(--tx3); font-size: .64rem; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; text-align: left; padding: 6px 8px; white-space: nowrap; }
 .a2-t td { padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: middle; }
 .a2-t td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* v15.5.21: marcador angosto: notas de la columna Vencidos en renglones propios y encabezados que se pueden partir */
+.a2-t td.num i.a2-ne { display: block; font-size: .66rem; color: var(--tx3); }
+.a2-t.a2-score th { white-space: normal; }
 .a2-t .chip { font-size: .68rem; padding: 1px 7px; }
 .a2-cov { font-size: .7rem; color: var(--tx3); }
 .a2-t td.a2-h { white-space: nowrap; font-weight: 700; }
@@ -959,7 +964,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
     <div class="brand">
       <svg class="logo-img" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><defs><linearGradient id="vsaLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="36" height="36" rx="9" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/><rect x="7" y="19" width="4" height="10" rx="1.5" fill="#38bdf8"/><rect x="13" y="13" width="4" height="16" rx="1.5" fill="url(#vsaLg)"/><rect x="19" y="16" width="4" height="13" rx="1.5" fill="#10b981"/><rect x="25" y="8" width="4" height="21" rx="1.5" fill="#34d399"/><path d="M7 14 L15 9 L21 12 L28 6" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="brand-txt">
-        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.20</span></div>
+        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.22</span></div>
         <div class="brand-s">Anticipo validado · volatilidad · régimen · marcador en vivo</div>
       </div>
     </div>
@@ -1105,6 +1110,8 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
         <summary>Cómo se calcula todo esto (v15.5 · sin trampas)</summary>
         <div class="method-body">
           <p><b>Solo velas cerradas y cero sesgo de futuro.</b> Cada regla se evalúa sobre velas cerradas (reloj del servidor de Binance). Perfil de volumen (60 velas previas), VWAP anclado, medias, ATR, régimen de volatilidad y puntajes z usan estrictamente datos previos. Entrada siempre en la apertura de la vela siguiente.</p>
+          <p><b>Novedades v15.5.22 (capturas del 17/12, Spot BTC 1H):</b> «Aceptación sobre el valor» (y «bajo el valor») ya no se queda con el cierre: si el precio en vivo volvió adentro del área de valor, el montaje pasa a «en duda» y no suma para ningún lado. A las 12:25 decía «el camino fácil es la liquidez de arriba» con el precio ya debajo del VAH (45.671,91) y la vela abierta armando un upthrust. El Anticipo clásico nombra el spring o el upthrust de la vela abierta también cuando hay montajes del cierre, y avisa si va para el otro lado. El pilar spot/perps dice cuándo el CVD alcanza pero Coinbase lo frena («Coinbase −0,12 %» con CVD +8,9 %). El factor HTF dice qué mide: las medias 50/200 de la temporalidad mayor, no su última vela (marcaba −100 con la vela de 4H subiendo). En los 7 pilares, el número y su unidad ya no se separan al partir el renglón. La versión se ve al pie de la pantalla: las capturas del 17/12 eran de la v15.5.20.</p>
+          <p><b>Novedades v15.5.21 (capturas del 14/12, Spot BTC 1H):</b> la tabla del marcador vuelve a entrar en la pantalla: «≈ 27 indep. · de 30» en un renglón ensanchaba la columna y cortaba «Contra la tasa base». Un segundo aviso sin validar del mismo par y para el mismo lado dentro de 2 minutos queda en el historial y en Telegram, pero no vuelve a sonar: a las 11:41 sonaron «PROBANDO SOPORTE» y «MONTAJE · Spring armado» por la misma bajada a 46.843. Los pilares de flujo y de spot/perps dicen cuándo suman, como los otros: el de flujo decía «ShareZ +1,8 · no suma» sin aclarar que la vela tenía que cerrar en la parte alta de su rango. Los montajes Spring y Upthrust dicen el nivel y si los dispara el flujo o una mecha («Si vuelve adentro o no» no decía adentro de qué). V01 y V02 se llaman por lo que miden («con poco volumen»): «falta de compradores» al lado de «compras 55,5 %» parecía una contradicción. El aprendizaje adaptativo marca «al revés» los factores que lee al contrario de lo habitual (compras agresivas como señal de baja). El Sharpe por mitades del régimen va en dos filas.</p>
           <p><b>Novedades v15.5.20 (capturas del 13/12, Spot BTC 1H):</b> el aviso de soporte o resistencia suena solo si el precio estuvo afuera de la zona con margen (0,25 ATR) antes de entrar. A las 23:20 sonó «PROBANDO SOPORTE · entró desde arriba» con el precio subiendo adentro de la zona: se había asomado un instante sobre el borde. Los niveles de estructura, los imanes «Mín/Máx 20» y el spring o upthrust de la vela abierta cuentan la última vela cerrada: decía «cierre bajo 47.569,75 · mínimo de 5 velas» e «imán Mín 20 · 47.440,44» con la vela de las 23:00 cerrada en 47.160,76. El detalle de los 7 pilares muestra a qué lado suma cada uno; con «COMPRA 14/100 (1/7)» no se veía cuál era (el imán de liquidez de arriba). La Lectura Rápida y el pilar de tendencia usan la misma regla de medias 21/50: con la misma vela decían «lateral» y «bajista». Las dos tarjetas del Anticipo juzgan igual la cobertura de las bandas «80 %»: una decía «las dos cumplieron» y la otra «más ancha de lo necesario». El marcador cuenta como uno los pronósticos del mismo par que se pisan (se registra uno por vela y cada uno mira 6 velas); los intervalos y el gris usan esa cuenta. El funding tiene un solo umbral en toda la app (−0,0050 % y +0,0250 %, a la misma distancia del neutro de +0,0100 %): el detector de squeeze ya no suma con −0,0005 %. La vela en formación dice «por ahora cumple» y da el porcentaje con un decimal: decía «falta: compras por encima del 55 % (ahora 55 %)» con 54,7 %. El Anticipo v2 avisa cuando la vela abierta ya salió de su banda del 80 % y dice cuánto le falta para cerrar. El Mapa de Liquidez ancla su grilla en el último cierre y no en cada tick: el mayor pozo saltaba entre dos parecidos con movimientos de décimas, y al acercarse a uno el pozo desaparecía, así que el aviso de imán casi nunca sonaba. Ahora vigila el pozo grande más cercano de cada lado (al menos el 60 % del mayor de ese lado).</p>
           <p><b>Novedades v15.5.19 (capturas del 11/12):</b> el motor de 7 pilares ya no da gatillo, stop ni objetivo cuando dice «NO OPERAR» (decía «esperar ruptura sobre…» con compra 44 contra venta 43), y cuando sí los da aclara que su stop es propio (1,35 ATR del gatillo) y no el del Plan. La vela en formación dice «Bobina» solo si la del Anticipo está armada (desde 52/100); si no, «Rango comprimido», con el puntaje de la bobina. El Plan ya no repite dos veces que la regla no tiene evidencia, y el botón de Paper dice qué se prueba: «Probar en Paper (sin evidencia)» o «Paper igual (bloqueada)» cuando el filtro de régimen la bloquea. El aprendizaje adaptativo dice «peor que la tasa base» también en el texto. El encabezado dice «ATR bajo» (era la volatilidad, y «Vol» abajo es el volumen). La cuenta regresiva de la vela no cambia de formato cada segundo. El libro y el Fear &amp; Greed ya no se parten raro en pantallas angostas.</p>
           <p><b>Novedades v15.5.18 (alertas revisadas):</b> las alertas ya no se evalúan al dibujar su tarjeta: un solo motor mira cada segundo el precio en vivo, en cualquier pestaña. Cada aviso suena al <b>entrar</b> en la condición y se rearma cuando el precio se aleja; antes sonaba en cada vela mientras durara (el soporte, con el precio adentro, cada hora; el RSI extremo, en cada vela). Hay dos niveles: tus alertas de precio y las señales con respaldo o validadas suenan hasta que las silencies; los avisos sin validar (soportes y resistencias, RSI, 7 pilares, imán, on-chain) suenan 2 veces, lo dicen en el cartel y no tapan una alarma. Los textos no dicen «FUERTE» por cantidad de toques ni dan pasos para comprar en niveles sin medir; dicen el mercado, el régimen diario y el rango normal de 1 vela. Un solo Telegram por alerta. Cada aviso queda en el marcador del Anticipo v2 para medir si sirve. La alerta de precio repetible se rearma cuando el precio vuelve del otro lado (sonaba cada minuto) y no se puede crear una que ya se cumple. El historial guarda las últimas 200 y la campana cuenta las nuevas. Además: «CARGANDO 4/11», el reloj dice «se cae» solo si gira la que manda, bobina con el mismo umbral en todos lados, imanes juntados con sus dos precios, «CPI · salió hace 54 min», la cobertura de la banda se juzga con su intervalo, «PEOR QUE LA TASA BASE» cuando lo es y el libro del detector de squeeze en palabras.</p>
@@ -1272,6 +1279,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
   <footer class="foot">
     <div>Es información cuantitativa, no una recomendación de inversión.</div>
     <div class="foot-s">Datos: API pública de Binance (Spot y Futuros USDT-M, sin clave). Todo se calcula localmente en tu navegador. <span id="footInfo"></span></div>
+    <div class="foot-s foot-ver" id="footVer"></div>
   </footer>
 </div>
 
@@ -1314,7 +1322,11 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 </div>
 
   <script>
-/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-13.v15.5.20 (capturas del 13/12: aviso S/R con histéresis, niveles con la última vela
+/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-17.v15.5.22 (capturas del 17/12: aceptación del valor contrastada con el precio
+   en vivo, spring/upthrust de la vela abierta junto a los montajes del cierre, motivo de Coinbase en spot/perps, HTF con su medida, versión a la vista)
+   · antes v15.5.21 (capturas del 14/12: marcador que entra en el celular, pilares de flujo y
+   spot/perps con umbral, un solo sonido por movimiento, montajes con su nivel, V01/V02 por lo que miden, pesos «al revés» del adaptativo)
+   · antes v15.5.20 (capturas del 13/12: aviso S/R con histéresis, niveles con la última vela
    cerrada, 7 pilares con el lado de cada uno, una sola regla EMA 21/50 y de funding, cobertura con la misma regla, marcador con muestra efectiva)
    · antes v15.5.19 (capturas del 11/12: sin gatillo con «NO OPERAR», «bobina» con un solo criterio, plan sin avisos repetidos y Paper que dice qué prueba) */
 /* ============================================================================
@@ -1654,12 +1666,12 @@ function fvol(v) { if (!isNum(v)) return '—'; var a = Math.abs(v); return a >=
 
 // ─── las 52 reglas: V01–V40 originales + V41–V52 de régimen, squeeze, VWAP ±2σ y confluencia ───
 var RULES = [
-  { id: 1, code: 'V01', cat: 'LOWVOL', name: 'Deriva bajista por falta de compradores', bias: -1, tag: 'VENTA', pts: -1.6,
+  { id: 1, code: 'V01', cat: 'LOWVOL', name: 'Deriva bajista con poco volumen', bias: -1, tag: 'VENTA', pts: -1.6,
     f: { esc: 'ΔP < −0,25 ATR · RVOL < 0,75 · CLV < −0,20', orig: 'ΔP < −0,15 % · RVOL < 0,75 · CLV < −0,20' },
     t: function (x, m) { return (m === 'orig' ? x.dP < -0.0015 : x.dPa < -0.25) && x.rvol < 0.75 && x.clv < -0.20; },
     v: function (x, m) { return [m === 'orig' ? 'ΔP ' + fpct(x.dP) : 'ΔP ' + fatr(x.dPa), 'RVOL ' + fx(x.rvol), 'CLV ' + fsig(x.clv)]; },
     d: 'Cae con volumen bajo y cierra cerca del mínimo. Hipótesis: no aparece demanda que frene la caída.' },
-  { id: 2, code: 'V02', cat: 'LOWVOL', name: 'Subida silenciosa sin oposición', bias: 1, tag: 'COMPRA', pts: 1.6,
+  { id: 2, code: 'V02', cat: 'LOWVOL', name: 'Subida silenciosa con poco volumen', bias: 1, tag: 'COMPRA', pts: 1.6,
     f: { esc: 'ΔP > +0,25 ATR · RVOL < 0,75 · CLV > +0,20', orig: 'ΔP > +0,15 % · RVOL < 0,75 · CLV > +0,20' },
     t: function (x, m) { return (m === 'orig' ? x.dP > 0.0015 : x.dPa > 0.25) && x.rvol < 0.75 && x.clv > 0.20; },
     v: function (x, m) { return [m === 'orig' ? 'ΔP ' + fpct(x.dP) : 'ΔP ' + fatr(x.dPa), 'RVOL ' + fx(x.rvol), 'CLV ' + fsig(x.clv)]; },
@@ -2980,10 +2992,17 @@ function forecastNow(an, ctx) {
   var dHi = (isNum(R.hi20) && atr > 0) ? (R.hi20 - px) / atr : NaN;
   var dLo = (isNum(R.lo20) && atr > 0) ? (px - R.lo20) / atr : NaN;
   if (isNum(dHi) && dHi >= -0.05 && dHi < 0.5 && (flowF < -0.12 || x.upW > 0.32)) {
-    setups.push({ id: 'upthrust', side: -1, title: 'Upthrust armado', detail: 'A ' + (dHi < 0 ? '0' : fnum(dHi, 2)) + ' ATR del máximo de 20 y el flujo no acompaña: la forma de un barrido de stops arriba. Si rechaza o no, no está medido.' });
+    // v15.5.21: con el nivel y lo que lo dispara (flujo o mecha). Decía «Si vuelve adentro o no, no está medido» sin decir adentro de qué.
+    var utWhy = flowF < -0.12 ? 'y el flujo no acompaña' : 'con mecha superior larga (rechazo arriba)';
+    setups.push({ id: 'upthrust', side: -1, title: 'Upthrust armado', detail: dHi < 0
+      ? 'Superó el máximo de 20 velas (' + fpx(R.hi20) + ') ' + utWhy + ': la forma de un barrido de stops arriba. Si vuelve a cerrar abajo del máximo, y qué pasa después, no está medido.'
+      : 'A ' + fnum(dHi, 2) + ' ATR del máximo de 20 velas (' + fpx(R.hi20) + ') ' + utWhy + ': la forma previa a un barrido de stops arriba. Si lo supera y vuelve a cerrar abajo, y qué pasa después, no está medido.' });
   }
   if (isNum(dLo) && dLo >= -0.05 && dLo < 0.5 && (flowF > 0.12 || x.loW > 0.32)) {
-    setups.push({ id: 'spring', side: 1, title: 'Spring armado', detail: 'A ' + (dLo < 0 ? '0' : fnum(dLo, 2)) + ' ATR del mínimo de 20 con compras apareciendo: la forma de un barrido de stops abajo. Si vuelve adentro o no, no está medido.' });
+    var spWhy = flowF > 0.12 ? 'con compras apareciendo' : 'con mecha inferior larga (rechazo abajo)';
+    setups.push({ id: 'spring', side: 1, title: 'Spring armado', detail: dLo < 0
+      ? 'Perforó el mínimo de 20 velas (' + fpx(R.lo20) + ') ' + spWhy + ': la forma de un barrido de stops abajo. Si vuelve a cerrar arriba del mínimo, y qué pasa después, no está medido.'
+      : 'A ' + fnum(dLo, 2) + ' ATR del mínimo de 20 velas (' + fpx(R.lo20) + ') ' + spWhy + ': la forma previa a un barrido de stops abajo. Si lo perfora y vuelve a cerrar arriba, y qué pasa después, no está medido.' });
   }
   if (coil >= 0.52) {
     var lean = coilDir > 0.15 ? ' Los factores se inclinan arriba (lectura sin ventaja medida).' : coilDir < -0.15 ? ' Los factores se inclinan abajo (lectura sin ventaja medida).' : ' Sin lado preferido.';
@@ -2999,8 +3018,14 @@ function forecastNow(an, ctx) {
   if (posNote && Math.abs(posF) >= 0.4) {
     setups.push({ id: 'fund', side: posF > 0 ? 1 : -1, title: posF > 0 ? 'Combustible de short squeeze' : 'Combustible de long squeeze', detail: 'Perpetuos sesgados (' + posNote + '). No da el timing: da asimetría si el precio empieza a ir contra la masa.' });
   }
-  if (outside > 0 && flowF > 0.15 && isNum(x.rvol) && x.rvol > 1.1) setups.push({ id: 'accUp', side: 1, title: 'Aceptación sobre el valor', detail: 'Cierre por encima de VAH con flujo comprador. El imán deja de ser el POC y el camino fácil es la liquidez de arriba.' });
-  if (outside < 0 && flowF < -0.15 && isNum(x.rvol) && x.rvol > 1.1) setups.push({ id: 'accDn', side: -1, title: 'Aceptación bajo el valor', detail: 'Cierre bajo VAL con flujo vendedor. El camino de menor resistencia busca la liquidez de abajo.' });
+  // v15.5.22: el cierre fuera del valor se contrasta con el precio en vivo. El 17/12 a las 12:25 decía «Aceptación sobre el valor … el camino
+  // fácil es la liquidez de arriba» por el cierre de la última vela sobre el VAH (45.671,91) con el precio ya de vuelta adentro del valor
+  // y la vela abierta armando un upthrust. Si el precio volvió adentro, el montaje queda «en duda» y sin lado.
+  var vahL = isNum(R.vah) ? R.vah : x.vah, valL = isNum(R.val) ? R.val : x.val;
+  if (outside > 0 && flowF > 0.15 && isNum(x.rvol) && x.rvol > 1.1) setups.push(!(px > vahL) ? { id: 'accUpLost', side: 0, title: 'Aceptación sobre el valor, en duda', detail: 'La última vela cerró sobre el área de valor con flujo comprador, pero el precio (' + fpx(px) + ') ya volvió adentro (VAH ' + fpx(vahL) + '). Si la vela abierta cierra adentro, la aceptación no se sostuvo.' }
+    : { id: 'accUp', side: 1, title: 'Aceptación sobre el valor', detail: 'La última vela cerró sobre el área de valor con flujo comprador y el precio sigue arriba del VAH (' + fpx(vahL) + '). El imán deja de ser el POC y el camino fácil es la liquidez de arriba.' });
+  if (outside < 0 && flowF < -0.15 && isNum(x.rvol) && x.rvol > 1.1) setups.push(!(px < valL) ? { id: 'accDnLost', side: 0, title: 'Aceptación bajo el valor, en duda', detail: 'La última vela cerró bajo el área de valor con flujo vendedor, pero el precio (' + fpx(px) + ') ya volvió adentro (VAL ' + fpx(valL) + '). Si la vela abierta cierra adentro, la aceptación no se sostuvo.' }
+    : { id: 'accDn', side: -1, title: 'Aceptación bajo el valor', detail: 'La última vela cerró bajo el área de valor con flujo vendedor y el precio sigue debajo del VAL (' + fpx(valL) + '). El camino de menor resistencia busca la liquidez de abajo.' });
   var cnt = { '1': { '1': 0, '0': 0, '-1': 0 }, '0': { '1': 0, '0': 0, '-1': 0 }, '-1': { '1': 0, '0': 0, '-1': 0 } };
   var prev = null, regChg = 0, regWin = 0;
   for (var t = Math.max(an.start || 0, i - 80); t <= i; t++) {
@@ -3559,7 +3584,7 @@ function trackStats(list) {
   return by;
 }
 
-var API = { v: '15.5.20', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
+var API = { v: '15.5.22', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
   tsmomRule: tsmomRule, TS_L: TS_L, dirSkill: dirSkill, trackKey: trackKey, trackResolve: trackResolve, trackStats: trackStats, trackWeights: trackWeights, wilson: wilson };
 root.VSA2 = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3569,7 +3594,7 @@ root.VSA2 = API;
    ============================================================================ */
 (function (root) {
 'use strict';
-var VSA_BUILD = 'v15.5.20';
+var VSA_BUILD = 'v15.5.22';
 if (typeof window !== 'undefined' && window.__vsaDidBoot && window.__vsaBuild !== VSA_BUILD) {
   window.__vsaBuild = VSA_BUILD;
   try { location.reload(); } catch (eR) {}
@@ -4349,14 +4374,28 @@ function fireLoudAlarm(opts) {
   opts.mk = opts.mk || mk();
   if (typeof recordAlarmLog === 'function') recordAlarmLog(opts);
   var plainBody = opts.body || stripTagsPlain(opts.html || '');
-  alarmNotify((aviso ? 'Aviso · ' : '') + (opts.title || 'Alerta VSA & Orderflow'), plainBody, (opts.kind || 'vsa') + '|' + (opts.sym || ''));
+  // v15.5.21: un aviso sin validar del mismo par, mercado y lado dentro de 2 min de otro que sonó es el mismo movimiento: queda en el
+  // historial y en Telegram, pero no vuelve a sonar ni abre otra ventana. El 14/12 a las 11:41 sonaron «PROBANDO SOPORTE» y
+  // «MONTAJE · Spring armado» por la misma bajada de BTC a 46.843.
+  var symA = opts.sym || S.set.sym, lastA = S.alarm.lastAv;
+  var quiet = aviso && !neutral && !!lastA && lastA.sym === symA && lastA.mk === opts.mk && lastA.up === up && Date.now() - lastA.at < 120000;
+  if (!quiet) alarmNotify((aviso ? 'Aviso · ' : '') + (opts.title || 'Alerta VSA & Orderflow'), plainBody, (opts.kind || 'vsa') + '|' + (opts.sym || ''));
   if (S.set.tgOn && S.set.tgToken && S.set.tgChat && !opts.skipTg) {
     var exT = opts.ex || {};
     var msg = (aviso ? '⚠️ AVISO SIN VALIDAR\n' : '') + (neutral ? '🚨 ' : up ? '🚨📈 ' : '🚨📉 ') + (opts.title || 'ALERTA') + '\n' + plainBody + '\nHora: ' + ftime(Date.now(), 'clock') +
-      (exT.sig ? '\n\n📘 Qué significa: ' + exT.sig : '') + (exT.hacer ? '\n🎯 Qué hacer: ' + exT.hacer : '');
+      (exT.sig ? '\n\n📘 Qué significa: ' + exT.sig : '') + (exT.hacer ? '\n🎯 Qué hacer: ' + exT.hacer : '') +
+      (quiet ? '\n\n↳ Mismo movimiento que «' + lastA.title + '»: en la app no vuelve a sonar.' : '');
     sendTelegram(msg, true);
   }
   if (S.alarm.active && rank < (S.alarm.rank || 2)) { toast('Nuevo aviso en el historial: ' + (opts.title || ''), 4500); return; }
+  if (quiet) {
+    var ovQ = $('#alarmOv');
+    if (S.alarm.active && ovQ && !ovQ.hidden) $('#alarmBody').insertAdjacentHTML('beforeend', '<div class="alarm-also"><b>También, por el mismo movimiento:</b> ' + esc(opts.title || '') + '. ' + esc(plainBody) + '</div>');
+    else toast('Otro aviso por el mismo movimiento quedó en el historial (🔔), sin sonar: ' + (opts.title || ''), 5200);
+    S.alarm.quietN = (S.alarm.quietN || 0) + 1;
+    return;
+  }
+  if (aviso) S.alarm.lastAv = { sym: symA, mk: opts.mk, up: up, at: Date.now(), title: opts.title || '' };
   S.alarm.active = true; S.alarm.rank = rank; S.alarm.sym = opts.sym || S.set.sym; S.alarm.mk = opts.mk; S.alarm.tf = opts.tf || S.set.tf;
   var ov = $('#alarmOv');
   ov.className = 'alarm-ov ' + (neutral ? 'nt' : up ? 'up' : 'dn');
@@ -6505,7 +6544,7 @@ function renderIgnition() {
     '<label style="font-size:11.5px;cursor:pointer"><input type="checkbox" id="igAlertChk"' + (S.igAlertOn ? ' checked' : '') + ' style="width:auto;min-height:0;vertical-align:middle"> Alertar automático ≥ 75/100</label></div>' +
     '<div class="ig-bar"><div class="ig-fill" style="width:' + ig.score + '%;background:' + fillCol + '"></div></div>' +
     '<div class="ig-pillars">' + ig.pillars.map(function (p) {
-      return '<div class="ig-pil' + (p.ok ? ' on' : '') + '"><div><b>' + (p.ok ? '✅ ' : '⚪ ') + esc(p.name) + '</b><div class="card-sub">' + esc(p.detail) + '</div></div></div>';
+      return '<div class="ig-pil' + (p.ok ? ' on' : '') + '"><div><b>' + (p.ok ? '✅ ' : '⚪ ') + esc(p.name) + '</b><div class="card-sub">' + esc(p.detail).replace(/(\d) (%|h\b)/g, '$1\u00a0$2') + '</div></div></div>';
     }).join('') + '</div></div>';
   var chk = $('#igAlertChk');
   if (chk) chk.onchange = function () {
@@ -7304,7 +7343,12 @@ function renderAdaptiveForecastStrip() {
     : 'NEUTRO (' + pUpPct + ' % ↑ / ' + pDnPct + ' % ↓)';
   var cls = worseA ? 'pur' : !adp.reliable ? 'warn' : pUpPct >= 56 ? 'bull' : pDnPct >= 56 ? 'bear' : 'mut';
   var drvL = adp.topDrivers.filter(function (d) { return Math.abs(d.val) >= 0.005; });
-  var drvTxt = drvL.length ? drvL.map(function (d) { return d.name + ' (' + fsig(d.val, 2) + ')'; }).join(' · ') : 'ningún factor pesa hoy (todos aportan 0,00)';
+  // v15.5.21: el 14/12 el factor «Flujo» de arriba marcaba +84 (compras) y acá «Flujo CVD (−0,46)»: el modelo aprendió un peso negativo.
+  // Se marca «al revés» cuando el peso va contra la lectura habitual del factor (la de «Reversión VWAP» es justamente la reversión).
+  var NAT_D = { 'Tendencia EMA': 1, 'Flujo CVD': 1, 'Reversión VWAP': -1, 'Canal Donchian': 1, 'Cierre×Vol': 1, 'Z-Retorno': 1 };
+  var revAny = false;
+  var drvTxt = drvL.length ? drvL.map(function (d) { var rev = isNum(d.w) && NAT_D[d.name] && d.w * NAT_D[d.name] < 0; if (rev) revAny = true; return d.name + ' (' + fsig(d.val, 2) + (rev ? ', al revés' : '') + ')'; }).join(' · ') +
+    (revAny ? '. «Al revés»: el modelo aprendió a usar ese factor al contrario de su lectura habitual (por ejemplo, compras agresivas como señal de baja).' : '') : 'ningún factor pesa hoy (todos aportan 0,00)';
   div.innerHTML = '<div class="adp-head"><b>🧠 Aprendizaje Causal Adaptativo (h=6v · OOS n=' + adp.oosN + ')</b><span class="chip ' + cls + '">' + esc(call) + '</span></div>' +
     '<div class="card-sub">Aprende pesos propios para <b>' + esc(S.sym || S.set.sym || '') + ' ' + esc(tf.toUpperCase()) + '</b>. v15.5: cada vela espera ' + adp.h + ' velas a que venza su resultado antes de entrenar (la versión anterior entrenaba con el futuro y mostraba una ventaja que no existía). Si no le gana a la climatología fuera de muestra con t ≥ 1,65, la probabilidad se queda cerca de la tasa base.</div>' +
     '<div class="adp-grid">' +
@@ -7351,7 +7395,8 @@ function computeDirectionalIgnition(an, mx, mac, ticker, micro, hm) {
     if ((isNum(f.shareZ) && f.shareZ > 0.75 && isNum(f.clv) && f.clv > 0.15) || (isNum(f.rvol) && f.rvol > 1.3 && isNum(f.share) && f.share > 0.54)) {
       buyP[1].ok = true;
     }
-    buyP[1].detail = isNum(f.shareZ) ? ('ShareZ ' + fsig(f.shareZ, 1) + ' · RVOL ' + fx(f.rvol || 1)) : 'neutro';
+    // v15.5.21: con el cierre en el rango: el 14/12 decía «ShareZ +1,8 · RVOL 0,66x · no suma» sin decir que faltaba cerrar arriba
+    buyP[1].detail = isNum(f.shareZ) ? ('ShareZ ' + fsig(f.shareZ, 1) + ' · RVOL ' + fx(f.rvol || 1) + (isNum(f.clv) ? ' · cerró en el ' + Math.round((f.clv + 1) * 50) + ' % del rango' : '')) : 'neutro';
     if ((isNum(f.shareZ) && f.shareZ < -0.75 && isNum(f.clv) && f.clv < -0.15) || (isNum(f.rvol) && f.rvol > 1.3 && isNum(f.share) && f.share < 0.46)) {
       sellP[1].ok = true;
     }
@@ -7365,7 +7410,12 @@ function computeDirectionalIgnition(an, mx, mac, ticker, micro, hm) {
   if (mx && isNum(mx.spotCvd)) {
     if (mx.spotCvd > 1.5 && (!isNum(mx.cbPremPct) || mx.cbPremPct >= -0.04)) buyP[3].ok = true;
     if (mx.spotCvd < -1.5 && (!isNum(mx.cbPremPct) || mx.cbPremPct <= 0.04)) sellP[3].ok = true;
-    buyP[3].detail = sellP[3].detail = 'CVD spot 30 h ' + fsig(mx.spotCvd, 1) + ' %' + (isNum(mx.cbPremPct) ? ' · Coinbase ' + fsig(mx.cbPremPct, 2) + ' %' : '');
+    buyP[3].detail = sellP[3].detail = 'CVD spot 30 h ' + fsig(mx.spotCvd, 1) + ' %' + (isNum(mx.cbPremPct) ? ' · Coinbase ' + fsig(mx.cbPremPct, 2) + ' %' : '') +
+      (buyP[3].ok ? ' (suma desde +1,5 %)' : sellP[3].ok ? ' (suma desde −1,5 %)'
+        // v15.5.22: el 17/12 mostraba «CVD spot 30 h +8,9 % · Coinbase −0,12 %» sin sumar y sin decir que lo frenaba Coinbase
+        : mx.spotCvd > 1.5 && isNum(mx.cbPremPct) ? ': el CVD alcanza (suma desde +1,5 %), pero Coinbase va en contra (para sumar a compra, Coinbase desde −0,04 %)'
+        : mx.spotCvd < -1.5 && isNum(mx.cbPremPct) ? ': el CVD alcanza (suma desde −1,5 %), pero Coinbase va en contra (para sumar a venta, Coinbase hasta +0,04 %)'
+        : ' (suma desde ±1,5 %, con Coinbase sin ir en contra)');
   }
   // 5. Posicionamiento (funding de perpetuos)
   // v15.5.10: el pilar se prendía también con el cambio de 24 h (> +1,5 % / < −1,5 %). Eso es momentum, que ya cuenta el pilar 1,
@@ -7409,6 +7459,12 @@ function computeDirectionalIgnition(an, mx, mac, ticker, micro, hm) {
   var PIL_N = ['Tendencia (EMA 21/50)', 'Flujo agresivo (CVD/RVOL)', 'Compresión / Energía (NR7)', 'Spot vs Perps', 'Funding de perpetuos', 'Imán de liquidez (Heatmap)', 'Modelo Adaptativo + Macro'];
   var pillars = buyP.map(function (b, k) {
     var s = sellP[k], side = b.ok && s.ok ? 2 : b.ok ? 1 : s.ok ? -1 : 0, det = side === 1 ? b.detail : side === -1 ? s.detail : b.detail;
+    if (side === 0 && k === 1 && f && isNum(f.shareZ)) {
+      var clvP = isNum(f.clv) ? fnum((f.clv + 1) * 50, 0) : '—';
+      det = f.shareZ > 0.75 && isNum(f.clv) && f.clv <= 0.15 ? 'ShareZ ' + fsig(f.shareZ, 1) + ' · RVOL ' + fx(f.rvol || 1) + ': las compras agresivas alcanzan, pero la vela cerró en el ' + clvP + ' % de su rango (para sumar a compra tiene que cerrar arriba del 57,5 %, o tener RVOL desde 1,3x)'
+        : f.shareZ < -0.75 && isNum(f.clv) && f.clv >= -0.15 ? 'ShareZ ' + fsig(f.shareZ, 1) + ' · RVOL ' + fx(f.rvol || 1) + ': las ventas agresivas alcanzan, pero la vela cerró en el ' + clvP + ' % de su rango (para sumar a venta tiene que cerrar abajo del 42,5 %, o tener RVOL desde 1,3x)'
+        : b.detail + ' (suma con ShareZ desde ±0,75 y el cierre de ese lado del rango, o con RVOL desde 1,3x y compras desde 54 % / hasta 46 %)';
+    }
     if (side === 0 && k === 4 && isNum(fr)) det = 'Funding ' + fsig(fr * 100, 4) + ' %/8 h · neutro (suma a compra desde ' + fsig(FUND_LO * 100, 4) + ' % y a venta desde ' + fsig(FUND_HI * 100, 4) + ' %)';
     if (side === 0 && k === 5 && hm && isNum(hm.shortPct) && isNum(hm.longPct)) det = 'liq. est. de cortos arriba ' + Math.round(hm.shortPct) + ' % · de largos abajo ' + Math.round(hm.longPct) + ' % (suma desde 55 %)';
     if (side === 0 && k === 6 && macroClean && adp && adp.reliable) det = 'P(↑) ' + Math.round(adp.pUp * 100) + ' % · Macro OK (suma desde 54 % de un lado)';
@@ -7504,7 +7560,7 @@ renderIgnition = function () {
       var pCls = p.side === 2 ? ' on-both' : p.side === 1 ? ' on' : p.side === -1 ? ' on-sell' : '';
       var tag = p.side === 2 ? '<span class="ig-tag both">↕ suma a los dos · +' + p.pts + ' c/u</span>' : p.side === 1 ? '<span class="ig-tag c-bull">▲ COMPRA +' + p.pts + '</span>'
         : p.side === -1 ? '<span class="ig-tag c-bear">▼ VENTA +' + p.pts + '</span>' : '<span class="ig-tag c-mut">⚪ no suma</span>';
-      return '<div class="ig-pil' + pCls + '"><div><b>' + esc(p.name) + '</b> ' + tag + '<div class="card-sub">' + esc(p.detail) + '</div></div></div>';
+      return '<div class="ig-pil' + pCls + '"><div><b>' + esc(p.name) + '</b> ' + tag + '<div class="card-sub">' + esc(p.detail).replace(/(\d) (%|h\b)/g, '$1\u00a0$2') + '</div></div></div>';
     }).join('') + '</div></div>';
 
   var chk = $('#igAlertChk');
@@ -10752,7 +10808,10 @@ function renderAnticipo() {
   // v15.5.14: para cualquier mayoría y para el empate. El 9/12 en Futuros, BTC 1D decía «Los factores se reparten (2 abajo, 1 arriba)
   // y marcan 54 % arriba» con «2/3 tiran abajo» al lado: el HTF 1W pesaba más que los otros dos juntos y el texto no lo decía.
   var pC6 = isNum(h6.pRaw) ? Math.round(h6.pRaw * 100) : p6;   // la combinación de los factores, antes de recalibrar
-  var NM6 = { trend: 'la tendencia', flow: 'el flujo', htf: 'el HTF ' + esc(V.htfFor(tf, S.set.regimeHtf).toUpperCase()), mag: 'el factor valor', coil: 'la bobina (volatilidad comprimida, inclinada por el HTF, el flujo y el VWAP)' };
+  // v15.5.22: el HTF es el régimen de medias de la temporalidad mayor, no su última vela. El 17/12 marcaba «HTF 4H −100» con la vela de 4H
+  // alcista: lo que marca son las medias 50/200 de 4H, que seguían bajistas.
+  var htfIdN = V.htfFor(tf, S.set.regimeHtf), htfSrcN = ((V.regimeOf(S.an[htfIdN] || null) || {}).src || 'EMA50/200').replace('EMA', '');
+  var NM6 = { trend: 'la tendencia', flow: 'el flujo', htf: 'el HTF ' + esc(htfIdN.toUpperCase()) + ' (medias ' + esc(htfSrcN) + ')', mag: 'el factor valor', coil: 'la bobina (volatilidad comprimida, inclinada por el HTF, el flujo y el VWAP)' };
   var FK6 = { trend: 'trendF', flow: 'flowF', htf: 'htfF', mag: 'magnetF' };
   var sideMaj6 = vDn6 > vUp6 ? -1 : vUp6 > vDn6 ? 1 : 0, nMaj6 = Math.max(vDn6, vUp6), sideC6 = pC6 > 50 ? 1 : pC6 < 50 ? -1 : 0;
   // aporte de cada término a 6 velas, por lado y de mayor a menor; votan los cuatro factores con |valor| ≥ 0,12 (la bobina no vota)
@@ -10890,10 +10949,18 @@ function renderAnticipo() {
   // que una mira las velas cerradas y la otra la vela abierta.
   var stF = S.data[tf], fwA = stF && stF.forming && typeof formingWatch === 'function' ? formingWatch(an, stF.forming, fc.coil).filter(function (s) { return s.id === 'spring' || s.id === 'upthrust'; }) : [];
   var fwTxt = fwA.length ? ' En la vela abierta, en cambio, hay ' + fwA.map(function (s) { return '«' + s.title + '»'; }).join(' y ') + ' (tarjeta «Vela en formación»): se confirma o se descarta recién al cierre.' : '';
+  // v15.5.22: también cuando hay montajes del cierre. El 17/12 esta tarjeta decía «Aceptación sobre el valor» (arriba) y «Vela en formación»
+  // «Upthrust · armándose» (abajo), sin decir que una mira la vela cerrada y la otra la abierta.
+  var sideCl = fc.setups.reduce(function (a, s) { return a || s.side || 0; }, 0);
+  var fwNote = fwA.length ? fwA.map(function (s) {
+    var vs = sideCl && s.side && s.side !== sideCl;
+    return '<div class="fc-su ' + (s.side > 0 ? 'bull' : 'bear') + '"><b>En la vela abierta: ' + esc(s.title) + '</b><span>' + (vs ? 'Va para el otro lado que el montaje del cierre de arriba. ' : '') +
+      'Lo de arriba sale de la última vela cerrada; esto, de la vela que sigue abierta (detalle en «Vela en formación»). Se confirma o se descarta al cierre.</span></div>';
+  }).join('') : '';
   var sus = fc.setups.length ? fc.setups.map(function (s) {
     var c = s.side > 0 ? 'bull' : s.side < 0 ? 'bear' : 'mut';
     return '<div class="fc-su ' + c + '"><b>' + esc(s.title) + '</b><span>' + esc(s.detail) + '</span></div>';
-  }).join('') : '<div class="fc-su mut"><b>Sin montaje anticipatorio</b><span>' + (fc.coil > 0 ? 'No hay bobina armada (compresión ' + Math.round(fc.coil * 100) + '/100; se arma desde 52)' : 'No hay compresión') + ', ni precio pegado a un extremo de 20 velas, ni divergencia de delta. El nowcast solo describe el sesgo de fondo.' + esc(fwTxt) + '</span></div>';
+  }).join('') + fwNote : '<div class="fc-su mut"><b>Sin montaje anticipatorio</b><span>' + (fc.coil > 0 ? 'No hay bobina armada (compresión ' + Math.round(fc.coil * 100) + '/100; se arma desde 52)' : 'No hay compresión') + ', ni precio pegado a un extremo de 20 velas, ni divergencia de delta. El nowcast solo describe el sesgo de fondo.' + esc(fwTxt) + '</span></div>';
   var upM = fc.magnets.filter(function (m) { return m.atr > 0.05; }).slice(0, 3);
   var dnM = fc.magnets.filter(function (m) { return m.atr < -0.05; }).slice(0, 3);
   function magRows(list, empty) {
@@ -10911,7 +10978,7 @@ function renderAnticipo() {
       : '<div class="fc-meter"><span>Acuerdo</span><b class="' + (noSk6 ? 'c-mut' : callCls6 === 'bull' ? 'c-bull' : 'c-bear') + '">' + (nV6 ? Math.round((callCls6 === 'bull' ? vUp6 : vDn6) / nV6 * 100) : 0) + '</b><i>' + nV6 + ' factores</i></div></div>') +
     hz + calHtml + clockHtml +
     '<div class="fc-fac">' +
-    facBar('Tendencia', fc.trendF) + facBar('Flujo', fc.flowF) + facBar('HTF ' + esc(V.htfFor(tf, S.set.regimeHtf).toUpperCase()), fc.htfF) + facBar('Valor', fc.magnetF) + '<div class="fc-fsub">Solo en vivo · no suman al porcentaje</div>' + facBar('Libro', fc.bookF, fc.bookOk, V.TFMAP[tf].ms > 3e5 ? '≤5 m' : 'n/d', true) + facBar('Posición', fc.posF, Math.abs(fc.posF) > 0.05 || !!(S.micro && isNum(S.micro.funding)), null, true) + facBar('Multi-TF', fc.mtfF, true, null, true) +
+    facBar('Tendencia', fc.trendF) + facBar('Flujo', fc.flowF) + facBar('HTF ' + esc(V.htfFor(tf, S.set.regimeHtf).toUpperCase()) + '<i class="fc-sub">medias ' + esc(((V.regimeOf(S.an[V.htfFor(tf, S.set.regimeHtf)] || null) || {}).src || 'EMA50/200').replace('EMA', '')) + '</i>', fc.htfF) + facBar('Valor', fc.magnetF) + '<div class="fc-fsub">Solo en vivo · no suman al porcentaje</div>' + facBar('Libro', fc.bookF, fc.bookOk, V.TFMAP[tf].ms > 3e5 ? '≤5 m' : 'n/d', true) + facBar('Posición', fc.posF, Math.abs(fc.posF) > 0.05 || !!(S.micro && isNum(S.micro.funding)), null, true) + facBar('Multi-TF', fc.mtfF, true, null, true) +
     '<div class="card-sub" style="padding:2px 0 0">Libro, Posición y Multi-TF solo existen en vivo: no hay historia para probarlos, así que no entran en el porcentaje. El porcentaje es exactamente el modelo que se prueba vela por vela arriba.' + (V.TFMAP[tf].ms > 3e5 ? ' El libro solo se lee en velas de 5 min o menos: en velas más largas cambia muchas veces antes del cierre.' : '') + (fc.coil >= 0.52 ? ' Con la bobina armada (' + Math.round(fc.coil * 100) + '/100), también suma su inclinación, que sale del HTF, el flujo y el VWAP.' : fc.coil >= 0.3 && fc.coilDir ? ' La compresión todavía es baja (' + Math.round(fc.coil * 100) + '/100; la bobina se arma desde 52): su inclinación suma poco.' : '') + '</div>' +
     '</div>' +
     '<div class="fc-meta"><span>Deriva Kalman <b>' + drift + '</b></span><span>Vol EWMA <b>' + fnum(fc.sig * 100, 2) + ' %</b>/vela</span><span>Bobina <b>' + Math.round(fc.coil * 100) + '/100</b>' + (fc.coil >= 0.52 ? ' · armada' : '') + '</span><span>Medias 50/200: ' + regName + ' hace <b>' + fc.regAge + '</b> velas</span>' + (fc.regAge < fc.regWin ? '<span><b>' + fc.regChg + '</b> cambios de estado en las últimas ' + (fc.regWin - 1) + ' velas</span>' : '') + '</div>' +
@@ -12991,6 +13058,9 @@ function v8init() {
     else if (e.key === 'f' || e.key === 'F') toggleFav(S.set.sym);
     else if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey && !e.altKey) { if (S.demo) loadDemo(S.demo.code); else loadAll(); }
   });
+  // v15.5.22: la versión, a la vista (en el celular el encabezado la corta y el 17/12 la app seguía en la v15.5.20 sin que se notara)
+  var fVer = document.getElementById('footVer');
+  if (fVer) fVer.innerHTML = 'Versión <b>' + esc(window.__vsaBuild || '') + '</b>. Si después de actualizar sigue la anterior: en el navegador o la PWA, cerrá la app del todo y volvé a abrirla; en el APK, instalá el APK nuevo que arma el workflow «Compilar App Android».';
   var foot = document.querySelector('.foot .foot-s');
   if (foot && foot.textContent.indexOf('Ctrl+K') < 0) foot.insertAdjacentHTML('beforeend', ' <span class="foot-keys">Atajos: Ctrl+K, 1–5, [ ], /, F, R.</span>');
   setInterval(function () { paintHeat(); }, 20000);
@@ -13317,7 +13387,8 @@ function renderAnticipo2() {
       '<div class="a2-bs">' + x.votes + ' de 3 momentos positivos · hace ' + x.sinceDays + ' días en este estado</div><div class="a2-bs">' + mom + '</div>' +
       '<div class="a2-kv"><span>Regla</span><b>Sharpe ' + fnum(x.rule.sharpe, 2) + ' · caída máx −' + a2Pct(x.rule.dd, 0) + '</b></div>' +
       '<div class="a2-kv"><span>Comprar y mantener</span><b>Sharpe ' + fnum(x.bh.sharpe, 2) + ' · caída máx −' + a2Pct(x.bh.dd, 0) + '</b></div>' +
-      '<div class="a2-kv"><span>Sharpe por mitades (regla / B&amp;H)</span><b>1.ª ' + fnum(x.rule1.sharpe, 2) + ' / ' + fnum(x.bh1.sharpe, 2) + ' · 2.ª ' + fnum(x.rule2.sharpe, 2) + ' / ' + fnum(x.bh2.sharpe, 2) + '</b></div>' +
+      '<div class="a2-kv"><span>Sharpe 1.ª mitad (regla / B&amp;H)</span><b>' + fnum(x.rule1.sharpe, 2) + ' / ' + fnum(x.bh1.sharpe, 2) + '</b></div>' +
+      '<div class="a2-kv"><span>Sharpe 2.ª mitad (regla / B&amp;H)</span><b>' + fnum(x.rule2.sharpe, 2) + ' / ' + fnum(x.bh2.sharpe, 2) + '</b></div>' +
       '<div class="a2-bs">' + Math.round(x.timeIn * 100) + ' % del tiempo adentro · ' + fnum(x.switchesYr, 0) + ' cambios por año · ' + (better ? '<span class="c-bull">la regla mejoró el Sharpe en este par</span>' : '<span class="c-warn">en este par la regla no mejoró el Sharpe</span>') + '</div></div>';
   }
   var s2 = '<div class="a2-grid">' + tsBox('BTC (mercado)', ts.btc) + (S.sym === 'BTCUSDT' ? '' : tsBox(S.sym || 'Par', ts.coin)) + '</div>' +
@@ -13365,11 +13436,12 @@ function renderAnticipo2() {
     var s = stats[k];
     if (!s) return '<tr><td>' + NAMES[k] + '</td><td class="num">0</td><td colspan="2" class="c-mut">todavía sin vencimientos</td></tr>';
     var ne = isNum(s.nEff) ? s.nEff : s.n, small = ne < MIN_N, eT = effTxt(s.n, ne); if (small) smallAny = true;
-    var tr = '<tr' + (small ? ' class="c-mut"' : '') + '><td>' + NAMES[k] + '</td><td class="num">' + s.n + (eT || small ? '<br><i style="font-size:.7rem">' + eT + (small ? (eT ? ' · ' : '') + 'de ' + MIN_N : '') + '</i>' : '') + '</td>';
+    // v15.5.21: en renglones cortos: «≈ 27 indep. · de 30» en uno solo ensanchaba la columna y la tabla se salía de la pantalla
+    var tr = '<tr' + (small ? ' class="c-mut"' : '') + '><td>' + NAMES[k] + '</td><td class="num">' + s.n + (eT ? '<i class="a2-ne">' + eT + '</i>' : '') + (small ? '<i class="a2-ne">de ' + MIN_N + '</i>' : '') + '</td>';
     if (s.kind === 'range') return tr + '<td>cobertura <b>' + a2Pct(s.cov80, 0) + '</b> <i class="c-mut">(objetivo 80 %' + (isNum(s.covCI[0]) ? '; IC 90 %: ' + a2Pct(s.covCI[0], 0) + '–' + a2Pct(s.covCI[1], 0) : '') + ')</i></td><td>' + (isNum(s.bssBig) ? 'P(grande) BSS <b>' + fsig(s.bssBig * 100, 1) + ' %</b>' : '—') + '</td></tr>';
     return tr + '<td>' + (s.sideN ? 'acierto <b>' + a2Pct(s.hitRate, 0) + '</b> en ' + s.sideN + ciTxt(s.hitCI, s.sideN, s.sideNEff) + ' · ' + fsig(s.avgRet * 1e4, 0) + ' pb' : 'sin llamadas con lado') + '</td><td>' + (isNum(s.bss) ? 'BSS <b class="' + (small ? '' : s.bss > 0 ? 'c-bull' : 'c-bear') + '">' + fsig(s.bss * 100, 1) + ' %</b>' + (s.nOld ? ' <i class="c-mut">(incluye ' + (s.nOld === 1 ? '1 registro viejo, medido' : s.nOld + ' registros viejos, medidos') + ' contra 50 %)</i>' : '') : '—') + '</td></tr>';
   }).join('');
-  var s4 = '<div class="a2-tw"><table class="a2-t"><thead><tr><th>Fuente</th><th>Vencidos</th><th>Resultado</th><th>Contra la tasa base</th></tr></thead><tbody>' + rowsT + '</tbody></table></div>' +
+  var s4 = '<div class="a2-tw"><table class="a2-t a2-score"><thead><tr><th>Fuente</th><th>Vencidos</th><th>Resultado</th><th>Contra la tasa base</th></tr></thead><tbody>' + rowsT + '</tbody></table></div>' +
     '<div class="a2-sub">Cada pronóstico se guarda con su hora al cierre de la vela y se puntúa cuando vence (' + pend + ' pendientes, ' + done.length + ' puntuados, todos los pares y temporalidades que miraste).' + nxTxt + (smallAny ? ' Las filas con menos de ' + MIN_N + ' vencidos independientes van en gris: todavía no alcanzan para concluir nada.' : '') + (indepAny ? ' «Indep.»: se registra un pronóstico por vela y cada uno mira 6 velas, así que dos seguidos del mismo par comparten 5 velas; cada uno cuenta por lo que no pisa al anterior (seguidos, 1/6). Los intervalos y el gris usan esa cuenta.' : '') + (legacyN ? ' ' + (legacyN === 1 ? 'Un rango registrado antes de v15.5.11 queda' : legacyN + ' rangos registrados antes de v15.5.11 quedan') + ' fuera de la cuenta (podían tener la banda de otro par; siguen en el CSV).' : '') + ' Es la única validación que no se puede sobreajustar: nadie conocía el resultado cuando se registró.</div>' +
     '<div class="row-btns" style="margin-top:6px"><button type="button" class="pbtn sm" id="a2Csv">Exportar CSV</button><button type="button" class="pbtn sm" id="a2Clr">Borrar marcador</button></div>';
   el.innerHTML = head + '<div class="a2-wrap">' +
@@ -13433,7 +13505,9 @@ window.VSAUI = { S: S, render: render, loadDemo: loadDemo, planFor: planFor, pla
     avisosTick: avisosTick, fireLoudAlarm: fireLoudAlarm, stopAlarm: stopAlarm, checkPrice: checkPriceAlertsWith, recordAlarmLog: recordAlarmLog, openAlarmPair: openAlarmPair,
     macroNextTxt: macroNextTxt, a2CovWord: a2CovWord, computeOsc: computeOscillatorsSuite, computeSR: computeStructuralSR, computeHm: computeMultiHorizonHeatmap, statusInfo: statusInfo, alogMax: ALOG_MAX,
     // v15.5.20
-    avStatsTxt: avStatsTxt, emaStruct: emaStruct, formingWatch: formingWatch, ignition: computeDirectionalIgnition, hmTarget: hmTarget } };
+    avStatsTxt: avStatsTxt, emaStruct: emaStruct, formingWatch: formingWatch, ignition: computeDirectionalIgnition, hmTarget: hmTarget,
+    // v15.5.22
+    renderAnticipo: renderAnticipo, currentForecast: currentForecast } };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 
