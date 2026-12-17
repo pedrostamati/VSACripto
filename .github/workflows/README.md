@@ -1,6 +1,47 @@
-# VSA & Orderflow v15.5.20 · Anticipo validado
+# VSA & Orderflow v15.5.22 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.22 · Capturas del 17/12 (Spot BTC 1H, 12:25–12:26)
+Las capturas eran de la **v15.5.20**: lo de la v15.5.21 (marcador que entra en el celular, Sharpe en dos filas, umbrales de los pilares, un sonido por movimiento, montajes con su nivel, V01/V02, «al revés») todavía no estaba en el teléfono.
+
+**Corregido**
+1. **Aceptación del valor con el precio en vivo.** «Aceptación sobre el valor» miraba solo el cierre de la última vela: decía «el camino fácil es la liquidez de arriba» con el precio ya de vuelta debajo del VAH (45.671,91) y la vela abierta armando un upthrust. Ahora, si el precio volvió adentro del valor, queda «Aceptación sobre el valor, en duda», sin lado y con el nivel. Lo mismo bajo el VAL.
+2. **Vela abierta junto a los montajes del cierre.** El Anticipo clásico nombraba el spring o upthrust de la vela abierta solo cuando no había montajes. Ahora lo agrega debajo de los montajes, dice que uno sale de la vela cerrada y el otro de la abierta, y avisa cuando van para lados distintos.
+3. **Pilar spot/perps.** Con CVD spot +8,9 % y Coinbase −0,12 % no sumaba sin decir por qué. Ahora: «el CVD alcanza (suma desde +1,5 %), pero Coinbase va en contra (para sumar a compra, Coinbase desde −0,04 %)», y lo simétrico para venta.
+4. **Factor HTF.** «HTF 4H −100» con la vela de 4H subiendo: el factor es el régimen de las medias 50/200 de la temporalidad mayor, no su última vela. Ahora lo dice debajo del nombre («medias 50/200») y en las frases de la lectura.
+5. **Versión a la vista.** En el celular el encabezado la corta («VSA & O…»). Ahora está al pie de la pantalla, con qué hacer si después de actualizar sigue la anterior.
+6. **7 pilares.** El número y su unidad ya no se separan al partir el renglón («+9,0» en uno y «% · Coinbase» en el siguiente).
+
+**Cómo actualizar**
+1. Reemplazá en el repo `index.html`, `sw.js`, `manifest.json` y `README.md` (y `VsaMonitor/QuantEngine.cs` si no subiste la v15.5.21).
+2. El push de `index.html` dispara «Compilar App Android (APK)»; si no arranca, corrélo a mano desde Actions → Run workflow.
+3. Bajá el APK del artefacto de esa corrida e instalalo encima del anterior (con `APK_KEY_PASS` configurado, conserva los datos).
+4. Al pie de la pantalla tiene que decir «Versión v15.5.22».
+
+**Verificado**
+- Casos forzados sobre datos reales: aceptación con el precio adentro y afuera del valor (por arriba y por abajo); upthrust en la vela abierta con un montaje del cierre del otro lado, del mismo lado y sin montaje; CVD con Coinbase en contra, a favor y sin dato; HTF con su medida; versión al pie. Sin fallas; la v15.5.21 falla 16 de esas comprobaciones.
+- Recorrido completo Spot y Futuros (BTC, ETH y SOL; 1D, 4H y 1H) con las invariantes nuevas: sin fallas ni errores.
+- Alertas, avisos de RSI, imán y 7 pilares, marcador con el ancho medido, muestra efectiva, planes Spot y Futuros, Futuros en vivo y pestañas: sin fallas.
+
+## v15.5.21 · Capturas del 14/12 (Spot BTC 1H, 11:40–11:42)
+**Corregido**
+1. **Marcador en el celular.** «≈ 27 indep. · de 30» en un solo renglón ensanchaba la columna «Vencidos» (no se parte) y la tabla se salía de la pantalla: se cortaban «Contra la tasa base» y el BSS. Ahora cada nota va en su renglón y los encabezados se pueden partir.
+2. **Un sonido por movimiento.** A las 11:41 sonaron «PROBANDO SOPORTE» y «MONTAJE · Spring armado» por la misma bajada de BTC a 46.843. Un aviso sin validar del mismo par, mercado y lado dentro de 2 minutos de otro que sonó queda en el historial (🔔) y en Telegram («mismo movimiento que…»), pero no vuelve a sonar ni abre otra ventana: si la del primero sigue abierta, se agrega abajo. Las alarmas validadas suenan siempre.
+3. **Pilares que dicen cuándo suman.** El de flujo decía «ShareZ +1,8 · RVOL 0,66x · no suma» mientras la Lectura Rápida decía «flujo comprador»: le faltaba que la vela cerrara en la parte alta de su rango (más del 57,5 %) o RVOL desde 1,3x. Ahora lo dice, con dónde cerró. El de spot/perps dice su umbral (±1,5 % de CVD spot con Coinbase sin ir en contra), como los demás.
+4. **Montajes Spring y Upthrust.** Dicen el nivel («mínimo de 20 velas (46.666,00)»), si los dispara el flujo o una mecha larga, y qué no está medido en palabras claras. Decía «Si vuelve adentro o no, no está medido» sin decir adentro de qué.
+5. **V01 y V02.** Se llamaban «Deriva bajista por falta de compradores» y «Subida silenciosa sin oposición», pero miden precio con poco volumen (ΔP, RVOL < 0,75 y cierre), no el reparto de compras y ventas: en 15m figuraba «falta de compradores» con «compras 55,5 %». Ahora: «Deriva bajista con poco volumen» y «Subida silenciosa con poco volumen» (también en el backend).
+6. **Aprendizaje adaptativo.** El factor «Flujo» del Anticipo marcaba +84 (compras) y el adaptativo «Flujo CVD (−0,46)»: el modelo aprendió un peso negativo. Ahora esos factores llevan «al revés» y una línea explica qué significa.
+7. **Régimen.** El Sharpe por mitades va en dos filas (en un renglón se partía en el celular).
+
+**Revisado y correcto**
+- El aviso de soporte de las 11:41 es legítimo con la regla nueva: el precio venía de arriba de la zona con margen y entró al bajar a 46.843.
+- 1W y 1D con «compras 47,0 %»: coincidencia real (47,01 % y 46,98 % en Binance).
+- «Spring armado» del Anticipo y «Spring · armándose» de la vela en formación: el primero es el montaje (precio cerca del mínimo con compras) y el segundo la lista de la regla; los dos dicen que no hay spring todavía.
+
+**Verificado**
+- Recorrido completo Spot y Futuros con invariantes nuevas (marcador sin desbordar, pilar de flujo con su motivo, montajes con nivel, nombres de V01/V02): sin fallas.
+- Alertas con el caso nuevo del mismo movimiento, avisos de RSI, imán y 7 pilares, marcador (con el ancho medido), muestra efectiva, planes, Futuros en vivo y pestañas. Backend compilado sin advertencias.
 
 ## v15.5.20 · Capturas del 13/12 (Spot BTC 1H, 23:19–23:21)
 **Corregido**
