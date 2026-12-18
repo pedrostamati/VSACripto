@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>VSA &amp; Orderflow v15.5.22 · Anticipo validado &amp; Quant Suite</title>
+  <title>VSA &amp; Orderflow v15.5.23 · Anticipo validado &amp; Quant Suite</title>
   <meta name="description" content="Terminal cuantitativa VSA &amp; Orderflow v15.5 (Anticipo v2: volatilidad HAR con cobertura medida, régimen diario y marcador en vivo): 70 reglas, Edge Lab OOS con Brier Score, Anticipo calibrado, Ranking Cross-Sectional, Paper Trading y alertas 24/7.">
   <meta name="theme-color" content="#090d16">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -91,6 +91,9 @@ select:focus, input:focus { border-color: var(--acc); box-shadow: 0 0 0 3px var(
 .seg button { border: 0; background: var(--card); padding: 0 11px; min-height: 40px; font-weight: 700; font-size: 12.5px; color: var(--tx2); white-space: nowrap; }
 .seg button.on { background: var(--acc); color: #fff; }
 .seg.sm button { min-height: 34px; font-size: 11.5px; padding: 0 9px; }
+/* v15.5.23: «Apagada / Solo Compra / Solo Venta / Compra y Venta» se salía de la tarjeta en el celular */
+#alSigSeg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 100%; }
+#alSigSeg button { white-space: normal; line-height: 1.15; padding: 4px 6px; }
 .drawer { margin-top: 6px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r2); padding: 8px; }
 .drawer-row { display: flex; gap: 6px; }
 .drawer-msg { font-size: 12px; color: var(--tx2); margin-top: 6px; min-height: 0; }
@@ -213,7 +216,7 @@ select:focus, input:focus { border-color: var(--acc); box-shadow: 0 0 0 3px var(
 .layers button { min-height: 30px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; font-size: 11.5px; font-weight: 700; color: var(--tx3); padding: 0 10px; display: inline-flex; align-items: center; gap: 5px; }
 .layers button.on { color: var(--tx); background: var(--card2); }
 .sw { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
-.sw-ema { background: linear-gradient(90deg, var(--ema9) 0 33%, var(--ema21) 33% 66%, var(--ema50) 66%); }
+.sw-ema { background: linear-gradient(90deg, var(--ema21) 0 33%, var(--ema50) 33% 66%, var(--ema200) 66%); }
 .sw-vwap { background: var(--vwap); }
 .sw-poc { background: var(--poc); }
 .sw-prof { height: 8px; width: 10px; background: var(--acc2); opacity: .6; border-radius: 2px; }
@@ -228,6 +231,29 @@ select:focus, input:focus { border-color: var(--acc); box-shadow: 0 0 0 3px var(
 .cv-ctl { position: absolute; left: 8px; top: 8px; display: flex; gap: 4px; }
 .cv-ctl button { width: 32px; height: 30px; border-radius: 8px; border: 1px solid var(--line2); background: var(--card); opacity: .92; font-weight: 800; font-size: 13px; padding: 0; }
 .cv-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 7px 12px; font-size: 11px; color: var(--tx2); border-top: 1px solid var(--line); }
+/* v15.5.23 · gráfico para el celular */
+.ch-presets { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 8px; align-items: center; }
+.ch-presets .ch-pl { font-size: 12px; color: var(--tx3); font-weight: 700; }
+.ch-presets button { min-height: 34px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; font-size: 12.5px; font-weight: 800; color: var(--tx2); padding: 0 13px; }
+.ch-presets button.on { background: var(--acc); border-color: var(--acc); color: #fff; }
+.ch-presets .ch-more { margin-left: auto; color: var(--tx3); font-weight: 700; }
+#v-chart .cv-ctl { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--line); }
+#v-chart .cv-ctl button { width: 42px; height: 36px; border-radius: 9px; font-size: 15px; opacity: 1; }
+.cv-hint { flex: 1 1 100%; font-size: 11.5px; color: var(--tx3); line-height: 1.35; }
+.cv-now { position: absolute; left: 10px; top: 10px; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--acc); background: var(--acc); color: #fff; font-weight: 800; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.sw-cvd { background: var(--cyan); }
+.ch-leg { border-top: 1px solid var(--line); }
+.ch-leg > summary { list-style: none; cursor: pointer; padding: 10px 12px; font-weight: 800; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
+.ch-leg > summary::-webkit-details-marker { display: none; }
+.ch-leg > summary::after { content: '▾'; color: var(--tx3); }
+.ch-leg:not([open]) > summary::after { content: '▸'; }
+.ch-li { display: grid; grid-template-columns: 16px 1fr; gap: 2px 8px; padding: 8px 12px; border-top: 1px dashed var(--line); font-size: 12.5px; line-height: 1.45; color: var(--tx2); }
+.ch-li > i { width: 14px; height: 14px; border-radius: 3px; margin-top: 2px; }
+.ch-li b { color: var(--tx); }
+.ch-li .ch-now { grid-column: 2; color: var(--tx); }
+.ch-li i.chs { display: inline-block; width: 12px; height: 4px; border-radius: 2px; margin: 0 3px 2px 1px; vertical-align: middle; }
+@media (max-width: 559px) { .cv-wrap { height: clamp(430px, 66svh, 620px); } }
+#chLegend { display: block; padding: 0; font-size: inherit; color: inherit; }
 .cv-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 .vpfoot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px 12px 11px; border-top: 1px solid var(--line); font-size: 11px; color: var(--tx2); }
 .vpfoot b { display: block; font-size: 12.5px; color: var(--tx); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -514,7 +540,9 @@ details.method summary { padding: 12px; font-weight: 800; font-size: 13px; curso
 .fc-hz .fc-c:nth-last-child(-n+4) { border-bottom: 0; }
 .fc-hz .hot { background: var(--accbg); font-weight: 800; }
 .fc-fac { padding: 10px 12px 0; display: flex; flex-direction: column; gap: 5px; }
-.fc-f { display: grid; grid-template-columns: 78px minmax(0, 1fr) 36px; gap: 8px; align-items: center; font-size: .75rem; color: var(--tx2); font-weight: 700; }
+.fc-f { display: grid; grid-template-columns: 100px minmax(0, 1fr) 36px; gap: 8px; align-items: center; font-size: .75rem; color: var(--tx2); font-weight: 700; }
+.fc-f > span { white-space: nowrap; }
+.fc-f .xpi { width: 16px; height: 16px; min-width: 16px; margin-left: 4px; font-size: 10px; }
 .fc-f b { text-align: right; font-variant-numeric: tabular-nums; }
 .fc-f > span i.fc-sub { display: block; font-style: normal; font-size: .62rem; font-weight: 600; color: var(--tx3); white-space: nowrap; }
 .fc-fsub { font-size: .64rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--tx3); border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 2px; }
@@ -777,6 +805,34 @@ body.help-mode .tabs button,body.help-mode .card-title,body.help-mode .cs-kpi,bo
 .card.is-collapsed > :not(.card-head):not(.qr-card){display:none!important}
 .card.is-collapsed .card-head{border-bottom:0!important}
 .card.is-collapsed .qr-text{display:none!important}
+.card.is-collapsed .xp-card,.card.is-collapsed .xp-m{display:none!important}
+/* v15.5.23 · explicaciones en el lugar */
+.xp-card{margin:2px 12px 10px;border:1px solid var(--line2);border-left:3px solid var(--acc2);border-radius:10px;background:rgba(59,130,246,.06);font-size:.8rem;line-height:1.5;color:var(--tx2)}
+.qr-card .xp-card{margin:6px 0 8px}
+.xp-card>summary{list-style:none;cursor:pointer;padding:8px 10px;display:flex;gap:7px;align-items:flex-start}
+.xp-card>summary::-webkit-details-marker{display:none}
+.xp-card>summary::after{content:'ver más ▾';margin-left:auto;padding-left:6px;white-space:nowrap;font-weight:800;color:var(--acc2);font-size:.74rem;line-height:1.6}
+.xp-card[open]>summary::after{content:'cerrar ▴'}
+.xp-one b,.xp-body b{color:var(--tx)}
+.xp-body{padding:0 12px 10px}
+.xp-body p{margin:6px 0}
+.xp-body ul{margin:4px 0 6px 18px;padding:0}
+.xp-body li{margin:4px 0}
+.xp-now{background:var(--card2);border-radius:8px;padding:7px 9px;color:var(--tx)}
+.xp-ojo b{color:var(--warn)}
+.xp-tip{color:var(--tx3);font-size:.76rem}
+.xpi{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;min-width:18px;margin:0 0 0 5px;border-radius:50%;border:1px solid var(--acc2);color:var(--acc2);background:transparent;font:italic 800 11px/1 Georgia,'Times New Roman',serif;padding:0;vertical-align:1px;cursor:pointer;text-transform:none;letter-spacing:0}
+.xpi::before{content:'i'}
+.xpi.on{background:var(--acc2);color:#fff}
+.xp-audit .xp-card,.xp-audit .xp-m,.xp-audit tr.xp-tr,.xp-audit .xpi,.xp-audit .xp-bar{display:none!important}
+.xpi-demo{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--acc2);color:var(--acc2);font:italic 800 9.5px/1 Georgia,serif;vertical-align:1px}
+.xp-m{position:relative;margin:6px 0;padding:8px 30px 8px 10px;border-radius:9px;border:1px solid var(--line2);border-left:3px solid var(--acc2);background:var(--card2);color:var(--tx2);font-size:.8rem;line-height:1.5;text-align:left;white-space:normal;font-weight:400;text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+.xp-m b{color:var(--tx)}
+.xp-x{position:absolute;right:4px;top:4px;width:24px;height:24px;border:0;background:transparent;color:var(--tx3);font-size:12px;padding:0}
+tr.xp-tr>td{padding:0 4px 6px!important;white-space:normal!important}
+.xp-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;padding:8px 10px;border:1px dashed var(--line2);border-radius:10px;font-size:.78rem;color:var(--tx2);line-height:1.45}
+.xp-bar>span{flex:1 1 200px}
+.xp-bar button{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--tx2);font-weight:700;font-size:.78rem}
 
 /* Full Light Theme ([data-theme="light"]) high-contrast fixes */
 [data-theme="light"] .sticky-quote{background:rgba(255,255,255,.97);color:#0f172a;border-bottom-color:#cbd5e1}
@@ -964,7 +1020,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
     <div class="brand">
       <svg class="logo-img" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><defs><linearGradient id="vsaLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="36" height="36" rx="9" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/><rect x="7" y="19" width="4" height="10" rx="1.5" fill="#38bdf8"/><rect x="13" y="13" width="4" height="16" rx="1.5" fill="url(#vsaLg)"/><rect x="19" y="16" width="4" height="13" rx="1.5" fill="#10b981"/><rect x="25" y="8" width="4" height="21" rx="1.5" fill="#34d399"/><path d="M7 14 L15 9 L21 12 L28 6" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="brand-txt">
-        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.22</span></div>
+        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.23</span></div>
         <div class="brand-s">Anticipo validado · volatilidad · régimen · marcador en vivo</div>
       </div>
     </div>
@@ -1110,6 +1166,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
         <summary>Cómo se calcula todo esto (v15.5 · sin trampas)</summary>
         <div class="method-body">
           <p><b>Solo velas cerradas y cero sesgo de futuro.</b> Cada regla se evalúa sobre velas cerradas (reloj del servidor de Binance). Perfil de volumen (60 velas previas), VWAP anclado, medias, ATR, régimen de volatilidad y puntajes z usan estrictamente datos previos. Entrada siempre en la apertura de la vela siguiente.</p>
+          <p><b>Novedades v15.5.23 (capturas del 17/12 a las 20:57, ya con la v15.5.22):</b> <b>gráfico nuevo para el celular</b>: arriba elegís qué ver («Simple», «Niveles», «Flujo», «Plan» o «Todo»; «Capas ▾» prende o apaga cada una), las etiquetas van en el eje sin taparse ni tapar las velas, el precio en vivo está siempre en el eje con lo que falta para el cierre (el 17/12 la etiqueta de ETH decía 1.474,13 con el precio en 1.437,10), la vela abierta sigue a cada operación, al tocar una vela aparece una cruz con sus datos, tocando dos veces volvés al presente y, debajo, «Qué estás viendo» explica cada cosa dibujada con su valor de ahora. Arranca en «Simple» una vez; después respeta lo que elijas. <b>Explicaciones en el lugar</b>: cada tarjeta tiene arriba «Cómo leerla» (qué es, cómo se lee, para qué sirve, qué no dice y una lectura de ahora en palabras simples) y cada número tiene su <i>i</i>: al tocarla, la explicación aparece ahí mismo. Además: el spring o el upthrust del cierre dicen si la vela abierta ya perforó el nivel (decía «si lo perfora» con la vela ya 0,45 ATR debajo); «pesa más el HTF 4H (medias 50/200) (abajo)» ya no lleva dos paréntesis; el marcador dice si la cobertura cumple, cubre de más o de menos (91 % con IC 81–97 % es cubrir de más); el reloj de temporalidades dice «mismo lado hasta 24 h» o «a 144 h ya no» en vez de «gira en 144 h»; el Anticipo v2 avisa si la vela abierta ya pasó también la banda de 6 velas; la autoprueba usa los nombres de las reglas; y el selector de señales de Alertas ya no se sale de la pantalla.</p>
           <p><b>Novedades v15.5.22 (capturas del 17/12, Spot BTC 1H):</b> «Aceptación sobre el valor» (y «bajo el valor») ya no se queda con el cierre: si el precio en vivo volvió adentro del área de valor, el montaje pasa a «en duda» y no suma para ningún lado. A las 12:25 decía «el camino fácil es la liquidez de arriba» con el precio ya debajo del VAH (45.671,91) y la vela abierta armando un upthrust. El Anticipo clásico nombra el spring o el upthrust de la vela abierta también cuando hay montajes del cierre, y avisa si va para el otro lado. El pilar spot/perps dice cuándo el CVD alcanza pero Coinbase lo frena («Coinbase −0,12 %» con CVD +8,9 %). El factor HTF dice qué mide: las medias 50/200 de la temporalidad mayor, no su última vela (marcaba −100 con la vela de 4H subiendo). En los 7 pilares, el número y su unidad ya no se separan al partir el renglón. La versión se ve al pie de la pantalla: las capturas del 17/12 eran de la v15.5.20.</p>
           <p><b>Novedades v15.5.21 (capturas del 14/12, Spot BTC 1H):</b> la tabla del marcador vuelve a entrar en la pantalla: «≈ 27 indep. · de 30» en un renglón ensanchaba la columna y cortaba «Contra la tasa base». Un segundo aviso sin validar del mismo par y para el mismo lado dentro de 2 minutos queda en el historial y en Telegram, pero no vuelve a sonar: a las 11:41 sonaron «PROBANDO SOPORTE» y «MONTAJE · Spring armado» por la misma bajada a 46.843. Los pilares de flujo y de spot/perps dicen cuándo suman, como los otros: el de flujo decía «ShareZ +1,8 · no suma» sin aclarar que la vela tenía que cerrar en la parte alta de su rango. Los montajes Spring y Upthrust dicen el nivel y si los dispara el flujo o una mecha («Si vuelve adentro o no» no decía adentro de qué). V01 y V02 se llaman por lo que miden («con poco volumen»): «falta de compradores» al lado de «compras 55,5 %» parecía una contradicción. El aprendizaje adaptativo marca «al revés» los factores que lee al contrario de lo habitual (compras agresivas como señal de baja). El Sharpe por mitades del régimen va en dos filas.</p>
           <p><b>Novedades v15.5.20 (capturas del 13/12, Spot BTC 1H):</b> el aviso de soporte o resistencia suena solo si el precio estuvo afuera de la zona con margen (0,25 ATR) antes de entrar. A las 23:20 sonó «PROBANDO SOPORTE · entró desde arriba» con el precio subiendo adentro de la zona: se había asomado un instante sobre el borde. Los niveles de estructura, los imanes «Mín/Máx 20» y el spring o upthrust de la vela abierta cuentan la última vela cerrada: decía «cierre bajo 47.569,75 · mínimo de 5 velas» e «imán Mín 20 · 47.440,44» con la vela de las 23:00 cerrada en 47.160,76. El detalle de los 7 pilares muestra a qué lado suma cada uno; con «COMPRA 14/100 (1/7)» no se veía cuál era (el imán de liquidez de arriba). La Lectura Rápida y el pilar de tendencia usan la misma regla de medias 21/50: con la misma vela decían «lateral» y «bajista». Las dos tarjetas del Anticipo juzgan igual la cobertura de las bandas «80 %»: una decía «las dos cumplieron» y la otra «más ancha de lo necesario». El marcador cuenta como uno los pronósticos del mismo par que se pisan (se registra uno por vela y cada uno mira 6 velas); los intervalos y el gris usan esa cuenta. El funding tiene un solo umbral en toda la app (−0,0050 % y +0,0250 %, a la misma distancia del neutro de +0,0100 %): el detector de squeeze ya no suma con −0,0005 %. La vela en formación dice «por ahora cumple» y da el porcentaje con un decimal: decía «falta: compras por encima del 55 % (ahora 55 %)» con 54,7 %. El Anticipo v2 avisa cuando la vela abierta ya salió de su banda del 80 % y dice cuánto le falta para cerrar. El Mapa de Liquidez ancla su grilla en el último cierre y no en cada tick: el mayor pozo saltaba entre dos parecidos con movimientos de décimas, y al acercarse a uno el pozo desaparecía, así que el aviso de imán casi nunca sonaba. Ahora vigila el pozo grande más cercano de cada lado (al menos el 60 % del mayor de ese lado).</p>
@@ -1146,33 +1203,45 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 
     <!-- 2 · GRÁFICO Y FLUJO -->
     <section id="v-chart" class="view" role="tabpanel">
-      <div class="card">
+      <div class="card" data-xp="cChart">
         <div class="card-head">
           <div class="card-title"><span id="chTitle">—</span></div>
           <span id="chRule" class="card-sub">—</span>
         </div>
         <div id="chTfBar" class="tfbar"></div>
-        <div class="layers" id="chLayers">
-          <button type="button" data-layer="emas"><i class="sw sw-ema"></i>EMA 9/21/50/200</button>
-          <button type="button" data-layer="vwap"><i class="sw sw-vwap"></i>VWAP ±1σ/2σ</button>
-          <button type="button" data-layer="levels"><i class="sw sw-poc"></i>POC/VAH/VAL</button>
-          <button type="button" data-layer="sr"><i class="sw sw-sr"></i>Soportes / Resist.</button>
-          <button type="button" data-layer="liq"><i class="sw sw-liq"></i>Liquidaciones est.</button>
-          <button type="button" data-layer="prof"><i class="sw sw-prof"></i>Perfil</button>
+        <div class="ch-presets" id="chPresets">
+          <span class="ch-pl">Ver:</span>
+          <button type="button" data-preset="simple">Simple</button>
+          <button type="button" data-preset="niveles">Niveles</button>
+          <button type="button" data-preset="flujo">Flujo</button>
+          <button type="button" data-preset="plan">Plan</button>
+          <button type="button" data-preset="todo">Todo</button>
+          <button type="button" class="ch-more" id="chMore" aria-expanded="false">Capas ▾</button>
+        </div>
+        <div class="layers" id="chLayers" hidden>
+          <button type="button" data-layer="emas"><i class="sw sw-ema"></i>Medias 21/50/200</button>
+          <button type="button" data-layer="sr"><i class="sw sw-sr"></i>Soportes / resist.</button>
           <button type="button" data-layer="sig"><i class="sw sw-sig"></i>Señales</button>
-          <button type="button" data-layer="plan"><i class="sw sw-plan"></i>Plan SL/TP</button>
+          <button type="button" data-layer="levels"><i class="sw sw-poc"></i>POC/VAH/VAL</button>
+          <button type="button" data-layer="prof"><i class="sw sw-prof"></i>Perfil de volumen</button>
+          <button type="button" data-layer="liq"><i class="sw sw-liq"></i>Liquidaciones est.</button>
+          <button type="button" data-layer="vwap"><i class="sw sw-vwap"></i>VWAP ±1σ</button>
           <button type="button" data-layer="fc"><i class="sw sw-fc"></i>Pronóstico</button>
+          <button type="button" data-layer="plan"><i class="sw sw-plan"></i>Plan SL/TP</button>
+          <button type="button" data-layer="cvd"><i class="sw sw-cvd"></i>CVD</button>
         </div>
         <div id="chHud" class="hud"></div>
         <div id="cvWrap" class="cv-wrap">
           <canvas id="cv" aria-label="Gráfico de velas con volumen y CVD"></canvas>
-          <div class="cv-ctl">
-            <button type="button" data-z="left" aria-label="Más antiguo">◀</button>
-            <button type="button" data-z="out" aria-label="Alejar">−</button>
-            <button type="button" data-z="in" aria-label="Acercar">+</button>
-            <button type="button" data-z="right" aria-label="Más reciente">▶</button>
-            <button type="button" data-z="reset" aria-label="Restablecer">⟲</button>
-          </div>
+          <button type="button" id="cvNow" class="cv-now" hidden>Ahora ▶▶</button>
+        </div>
+        <div class="cv-ctl" id="cvTools">
+          <button type="button" data-z="left" aria-label="Más antiguo">◀</button>
+          <button type="button" data-z="out" aria-label="Alejar">−</button>
+          <button type="button" data-z="in" aria-label="Acercar">+</button>
+          <button type="button" data-z="right" aria-label="Más reciente">▶</button>
+          <button type="button" data-z="reset" aria-label="Restablecer">⟲</button>
+          <span class="cv-hint">Arrastrá para moverte, pellizcá para acercar, tocá una vela para ver sus datos y tocá dos veces para volver al presente.</span>
         </div>
         <div class="cv-legend" id="chLegend"></div>
         <div class="vpfoot" id="chFoot"></div>
@@ -1189,7 +1258,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
       <div class="card" id="cPortRisk"></div>
       <div class="card" id="cJournal"></div>
       <div class="card" id="cBt"></div>
-      <div class="card">
+      <div class="card" data-xp="cRules">
         <div class="card-head">
           <div class="card-title">70 reglas · <span id="rTf">—</span></div>
           <span id="rSum" class="card-sub">—</span>
@@ -1222,7 +1291,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
       <div class="card" id="cAlarmLog"></div>
       <div class="card" id="cMagScan"></div>
       <div class="card" id="cAlerts"></div>
-      <div class="card">
+      <div class="card" data-xp="cScan">
         <div class="card-head">
           <div class="card-title">Buscador de oportunidades · <span id="scanMkLbl">Spot</span></div>
           <div class="row-btns">
@@ -1261,7 +1330,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 
       <div class="card" id="cRisk"></div>
 
-      <div class="card">
+      <div class="card" data-xp="cDiary">
         <div class="card-head">
           <div class="card-title">Diario con seguimiento automático</div>
           <button id="jTrack" type="button" class="pbtn sm">Revisar ahora</button>
@@ -1322,7 +1391,9 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 </div>
 
   <script>
-/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-17.v15.5.22 (capturas del 17/12: aceptación del valor contrastada con el precio
+/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-17.v15.5.23 (capturas del 17/12 a las 20:57: gráfico rehecho para el celular,
+   explicaciones en cada tarjeta y en cada número, spring/upthrust que dicen lo que la vela abierta ya hizo, veredicto de cobertura del marcador)
+   · antes v15.5.22 (capturas del 17/12: aceptación del valor contrastada con el precio
    en vivo, spring/upthrust de la vela abierta junto a los montajes del cierre, motivo de Coinbase en spot/perps, HTF con su medida, versión a la vista)
    · antes v15.5.21 (capturas del 14/12: marcador que entra en el celular, pilares de flujo y
    spot/perps con umbral, un solo sonido por movimiento, montajes con su nivel, V01/V02 por lo que miden, pesos «al revés» del adaptativo)
@@ -2468,6 +2539,8 @@ var SCEN = [
   { id: 'V69', name: 'Expansión alcista NR7 (v7)' },
   { id: 'V70', name: 'Expansión bajista NR7 (v7)' }
 ];
+// v15.5.23: el nombre que se muestra es el de la regla (antes, V01 y V02 decían otra cosa que en la lista de reglas)
+SCEN.forEach(function (s) { var r = RULES.filter(function (q) { return q.code === s.id; })[0]; if (r) s.name = r.name; });
 function baseSeries(seed, n, tfMs, p0) {
   var rnd = mulberry32(seed), c = [], p = p0 || 100, t0 = Math.floor(Date.UTC(2026, 0, 5) / tfMs) * tfMs, sig = 0.004 * Math.sqrt(Math.max(1, tfMs / 36e5));
   function g() { var u = rnd() || 1e-9, v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
@@ -2993,16 +3066,20 @@ function forecastNow(an, ctx) {
   var dLo = (isNum(R.lo20) && atr > 0) ? (px - R.lo20) / atr : NaN;
   if (isNum(dHi) && dHi >= -0.05 && dHi < 0.5 && (flowF < -0.12 || x.upW > 0.32)) {
     // v15.5.21: con el nivel y lo que lo dispara (flujo o mecha). Decía «Si vuelve adentro o no, no está medido» sin decir adentro de qué.
-    var utWhy = flowF < -0.12 ? 'y el flujo no acompaña' : 'con mecha superior larga (rechazo arriba)';
-    setups.push({ id: 'upthrust', side: -1, title: 'Upthrust armado', detail: dHi < 0
-      ? 'Superó el máximo de 20 velas (' + fpx(R.hi20) + ') ' + utWhy + ': la forma de un barrido de stops arriba. Si vuelve a cerrar abajo del máximo, y qué pasa después, no está medido.'
-      : 'A ' + fnum(dHi, 2) + ' ATR del máximo de 20 velas (' + fpx(R.hi20) + ') ' + utWhy + ': la forma previa a un barrido de stops arriba. Si lo supera y vuelve a cerrar abajo, y qué pasa después, no está medido.' });
+    var utWhy = flowF < -0.12 ? 'con la última vela cerrada sin flujo comprador' : 'con mecha superior larga en la última vela cerrada (rechazo arriba)';
+    var fHx = isNum(ctx.fH) && ctx.fH > R.hi20 ? ctx.fH : NaN;   // v15.5.23: la vela abierta ya pasó el máximo
+    setups.push({ id: 'upthrust', side: -1, title: 'Upthrust armado', pierced: isNum(fHx), detail: dHi < 0
+      ? 'El precio está arriba del máximo de 20 velas (' + fpx(R.hi20) + '), ' + utWhy + ': la forma de un barrido de stops arriba. Si la vela abierta vuelve a cerrar abajo del máximo, queda el upthrust; qué pasa después no está medido.'
+      : isNum(fHx) ? 'La vela abierta ya pasó el máximo de 20 velas (' + fpx(R.hi20) + '; subió a ' + fpx(fHx) + ') y el precio volvió abajo, a ' + fnum(dHi, 2) + ' ATR, ' + utWhy + '. Si cierra abajo del máximo, queda el upthrust (en «Vela en formación», qué le falta); qué pasa después no está medido.'
+      : 'A ' + fnum(dHi, 2) + ' ATR del máximo de 20 velas (' + fpx(R.hi20) + '), ' + utWhy + ': la forma previa a un barrido de stops arriba. Si lo supera y vuelve a cerrar abajo, y qué pasa después, no está medido.' });
   }
   if (isNum(dLo) && dLo >= -0.05 && dLo < 0.5 && (flowF > 0.12 || x.loW > 0.32)) {
-    var spWhy = flowF > 0.12 ? 'con compras apareciendo' : 'con mecha inferior larga (rechazo abajo)';
-    setups.push({ id: 'spring', side: 1, title: 'Spring armado', detail: dLo < 0
-      ? 'Perforó el mínimo de 20 velas (' + fpx(R.lo20) + ') ' + spWhy + ': la forma de un barrido de stops abajo. Si vuelve a cerrar arriba del mínimo, y qué pasa después, no está medido.'
-      : 'A ' + fnum(dLo, 2) + ' ATR del mínimo de 20 velas (' + fpx(R.lo20) + ') ' + spWhy + ': la forma previa a un barrido de stops abajo. Si lo perfora y vuelve a cerrar arriba, y qué pasa después, no está medido.' });
+    var spWhy = flowF > 0.12 ? 'con compras en la última vela cerrada' : 'con mecha inferior larga en la última vela cerrada (rechazo abajo)';
+    var fLx = isNum(ctx.fL) && ctx.fL < R.lo20 ? ctx.fL : NaN;   // v15.5.23: la vela abierta ya perforó el mínimo
+    setups.push({ id: 'spring', side: 1, title: 'Spring armado', pierced: isNum(fLx), detail: dLo < 0
+      ? 'El precio está debajo del mínimo de 20 velas (' + fpx(R.lo20) + '), ' + spWhy + ': la forma de un barrido de stops abajo. Si la vela abierta vuelve a cerrar arriba del mínimo, queda el spring; qué pasa después no está medido.'
+      : isNum(fLx) ? 'La vela abierta ya perforó el mínimo de 20 velas (' + fpx(R.lo20) + '; bajó a ' + fpx(fLx) + ') y el precio volvió arriba, a ' + fnum(dLo, 2) + ' ATR, ' + spWhy + '. Si cierra arriba del mínimo, queda el spring (en «Vela en formación», qué le falta); qué pasa después no está medido.'
+      : 'A ' + fnum(dLo, 2) + ' ATR del mínimo de 20 velas (' + fpx(R.lo20) + '), ' + spWhy + ': la forma previa a un barrido de stops abajo. Si lo perfora y vuelve a cerrar arriba, y qué pasa después, no está medido.' });
   }
   if (coil >= 0.52) {
     var lean = coilDir > 0.15 ? ' Los factores se inclinan arriba (lectura sin ventaja medida).' : coilDir < -0.15 ? ' Los factores se inclinan abajo (lectura sin ventaja medida).' : ' Sin lado preferido.';
@@ -3584,7 +3661,7 @@ function trackStats(list) {
   return by;
 }
 
-var API = { v: '15.5.22', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
+var API = { v: '15.5.23', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
   tsmomRule: tsmomRule, TS_L: TS_L, dirSkill: dirSkill, trackKey: trackKey, trackResolve: trackResolve, trackStats: trackStats, trackWeights: trackWeights, wilson: wilson };
 root.VSA2 = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3594,7 +3671,7 @@ root.VSA2 = API;
    ============================================================================ */
 (function (root) {
 'use strict';
-var VSA_BUILD = 'v15.5.22';
+var VSA_BUILD = 'v15.5.23';
 if (typeof window !== 'undefined' && window.__vsaDidBoot && window.__vsaBuild !== VSA_BUILD) {
   window.__vsaBuild = VSA_BUILD;
   try { location.reload(); } catch (eR) {}
@@ -4044,7 +4121,7 @@ var DEF = {
   scanList: ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'ADAUSDT', 'DOGEUSDT', 'AVAXUSDT', 'LINKUSDT', 'SUIUSDT', 'NEARUSDT', 'ARBUSDT', 'DOTUSDT', 'INJUSDT', 'TONUSDT', 'OPUSDT'],
   scanTf: 'all4', scanFilter: 'ALL',
   custom: [], favs: ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT'], risk: { cap: 1000, pct: 1, lev: 1 },
-  layers: { emas: true, vwap: true, levels: true, sr: true, prof: true, sig: true, plan: true, fc: true, liq: true }, rfilter: 'ACTIVE', btMode: 'C',
+  layers: { emas: true, vwap: false, levels: false, sr: true, prof: false, sig: true, plan: false, fc: false, liq: false, cvd: false }, chartV2: 0, rfilter: 'ACTIVE', btMode: 'C',
   // v6: Laboratorio de Ventaja, filtro de validación y vigilancia del universo
   lab: { n: 30, tf: 'macro', hist: 3000, exit: 'plan', minQv: 5, maxSpread: 15, excl: 'PAXG,XAUT', lfilter: 'TOP' },
   gate: 'auto', vigil: false, paperCand: true
@@ -4087,7 +4164,9 @@ function validate(o) {
   if (!o.risk || typeof o.risk !== 'object') o.risk = JSON.parse(JSON.stringify(DEF.risk));
   o.risk = { cap: clampNum(o.risk.cap, 1, 1e9, 1000), pct: clampNum(o.risk.pct, 0.01, 100, 1), lev: clampNum(o.risk.lev, 1, 20, 1) };
   if (!o.layers || typeof o.layers !== 'object') o.layers = JSON.parse(JSON.stringify(DEF.layers));
-  ['emas', 'vwap', 'levels', 'prof', 'sig', 'plan', 'fc'].forEach(function (k) { if (typeof o.layers[k] !== 'boolean') o.layers[k] = true; });
+  ['emas', 'vwap', 'levels', 'sr', 'prof', 'sig', 'plan', 'fc', 'liq', 'cvd'].forEach(function (k) { if (typeof o.layers[k] !== 'boolean') o.layers[k] = !!DEF.layers[k]; });
+  // v15.5.23: el gráfico nuevo arranca en «Simple» una sola vez (después se respeta lo que elijas)
+  if (o.chartV2 !== 1) { o.layers = JSON.parse(JSON.stringify(DEF.layers)); o.chartV2 = 1; }
   o.hardRegime = o.hardRegime !== false;
   if (['auto', '4h', '1d', '1w'].indexOf(o.regimeHtf) < 0) o.regimeHtf = 'auto';
   o.strictLateral = !!o.strictLateral;
@@ -10655,7 +10734,9 @@ function forecastCtx(tf, an) {
       mtf += r.rule.bias * w; wn += w;
     });
   }
-  return { px: live, htfDir: htf.ready ? htf.dir : 0, micro: S.demo ? null : S.micro, book: S.demo ? null : deepCtx(), mtf: wn ? clamp(mtf / wn, -1, 1) : 0 };
+  var fmC = S.data[tf] && S.data[tf].forming;
+  return { px: live, htfDir: htf.ready ? htf.dir : 0, micro: S.demo ? null : S.micro, book: S.demo ? null : deepCtx(), mtf: wn ? clamp(mtf / wn, -1, 1) : 0,
+    fH: fmC ? Math.max(fmC.h, live || fmC.h) : NaN, fL: fmC ? Math.min(fmC.l, live || fmC.l) : NaN };
 }
 // v15.5.17: el libro que ven el factor «Libro» (velas ≤5 min), el montaje «Libro empujando» y los imanes es el de la tarjeta de
 // Microestructura: 1000 niveles, desequilibrio en ±0,5 % y paredes fuera del primer 0,05 %, del mismo par y mercado.
@@ -10832,7 +10913,8 @@ function renderAnticipo() {
     var head = sideMaj6 ? (nV6 === 1 ? 'Solo un factor marca algo y tira ' : nMaj6 + ' de ' + nV6 + ' factores tiran ') + (sideMaj6 < 0 ? 'abajo' : 'arriba')
       : 'Los factores se reparten (' + vDn6 + ' abajo, ' + vUp6 + ' arriba)';
     if (!pt6) return head + (sideMaj6 ? ', pero combinados' : ' y combinados') + tail;
-    if (!sideMaj6) return sideC6 ? head + '; pesa más ' + NM6[side6[String(sideC6)][0]] + ' (' + (sideC6 > 0 ? 'arriba' : 'abajo') + '): combinados' + tail : head + ' y se compensan: combinados' + tail;
+    // v15.5.23: «pesa más el HTF 4H (medias 50/200) (abajo)» tenía dos paréntesis seguidos; el lado va como «, que tira abajo»
+    if (!sideMaj6) return sideC6 ? head + '; pesa más ' + NM6[side6[String(sideC6)][0]] + ', que tira ' + (sideC6 > 0 ? 'arriba' : 'abajo') + ': combinados' + tail : head + ' y se compensan: combinados' + tail;
     var opp = String(-sideMaj6), dirO = sideMaj6 < 0 ? 'arriba' : 'abajo', need = votesSum6(String(sideMaj6));
     var hv = sideC6 === -sideMaj6 ? heavier6(opp, need) : null;
     if (hv) return head + ', pero ' + hv.t + ' ' + dirO + ' y ' + hv.v + ' más ' + thanTxt6(nMaj6) + ': combinados' + tail;
@@ -10859,7 +10941,7 @@ function renderAnticipo() {
     var same = ks.slice(1).filter(function (k) { return (pt6[k] > 0 ? 1 : -1) === sideCall && Math.abs(pt6[k]) >= lim; }).map(function (k) { return NM6[k]; });
     var opp = ks.filter(function (k) { return (pt6[k] > 0 ? 1 : -1) !== sideCall && Math.abs(pt6[k]) >= lim; }).map(function (k) { return NM6[k]; });
     function lst(a) { return a.length === 1 ? a[0] : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; }
-    return 'En la lectura pesa más ' + NM6[top] + ' (' + dir + ')' +
+    return 'En la lectura pesa más ' + NM6[top] + ', que tira ' + dir +
       (same.length ? '; ' + lst(same) + (same.length === 1 ? ' va' : ' van') + ' para el mismo lado' : '') +
       (opp.length ? '; ' + lst(opp) + (opp.length === 1 ? ' tira' : ' tiran') + ' para ' + dirO + ' y ' + (opp.length === 1 ? 'pesa' : 'pesan') + ' menos' : '') + '. ';
   }
@@ -10913,7 +10995,8 @@ function renderAnticipo() {
     if (r.empty) return '<div class="fc-ck"><span>' + esc(r.label) + '</span><b class="c-mut">…</b><i>sin historia</i></div>';
     var cls = noSk6 ? 'c-mut' : r.sign > 0 ? 'c-bull' : r.sign < 0 ? 'c-bear' : 'c-mut';
     var word = r.sign > 0 ? 'Arriba' : r.sign < 0 ? 'Abajo' : 'Neutro';
-    var hold = r.sign ? (r.life == null ? 'sin giro en ' + hrsTxt(r.maxHrs) : 'gira en ' + hrsTxt(r.life)) : 'sin lado';
+    // v15.5.23: «gira en 144 h» y «sin giro en 24 h» no se entendían
+    var hold = r.sign ? (r.life == null ? 'mismo lado hasta ' + hrsTxt(r.maxHrs) : 'a ' + hrsTxt(r.life) + ' ya no') : 'sin lado';
     // v15.5.17: el porcentaje es el del lado que se nombra («Abajo 57 %»). Antes era siempre el de suba: el 10/12 decía «Abajo 43 %»
     // en el reloj y «el modelo marca 57 % abajo» arriba, en la misma tarjeta. En neutro se aclara que es el de suba.
     var pTxt = r.sign ? Math.round((r.sign < 0 ? 1 - r.p : r.p) * 100) + ' %' : '(' + Math.round(r.p * 100) + ' % ↑)';
@@ -10954,8 +11037,11 @@ function renderAnticipo() {
   var sideCl = fc.setups.reduce(function (a, s) { return a || s.side || 0; }, 0);
   var fwNote = fwA.length ? fwA.map(function (s) {
     var vs = sideCl && s.side && s.side !== sideCl;
-    return '<div class="fc-su ' + (s.side > 0 ? 'bull' : 'bear') + '"><b>En la vela abierta: ' + esc(s.title) + '</b><span>' + (vs ? 'Va para el otro lado que el montaje del cierre de arriba. ' : '') +
-      'Lo de arriba sale de la última vela cerrada; esto, de la vela que sigue abierta (detalle en «Vela en formación»). Se confirma o se descarta al cierre.</span></div>';
+    // v15.5.23: el mismo montaje visto en la vela abierta (spring con spring) no se presenta como otra cosa
+    var same = fc.setups.some(function (q) { return q.id === s.id; });
+    return '<div class="fc-su ' + (s.side > 0 ? 'bull' : 'bear') + '"><b>En la vela abierta: ' + esc(s.title) + '</b><span>' + (same
+      ? 'Es el mismo ' + (s.id === 'spring' ? 'spring' : 'upthrust') + ' de arriba, mirado en la vela que sigue abierta: en «Vela en formación» está qué le falta para quedar confirmado al cierre.'
+      : (vs ? 'Va para el otro lado que el montaje del cierre de arriba. ' : '') + 'Lo de arriba sale de la última vela cerrada; esto, de la vela que sigue abierta (detalle en «Vela en formación»). Se confirma o se descarta al cierre.') + '</span></div>';
   }).join('') : '';
   var sus = fc.setups.length ? fc.setups.map(function (s) {
     var c = s.side > 0 ? 'bull' : s.side < 0 ? 'bear' : 'mut';
@@ -11259,10 +11345,52 @@ function renderChart() {
   if (!tb.childElementCount) tb.innerHTML = V.TF.map(function (t) { return '<button type="button" data-tf="' + t.id + '">' + t.label + '</button>'; }).join('');
   $$('button', tb).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tf') === tf); });
   $$('#chLayers button').forEach(function (b) { b.classList.toggle('on', !!S.set.layers[b.getAttribute('data-layer')]); });
+  var preN = chPresetOf(S.set.layers);
+  $$('#chPresets [data-preset]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-preset') === preN); });
   if (an) { var L = an.n - 1, r = V.RMAP[an.primary[L]]; $('#chRule').textContent = 'Última cerrada: ' + r.code + ' · ' + r.name; } else $('#chRule').textContent = '—';
-  $('#chLegend').innerHTML = '<span><i style="background:var(--bull)"></i>compras agresivas</span><span><i style="background:var(--bear)"></i>ventas agresivas</span><span><i style="background:var(--cyan)"></i>CVD</span><span><i style="background:var(--acc2)"></i>cono 80/50 · línea = centro</span><span>▲▼ llenos: con respaldo · huecos: prometedora/fuerte</span><span>vela tenue: en formación</span>';
+  // v15.5.23: la leyenda explica cada capa visible con sus valores (va después de dibujar)
   drawChart(); renderHud();
+  var lg = $('#chLegend'); if (lg) lg.innerHTML = chLegendHtml();
   if (typeof renderFootprint === 'function') renderFootprint();
+}
+// v15.5.23: «Qué estás viendo»: cada cosa dibujada, en palabras simples y con su valor de ahora
+function chLegendHtml() {
+  var I = S.chInfo, tf = S.set.tf, T = V.TFMAP[tf], an = S.an[tf]; if (!I || !an) return '';
+  var tfl = esc(T.label), rows = [], lv = I.live;
+  function pc(p) { return isNum(p) && lv > 0 ? ' (' + fsig((p / lv - 1) * 100, 2) + ' %)' : ''; }
+  function row(sw, name, txt, now) { rows.push('<div class="ch-li"><i style="background:' + sw + '"></i><div><b>' + name + '</b> · ' + txt + '</div>' + (now ? '<div class="ch-now">Ahora: ' + now + '</div>' : '') + '</div>'); }
+  row('linear-gradient(90deg,var(--bull) 0 50%,var(--bear) 50%)', 'Velas', 'cada vela es ' + (T.ms >= 864e5 ? 'un período de ' + tfl : tfl + ' de operaciones') + '. Verde: cerró más arriba de donde abrió; roja: más abajo. La línea fina muestra hasta dónde llegó (máximo y mínimo). La de la derecha, clara y con borde punteado, es la que sigue abierta: cambia hasta que cierra.',
+    I.off > 0 ? 'estás mirando velas viejas; «Ahora ▶▶» vuelve al presente.' : '');
+  row(I.liveUp ? 'var(--bull)' : 'var(--bear)', 'Precio en vivo', 'la etiqueta llena del eje derecho es el precio de este momento y, debajo, cuánto falta para que cierre la vela abierta. La línea punteada horizontal marca ese precio.',
+    fpx(lv) + (isNum(I.left) ? ' · la vela cierra en ' + chLeftTxt(I.left) : ''));
+  if (I.emas) {
+    var e = I.emas, sTxt = '';
+    if (isNum(e.e21) && isNum(e.e50)) sTxt = lv > e.e21 && e.e21 > e.e50 ? 'el precio está arriba de la 21 y la 21 arriba de la 50: el corto plazo va para arriba' : lv < e.e21 && e.e21 < e.e50 ? 'el precio está abajo de la 21 y la 21 abajo de la 50: el corto plazo va para abajo' : 'precio y medias están cruzados: el corto plazo no tiene dirección clara';
+    if (isNum(e.e50) && isNum(e.e200)) sTxt += '; la 50 está ' + (e.e50 > e.e200 ? 'arriba' : 'abajo') + ' de la 200: el fondo es ' + (e.e50 > e.e200 ? 'alcista' : 'bajista');
+    function chs(v, t) { return '<i class="chs" style="background:var(' + v + ')"></i>' + t; }
+    row('var(--ema21)', 'Medias móviles 21, 50 y 200', 'cada línea es el precio promedio de las últimas 21, 50 o 200 velas (exponencial: pesa más lo reciente): ' + chs('--ema21', '21') + ', ' + chs('--ema50', '50') + ' y ' + chs('--ema200', '200') + '. El número en la punta de cada línea dice cuál es. La 21 sigue al corto plazo, la 50 al medio y la 200 a la tendencia de fondo. Que el precio cruce una media no es una señal probada.',
+      'EMA 21 ' + fpx(e.e21) + ', EMA 50 ' + fpx(e.e50) + ', EMA 200 ' + fpx(e.e200) + (sTxt ? '. ' + sTxt.charAt(0).toUpperCase() + sTxt.slice(1) + '.' : '.'));
+  }
+  if (I.sr && I.sr.length) {
+    row('#f87171', 'Soportes y resistencias', 'R1 y R2 (rojo) son las zonas más cercanas arriba del precio donde antes frenó al subir; S1 y S2 (verde), las de abajo donde frenó al bajar. La franja es el ancho de la zona. «Toques»: cuántas veces el precio llegó y rebotó ahí; más toques = zona más vigilada, no una garantía.',
+      I.sr.map(function (z) { return z.code + ' ' + fpx(z.px) + pc(z.px) + ', ' + (z.max ? '12 toques o más' : z.touches + (z.touches === 1 ? ' toque' : ' toques')); }).join(' · ') + '.');
+  }
+  if (I.sig) row('var(--bull)', 'Señales (▲ ▼)', 'un triángulo verde debajo de una vela quiere decir que al cerrar se activó una regla de compra; uno rojo encima, una de venta. Lleno: la regla tiene respaldo medido en este par y temporalidad. Hueco: prometedora o fuerte, sin respaldo suficiente. Son lecturas de reglas, no órdenes; su historial está en la pestaña Paper.', '');
+  if (I.pf) row('var(--poc)', 'POC, VAH y VAL (perfil de volumen)', 'con las últimas 60 velas se cuenta cuánto volumen se operó en cada precio. POC es el precio con más volumen: suele atraer al precio cuando está en rango. VAH y VAL son el techo y el piso de la zona donde se operó el 70 % del volumen («área de valor»). Fuera de esa zona el precio está «caro» o «barato» para ese período.' + (S.set.layers.prof ? ' Las barras horizontales de la izquierda son ese conteo: la más larga es el POC.' : ''),
+    'POC ' + fpx(I.pf.poc) + pc(I.pf.poc) + ', VAH ' + fpx(I.pf.vah) + pc(I.pf.vah) + ', VAL ' + fpx(I.pf.val) + pc(I.pf.val) + (lv > I.pf.vah ? '. El precio está arriba del área de valor.' : lv < I.pf.val ? '. El precio está debajo del área de valor.' : '. El precio está adentro del área de valor.'));
+  if (I.liq) row('#fde047', 'Liquidaciones estimadas', 'la franja de colores pegada al eje marca dónde se estima que hay más posiciones apalancadas que se cerrarían a la fuerza (más brillante = más). «Liq↑»: cortos que se liquidarían si el precio sube hasta ahí; «Liq↓»: largos si baja. El precio suele ir a buscar esas zonas, pero es una estimación con fórmulas, no un dato del exchange.',
+    (I.liq.up ? 'Liq↑ ' + fpx(I.liq.up.px) + pc(I.liq.up.px) + ', ≈ ' + chMoney(I.liq.up.usd) + ' USDT' : 'sin bolsón arriba') + ' · ' + (I.liq.dn ? 'Liq↓ ' + fpx(I.liq.dn.px) + pc(I.liq.dn.px) + ', ≈ ' + chMoney(I.liq.dn.usd) + ' USDT' : 'sin bolsón abajo') + '.');
+  if (isNum(I.vwap)) row('var(--vwap)', 'VWAP ±1σ', 'precio promedio ponderado por volumen del período (' + esc(V.ANCHOR_TXT[T.anchor]) + '): el precio medio que pagó todo el que operó en ese período. Arriba del VWAP, los compradores del período van ganando; abajo, perdiendo. Las punteadas marcan ±1 desvío: lejos de ellas el precio está estirado.',
+    'VWAP ' + fpx(I.vwap) + pc(I.vwap) + '; el precio está ' + (lv >= I.vwap ? 'arriba' : 'abajo') + '.');
+  if (I.fcOn) row('var(--acc2)', 'Pronóstico (cono)', 'a la derecha de la última vela: hasta dónde se movió el precio, en esta serie, en las próximas velas. La banda clara contiene 8 de cada 10 cierres y la oscura 5 de cada 10; la línea punteada es el centro. Mide cuánto se mueve, no para dónde: la dirección a pocas velas no tiene ventaja medida.',
+    I.fc ? 'a ' + I.fc.h + ' velas, 80 % entre ' + fpx(I.fc.lo80) + ' y ' + fpx(I.fc.hi80) + '; 50 % entre ' + fpx(I.fc.lo50) + ' y ' + fpx(I.fc.hi50) + '.' : 'se ve con el gráfico en el presente («Ahora ▶▶»).');
+  if (I.planOn) row('var(--acc2)', 'Plan SL/TP', 'si hay una regla activa con plan, ENT es la entrada de referencia, SL el stop (donde se corta la pérdida) y OBJ el objetivo. La franja roja es lo que se arriesga y la verde lo que se busca. Que haya plan no quiere decir que la regla tenga ventaja: mirá la tarjeta «Plan operativo».',
+    I.plan ? 'ENT ' + fpx(I.plan.ref) + ', SL ' + fpx(I.plan.sl) + pc(I.plan.sl) + ', OBJ ' + fpx(I.plan.tp) + pc(I.plan.tp) + '.' : 'no hay plan para la última vela cerrada.');
+  row('linear-gradient(180deg,var(--bear) 0 50%,var(--bull) 50%)', 'Volumen', 'cada barra es lo que se operó en esa vela. La parte verde son compras agresivas (el que compró pagó el precio de venta, a mercado) y la roja ventas agresivas. Barras altas = mucha actividad; una suba con barras bajas tiene poco respaldo.',
+    an.feats[an.n - 1] && isNum(an.feats[an.n - 1].rvol) ? 'la última vela cerrada tuvo ' + fx(an.feats[an.n - 1].rvol) + ' el volumen normal de esa hora' + (an.feats[an.n - 1].rvol >= 1.5 ? ' (alto)' : an.feats[an.n - 1].rvol <= 0.7 ? ' (bajo)' : '') + '.' : '');
+  if (I.cvd) row('var(--cyan)', 'CVD', 'suma, vela por vela, las compras agresivas menos las ventas agresivas desde la primera vela visible. Si el precio y el CVD suben juntos, la suba la empujan compradores; si el precio sube y el CVD baja (o al revés), hay divergencia: el movimiento tiene menos respaldo.',
+    I.pxDir && I.cvdDir ? (I.pxDir > 0 && I.cvdDir > 0 ? 'en lo visible, precio y CVD suben juntos.' : I.pxDir < 0 && I.cvdDir < 0 ? 'en lo visible, precio y CVD bajan juntos.' : I.pxDir > 0 ? 'en lo visible, el precio sube pero el CVD baja: divergencia.' : 'en lo visible, el precio baja pero el CVD sube: divergencia.') : '');
+  return '<details class="ch-leg" open><summary>Qué estás viendo · ' + (S.demo ? 'DEMO' : esc(S.set.sym)) + ' ' + tfl + '</summary>' + rows.join('') + '</details>';
 }
 function selIndex(an, st) {
   var t = S.ch.hoverT != null ? S.ch.hoverT : S.ch.selT; if (t == null) return -1;
@@ -11305,6 +11433,43 @@ function renderHud() {
 var drawPending = 0;
 function scheduleDraw() { if (!drawPending) drawPending = (window.requestAnimationFrame || setTimeout)(function () { drawPending = 0; drawChart(); renderHud(); }); }
 function niceStep(range, count) { var raw = range / Math.max(1, count), p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
+// v15.5.23 · gráfico rehecho para el celular. El 17/12 a las 20:57 (ETH 1H) tenía nueve capas a la vez, nueve etiquetas encima de las
+// últimas velas, el mapa de liquidaciones pintando todo el fondo, y la etiqueta de precio mostraba el cierre de la última vela visible
+// (1.474,13) con el precio en 1.437,10. Ahora: pocas capas por vez (con atajos), etiquetas en el eje sin taparse, el precio en vivo
+// siempre en el eje con lo que falta para el cierre, cruz y ficha al tocar una vela, y una leyenda que dice qué es cada cosa visible.
+var CH_PRESETS = {
+  simple: { emas: true, sr: true, sig: true, fc: false, vwap: false, levels: false, liq: false, prof: false, plan: false, cvd: false },
+  niveles: { emas: true, sr: true, levels: true, prof: true, liq: true, sig: false, fc: false, vwap: false, plan: false, cvd: false },
+  flujo: { emas: true, sig: true, cvd: true, vwap: true, sr: false, levels: false, liq: false, prof: false, plan: false, fc: false },
+  plan: { emas: true, sr: true, plan: true, fc: true, sig: true, vwap: false, levels: false, liq: false, prof: false, cvd: false },
+  todo: { emas: true, sr: true, levels: true, prof: true, liq: true, sig: true, fc: true, vwap: true, plan: true, cvd: true }
+};
+var CH_PRESET_TXT = { simple: 'Simple', niveles: 'Niveles', flujo: 'Flujo', plan: 'Plan', todo: 'Todo' };
+function chPresetOf(lay) {
+  var ks = Object.keys(CH_PRESETS);
+  for (var i = 0; i < ks.length; i++) {
+    var p = CH_PRESETS[ks[i]], ok = true;
+    for (var j in p) if (!!(lay && lay[j]) !== p[j]) { ok = false; break; }
+    if (ok) return ks[i];
+  }
+  return null;
+}
+function chMoney(v) { if (!isNum(v)) return '—'; var a = Math.abs(v); return a >= 1e9 ? fnum(v / 1e9, 1) + 'B' : a >= 1e6 ? fnum(v / 1e6, 1) + 'M' : a >= 1e3 ? fnum(v / 1e3, 0) + 'K' : fnum(v, 0); }
+function fpxAx(p) { if (!isNum(p)) return '—'; var a = Math.abs(p); return a >= 1000 ? fnum(p, 0) : a >= 100 ? fnum(p, 1) : fpx(p); }
+function chLeftTxt(ms) {
+  if (!isNum(ms) || ms <= 0) return 'cerrando';
+  var s = Math.floor(ms / 1000), m = Math.floor(s / 60), h = Math.floor(m / 60), d = Math.floor(h / 24);
+  if (d >= 1) return d + ' d ' + (h % 24) + ' h';
+  if (h >= 1) return h + ' h ' + String(m % 60).padStart(2, '0');
+  return m + ':' + String(s % 60).padStart(2, '0');
+}
+// cálculos pesados del gráfico (soportes/resistencias y mapa de liquidaciones), una vez por vela cerrada y escalón de precio
+function chCached(key, fn) {
+  var cc = S._chCache || (S._chCache = {});
+  if (cc[key] && cc[key].k === key) return cc[key].v;
+  var v = null; try { v = fn(); } catch (e) { v = null; }
+  cc[key] = { k: key, v: v }; return v;
+}
 function drawChart() {
   window._vsaChartTags = [];
   var wrap = $('#cvWrap'), cv = $('#cv'); if (!wrap || !cv || (S.tab !== 'chart' && !document.body.classList.contains('ws'))) return;
@@ -11312,184 +11477,194 @@ function drawChart() {
   var dpr = Math.min(window.devicePixelRatio || 1, 3), pw = Math.round(W * dpr), ph = Math.round(H * dpr);
   if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
   var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-  var C = colors(), tf = S.set.tf, an = S.an[tf], st = S.data[tf], lay = S.set.layers;
-  var cFs = Math.round(11 * clampNum(S.set.fontScale, 0.85, 1.5, 1.0));
-  ctx.font = cFs + 'px ' + (C.sans || 'sans-serif'); ctx.textBaseline = 'middle';
-  if (!an) { ctx.fillStyle = C.tx2; ctx.textAlign = 'center'; ctx.fillText(st && st.loading ? 'Cargando…' : 'Sin datos para graficar', W / 2, H / 2); S.chGeom = null; return; }
-  var c = an.c, n = an.n, F = st.forming, total = n + (F ? 1 : 0), ch = S.ch;
-  if (!ch.span) ch.span = clamp(Math.round((W - 68) / 4), 40, 160);
-  ch.span = clamp(Math.round(ch.span), 20, Math.max(20, Math.min(400, total)));
+  var C = colors(), tf = S.set.tf, an = S.an[tf], st = S.data[tf] || {}, lay = S.set.layers || {};
+  var fsc = clampNum(S.set.fontScale, 0.85, 1.5, 1.0), fs = Math.round(11.5 * fsc), fsS = Math.round(10.5 * fsc), SANS = C.sans || 'sans-serif';
+  var FONT = fs + 'px ' + SANS, FONTS = fsS + 'px ' + SANS, FONTB = '700 ' + fsS + 'px ' + SANS, FONTT = '600 ' + fsS + 'px ' + SANS;
+  ctx.font = FONT; ctx.textBaseline = 'middle';
+  var nowBtn = $('#cvNow');
+  if (!an) {
+    ctx.fillStyle = C.tx2; ctx.textAlign = 'center'; ctx.fillText(st && st.loading ? 'Cargando…' : 'Sin datos para graficar', W / 2, H / 2);
+    S.chGeom = null; if (nowBtn) nowBtn.hidden = true; return;
+  }
+  var c = an.c, n = an.n, F = st.forming, total = n + (F ? 1 : 0), ch = S.ch, nowS = D.now();
+  // la vela abierta se dibuja con el precio en vivo (cierre, máximo y mínimo); volumen y compras llegan por REST cada 15 s
+  var live = livePx(), Fv = null;
+  if (F) Fv = live > 0 && nowS >= F.t && nowS <= F.T + 1500 ? { t: F.t, T: F.T, o: F.o, h: Math.max(F.h, live), l: Math.min(F.l, live), c: live, v: F.v, tb: F.tb } : F;
+  if (!(live > 0)) live = Fv ? Fv.c : c[n - 1].c;
+  var K = function (i) { return i < n ? c[i] : Fv; };
+  if (!ch.span) ch.span = clamp(Math.round((W - 70) / 6.5), 30, 120);
+  ch.span = clamp(Math.round(ch.span), 12, Math.max(12, Math.min(400, total)));
   ch.off = clamp(Math.round(ch.off), 0, Math.max(0, total - ch.span));
-  var end = total - ch.off, start = Math.max(0, end - ch.span), span = end - start;
-  var K = function (i) { return i < n ? c[i] : F; };
-  var axisW = Math.round(66 * Math.max(1, S.set.fontScale * 0.94)), x0 = 4, x1 = W - axisW, plotW = x1 - x0, padT = 44, timeH = Math.round(18 * Math.max(1, S.set.fontScale * 0.9)), gap = 10;
-  var avail = H - padT - timeH - 2 * gap, hP = Math.round(avail * 0.60), hV = Math.round(avail * 0.17), hF = avail - hP - hV;
-  var yP0 = padT, yV0 = yP0 + hP + gap, yF0 = yV0 + hV + gap;
+  var end = total - ch.off, start = Math.max(0, end - ch.span), span = end - start, i;
+  if (nowBtn) nowBtn.hidden = !(ch.off > 0);
+  // ── qué se dibuja (cálculos antes de fijar la escala)
   var fut = 0, fcDraw = null;
   if (lay.fc && ch.off === 0) {
     try { fcDraw = currentForecast(); } catch (eFc) { fcDraw = null; }
-    if (fcDraw && fcDraw.path && fcDraw.path.length > 12) fut = Math.max(8, Math.min(18, Math.round(span * 0.26)));
+    if (fcDraw && fcDraw.path && fcDraw.path.length > 12) fut = Math.max(6, Math.min(14, Math.round(span * 0.22)));
   }
-  var slots = span + fut;
-  var cw = plotW / slots, bw = Math.max(1, Math.min(13, cw * 0.68));
-  var xOf = function (i) { return x0 + (i - start + 0.5) * cw; };
-  S.chGeom = { start: start, end: end, x0: x0, cw: cw, n: n, total: total, x1: x1 };
-  var lo = Infinity, hi = -Infinity, i;
-  for (i = start; i < end; i++) { var k = K(i); if (k.l < lo) lo = k.l; if (k.h > hi) hi = k.h; }
-  if (fut && fcDraw) {
-    var cap = fcDraw.atr > 0 ? fcDraw.atr * 5 : fcDraw.px * 0.035;
-    var ph = fcDraw.path[Math.min(fut, fcDraw.path.length - 1)];
-    if (ph) {
-      var hiC = Math.min(ph.hi80, fcDraw.px + cap), loC = Math.max(ph.lo80, fcDraw.px - cap);
-      if (hiC > hi) hi = hiC;
-      if (loC < lo) lo = loC;
-    }
-  }
+  var lastT = c[n - 1].t, pxKey = Math.round(Math.log(live) / 0.0008);   // escalones de 0,08 % del precio
+  var srData = lay.sr && !S.demo && typeof computeStructuralSR === 'function' ? chCached('sr|' + S.sym + '|' + tf + '|' + lastT + '|' + n + '|' + pxKey, function () { return computeStructuralSR(an, live); }) : null;
+  var srShow = srData ? srData.resistances.slice(0, 2).concat(srData.supports.slice(0, 2)) : [];
+  var hm = lay.liq && !S.demo && typeof computeLiquidationHeatmap === 'function' ? chCached('hm|' + S.sym + '|' + tf + '|' + lastT + '|' + pxKey + '|' + Math.round(((S.micro && S.micro.oiUsd) || 0) / 1e6), function () { return computeLiquidationHeatmap(an, S.micro && S.micro.oiUsd, S.micro && S.micro.funding, live); }) : null;
+  var selI = selIndex(an, st), pfI = selI >= 0 && selI < n ? selI : n, pf = (lay.levels || lay.prof) ? V.profileAt(c, pfI, 60, 32) : null;
+  var pl = lay.plan && !S.demo && typeof planFor === 'function' ? planFor(tf) : null;
+  if (pl && (pl.none || pl.sellSpot || !isNum(pl.ref) || !isNum(pl.sl) || !isNum(pl.tp))) pl = null;
+  // ── escala de precios: velas visibles y lo que se elige mostrar, sin que un nivel lejano aplaste las velas
+  var lo = Infinity, hi = -Infinity;
+  for (i = start; i < end; i++) { var k0 = K(i); if (k0.l < lo) lo = k0.l; if (k0.h > hi) hi = k0.h; }
+  if (ch.off === 0) { if (live > hi) hi = live; if (live < lo) lo = live; }
   var r0 = hi - lo || hi * 0.01 || 1, lo2 = lo, hi2 = hi;
-  function inc(v) { if (isNum(v) && v > lo - 0.25 * r0 && v < hi + 0.25 * r0) { if (v < lo2) lo2 = v; if (v > hi2) hi2 = v; } }
+  function inc(v) { if (isNum(v) && v > lo - 0.35 * r0 && v < hi + 0.35 * r0) { if (v < lo2) lo2 = v; if (v > hi2) hi2 = v; } }
+  if (fut && fcDraw) {
+    var phc = fcDraw.path[Math.min(fut, fcDraw.path.length - 1)], cap = fcDraw.atr > 0 ? fcDraw.atr * 4 : fcDraw.px * 0.03;
+    if (phc) { inc(Math.min(phc.hi80, fcDraw.px + cap)); inc(Math.max(phc.lo80, fcDraw.px - cap)); }
+  }
   for (i = start; i < Math.min(end, n); i++) {
     if (lay.vwap && an.vw.cnt[i] > 1) { inc(an.vw.u1[i]); inc(an.vw.d1[i]); }
-    if (lay.emas) { inc(an.e9[i]); inc(an.e21[i]); }
+    if (lay.emas) { inc(an.e21[i]); inc(an.e50[i]); }
   }
-  var selI = selIndex(an, st), pfI = selI >= 0 && selI < n ? selI : n, pf = (lay.levels || lay.prof) ? V.profileAt(c, pfI, 60, 32) : null;
   if (pf && lay.levels) { inc(pf.vah); inc(pf.val); inc(pf.poc); }
-  var pad = (hi2 - lo2) * 0.05 || r0 * 0.05; lo2 -= pad; hi2 += pad;
+  srShow.forEach(function (z) { inc(z.px); });
+  if (pl) { inc(pl.sl); inc(pl.tp); }
+  var pad = (hi2 - lo2) * 0.06 || r0 * 0.06; lo2 -= pad; hi2 += pad;
+  // ── geometría: el eje derecho se mide con la etiqueta más ancha que puede aparecer
+  ctx.font = FONTT;
+  var axisW = clamp(Math.ceil(Math.max(ctx.measureText('VWAP ' + fpxAx(Math.max(Math.abs(hi2), Math.abs(lo2)))).width, ctx.measureText('Liq↓ 999,9M').width)) + 14, 60, 112);
+  var stripW = hm && hm.grid && hm.grid.length ? 9 : 0, x0 = 2, xA = W - axisW, x1 = xA - stripW, plotW = x1 - x0;
+  var showCvd = !!lay.cvd, timeH = Math.round(18 * Math.max(1, fsc * 0.9)), gap = 8, padT = 6;
+  var avail = H - padT - timeH - (showCvd ? 2 : 1) * gap;
+  var hP = Math.round(avail * (showCvd ? 0.66 : 0.80)), hV = Math.round(avail * (showCvd ? 0.15 : 0.20)), hF = showCvd ? avail - hP - hV : 0;
+  var yP0 = padT, yV0 = yP0 + hP + gap, yF0 = yV0 + hV + gap;
+  var slots = span + fut, cw = plotW / slots, bw = Math.max(1.5, Math.min(14, cw * 0.70));
+  var xOf = function (j) { return x0 + (j - start + 0.5) * cw; };
   var yOf = function (p) { return yP0 + (hi2 - p) / (hi2 - lo2) * hP; };
-  ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.fillStyle = C.tx3; ctx.textAlign = 'left';
-  var stp = niceStep(hi2 - lo2, 5), p0 = Math.ceil(lo2 / stp) * stp;
-  for (var pv = p0; pv <= hi2; pv += stp) { var yy = Math.round(yOf(pv)) + 0.5; ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke(); ctx.fillText(fpx(pv), x1 + 6, yy); }
-  [yV0, yF0].forEach(function (y) { ctx.beginPath(); ctx.moveTo(x0, y - gap / 2 + 0.5); ctx.lineTo(W, y - gap / 2 + 0.5); ctx.stroke(); });
-  if (selI >= start && selI < end) { ctx.fillStyle = C.accs; ctx.globalAlpha = 0.14; ctx.fillRect(xOf(selI) - cw / 2, yP0, cw, yF0 + hF - yP0); ctx.globalAlpha = 1; }
+  var pOfY = function (y) { return hi2 - (y - yP0) / hP * (hi2 - lo2); };
+  S.chGeom = { start: start, end: end, x0: x0, cw: cw, n: n, total: total, x1: x1, xA: xA, yP0: yP0, hP: hP, lo2: lo2, hi2: hi2, H: H };
+  var tags = [];
+  function tag(y, text, col, prio, sub) { if (y >= yP0 - 1 && y <= yP0 + hP + 1) tags.push({ y: y, text: text, col: col, prio: prio, sub: sub || '' }); }
+  // ── grilla y precios del eje
+  ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.fillStyle = C.tx3; ctx.textAlign = 'left'; ctx.font = FONTS;
+  var stp = niceStep(hi2 - lo2, Math.max(3, Math.round(hP / 70))), p0 = Math.ceil(lo2 / stp) * stp;
+  for (var pv = p0; pv <= hi2; pv += stp) { var yy = Math.round(yOf(pv)) + 0.5; ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke(); ctx.globalAlpha = 1; ctx.fillText(fpxAx(pv), xA + 6, yy); }
+  ctx.strokeStyle = C.line; [yV0, showCvd ? yF0 : null].forEach(function (y) { if (y == null) return; ctx.beginPath(); ctx.moveTo(x0, y - gap / 2 + 0.5); ctx.lineTo(W, y - gap / 2 + 0.5); ctx.stroke(); });
+  ctx.beginPath(); ctx.moveTo(xA + 0.5, yP0); ctx.lineTo(xA + 0.5, yP0 + hP); ctx.stroke();
+  if (selI >= start && selI < end) { ctx.fillStyle = C.accs; ctx.globalAlpha = 0.12; ctx.fillRect(xOf(selI) - cw / 2, yP0, cw, (showCvd ? yF0 + hF : yV0 + hV) - yP0); ctx.globalAlpha = 1; }
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, yP0, plotW, hP); ctx.clip();
+  // ── perfil de volumen: a la izquierda, donde están las velas viejas (antes tapaba las últimas)
   if (pf && lay.prof) {
-    var mb = Math.max.apply(null, pf.bins), wMax = plotW * 0.26;
+    var mb = Math.max.apply(null, pf.bins), wMax = plotW * 0.24;
     for (var b = 0; b < pf.bins.length; b++) {
-      var pl = pf.lo + b * pf.step, ph2 = pl + pf.step, ya = yOf(ph2), yb = yOf(pl); if (yb < yP0 || ya > yP0 + hP) continue;
-      var w = mb > 0 ? pf.bins[b] / mb * wMax : 0, inVA = b >= pf.x && b <= pf.y;
-      ctx.fillStyle = b === pf.pocIdx ? C.poc : C.accs; ctx.globalAlpha = b === pf.pocIdx ? 0.55 : inVA ? 0.30 : 0.14;
-      ctx.fillRect(x1 - w, Math.max(yP0, ya) + 0.5, w, Math.max(1, Math.min(yP0 + hP, yb) - Math.max(yP0, ya) - 1));
+      var plB = pf.lo + b * pf.step, ya = yOf(plB + pf.step), yb = yOf(plB); if (yb < yP0 || ya > yP0 + hP) continue;
+      var wB = mb > 0 ? pf.bins[b] / mb * wMax : 0, inVA = b >= pf.x && b <= pf.y;
+      ctx.fillStyle = b === pf.pocIdx ? C.poc : C.accs; ctx.globalAlpha = b === pf.pocIdx ? 0.5 : inVA ? 0.26 : 0.12;
+      ctx.fillRect(x0, ya + 0.5, wB, Math.max(1, yb - ya - 1));
     }
     ctx.globalAlpha = 1;
   }
+  // ── liquidaciones estimadas: una franja angosta junto al eje y los dos bolsones más grandes (antes pintaba todo el fondo)
+  if (stripW) {
+    ctx.restore(); ctx.save();   // la franja va fuera del recorte de las velas
+    hm.grid.forEach(function (cell) {
+      var yT = yOf(cell.px + hm.stepPx * 0.5), yB = yOf(cell.px - hm.stepPx * 0.5);
+      if (yB < yP0 || yT > yP0 + hP) return;
+      ctx.fillStyle = typeof viridisColor === 'function' ? viridisColor(cell.intensity) : 'rgba(250,204,21,0.35)';
+      ctx.globalAlpha = 0.25 + 0.75 * Math.min(1, cell.intensity || 0);
+      ctx.fillRect(x1 + 1, Math.max(yP0, Math.min(yT, yB)), stripW - 1, Math.max(1, Math.min(yP0 + hP, Math.max(yT, yB)) - Math.max(yP0, Math.min(yT, yB))));
+    });
+    ctx.globalAlpha = 1;
+    ctx.restore(); ctx.save(); ctx.beginPath(); ctx.rect(x0, yP0, plotW, hP); ctx.clip();
+    [[hm.topShorts && hm.topShorts[0], '#fde047', 'Liq↑ '], [hm.topLongs && hm.topLongs[0], '#34d399', 'Liq↓ ']].forEach(function (q) {
+      if (!q[0]) return; var yq = Math.round(yOf(q[0].px)) + 0.5;
+      if (yq < yP0 || yq > yP0 + hP) return;
+      ctx.strokeStyle = q[1]; ctx.globalAlpha = 0.7; ctx.lineWidth = 1; ctx.setLineDash([1, 3]);
+      ctx.beginPath(); ctx.moveTo(x0, yq); ctx.lineTo(x1, yq); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      tag(yq, q[2] + chMoney(q[0].usd), q[1], 2);
+    });
+  }
+  // ── soportes y resistencias: solo los dos más cercanos de cada lado
+  srShow.forEach(function (z) {
+    var isRes = z.px >= live, yMid = yOf(z.px), yHi = yOf(z.bandHi), yLo = yOf(z.bandLo);
+    if (yLo < yP0 || yHi > yP0 + hP) return;
+    ctx.fillStyle = isRes ? 'rgba(239,68,68,0.10)' : 'rgba(16,185,129,0.10)';
+    ctx.fillRect(x0, Math.min(yHi, yLo), plotW, Math.max(2, Math.abs(yLo - yHi)));
+    ctx.strokeStyle = isRes ? 'rgba(248,113,113,0.8)' : 'rgba(52,211,153,0.8)'; ctx.lineWidth = z.touches >= 3 ? 1.4 : 1; ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(x0, Math.round(yMid) + 0.5); ctx.lineTo(x1, Math.round(yMid) + 0.5); ctx.stroke(); ctx.setLineDash([]);
+    tag(yMid, z.code + ' ' + fpxAx(z.px), isRes ? '#f87171' : '#34d399', 3);
+  });
   function line(arr, color, width, dash, from, to, breakAt) {
-    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []); ctx.beginPath(); var on = false;
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []); ctx.beginPath(); var on = false, lx = NaN, ly = NaN;
     for (var j = from; j < to; j++) {
       var v = arr[j]; if (!isNum(v) || (breakAt && breakAt[j] === 1)) { on = false; if (!isNum(v)) continue; }
-      var X = xOf(j), Y = yOf(v); if (Y < yP0 - 2 || Y > yP0 + hP + 2) { on = false; continue; }
+      var X = xOf(j), Y = yOf(v);
       if (!on) { ctx.moveTo(X, Y); on = true; } else ctx.lineTo(X, Y);
+      lx = X; ly = Y;
     }
     ctx.stroke(); ctx.setLineDash([]);
+    return { x: lx, y: ly };
   }
   var cEnd = Math.min(end, n);
   if (lay.vwap) {
-    line(an.vw.u2, C.vwap, 1, [2, 3], start, cEnd, an.vw.cnt); line(an.vw.d2, C.vwap, 1, [2, 3], start, cEnd, an.vw.cnt);
-    line(an.vw.u1, C.vwap, 1, [5, 4], start, cEnd, an.vw.cnt); line(an.vw.d1, C.vwap, 1, [5, 4], start, cEnd, an.vw.cnt);
-    line(an.vw.v, C.vwap, 1.6, null, start, cEnd, an.vw.cnt);
+    ctx.globalAlpha = 0.55; line(an.vw.u1, C.vwap, 1, [5, 4], start, cEnd, an.vw.cnt); line(an.vw.d1, C.vwap, 1, [5, 4], start, cEnd, an.vw.cnt); ctx.globalAlpha = 1;
+    var vwE = line(an.vw.v, C.vwap, 1.6, null, start, cEnd, an.vw.cnt);
+    if (isNum(vwE.y)) tag(vwE.y, 'VWAP ' + fpxAx(an.vw.v[cEnd - 1]), C.vwap, 1);
   }
-  if (lay.emas) { line(an.e200, C.ema200, 1.4, null, start, cEnd); line(an.e50, C.ema50, 1.4, null, start, cEnd); line(an.e21, C.ema21, 1.6, null, start, cEnd); line(an.e9, C.ema9, 1.6, null, start, cEnd); }
+  var emaEnds = [];
+  if (lay.emas) {
+    [[an.e200, C.ema200, '200'], [an.e50, C.ema50, '50'], [an.e21, C.ema21, '21']].forEach(function (E) {
+      var e = line(E[0], E[1], E[2] === '21' ? 1.8 : 1.5, null, start, cEnd);
+      if (isNum(e.y) && e.y >= yP0 && e.y <= yP0 + hP) emaEnds.push({ x: e.x, y: e.y, t: E[2], col: E[1] });
+    });
+  }
+  if (pl) {
+    var yE = clamp(yOf(pl.ref), yP0, yP0 + hP), ySl = clamp(yOf(pl.sl), yP0, yP0 + hP), yTp = clamp(yOf(pl.tp), yP0, yP0 + hP);
+    ctx.globalAlpha = 0.08; ctx.fillStyle = C.bear; ctx.fillRect(x0, Math.min(yE, ySl), plotW, Math.abs(ySl - yE));
+    ctx.fillStyle = C.bull; ctx.fillRect(x0, Math.min(yE, yTp), plotW, Math.abs(yTp - yE)); ctx.globalAlpha = 1;
+    [[pl.ref, C.acc, [4, 3], 'ENT ' + fpxAx(pl.ref)], [pl.sl, C.bear2, [5, 3], 'SL ' + fpxAx(pl.sl)], [pl.tp, C.bull2, [5, 3], 'OBJ ' + fpxAx(pl.tp)]].forEach(function (L2) {
+      var Yp = Math.round(yOf(L2[0])) + 0.5; if (Yp < yP0 || Yp > yP0 + hP) return;
+      ctx.strokeStyle = L2[1]; ctx.lineWidth = 1.2; ctx.setLineDash(L2[2]); ctx.beginPath(); ctx.moveTo(x0, Yp); ctx.lineTo(x1, Yp); ctx.stroke(); ctx.setLineDash([]);
+      tag(Yp, L2[3], L2[1], 4);
+    });
+  }
   if (fut && fcDraw) {
-    var xLast = xOf(Math.min(end, n + (F ? 1 : 0)) - 1);
-    var Xh = function (h) { return xLast + h * cw; };
+    var xLast = xOf(Math.min(end, total) - 1), Xh = function (h) { return xLast + h * cw; };
     var tone = fcDraw.untilted ? C.cyan : fcDraw.callCls === 'bear' ? C.bear : fcDraw.callCls === 'bull' ? C.bull : C.cyan;
-    ctx.save();
-    ctx.beginPath(); ctx.rect(x0, yP0, Math.max(1, x1 - x0), hP); ctx.clip();
-    function cone(hiK, loK) {
+    var cone = function (hiK, loK) {
       ctx.beginPath();
-      for (var h = 0; h <= fut; h++) {
-        var pt = fcDraw.path[h]; if (!pt) continue;
-        var X = Xh(h), Y = yOf(pt[hiK]);
-        if (!h) ctx.moveTo(X, Y); else ctx.lineTo(X, Y);
-      }
-      for (var h2 = fut; h2 >= 0; h2--) {
-        var pt2 = fcDraw.path[h2]; if (!pt2) continue;
-        ctx.lineTo(Xh(h2), yOf(pt2[loK]));
-      }
+      for (var h = 0; h <= fut; h++) { var pt = fcDraw.path[h]; if (!pt) continue; if (!h) ctx.moveTo(Xh(h), yOf(pt[hiK])); else ctx.lineTo(Xh(h), yOf(pt[hiK])); }
+      for (var h2 = fut; h2 >= 0; h2--) { var pt2 = fcDraw.path[h2]; if (!pt2) continue; ctx.lineTo(Xh(h2), yOf(pt2[loK])); }
       ctx.closePath();
-    }
-    cone('hi80', 'lo80'); ctx.fillStyle = tone; ctx.globalAlpha = 0.13; ctx.fill();
-    cone('hi50', 'lo50'); ctx.globalAlpha = 0.2; ctx.fill();
-    ctx.globalAlpha = 0.95; ctx.strokeStyle = tone; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]); ctx.beginPath();
-    for (var hh = 0; hh <= fut; hh++) {
-      var pm = fcDraw.path[hh]; if (!pm) continue;
-      var Xm = Xh(hh), Ym = yOf(pm.mid);
-      if (!hh) ctx.moveTo(Xm, Ym); else ctx.lineTo(Xm, Ym);
-    }
+    };
+    cone('hi80', 'lo80'); ctx.fillStyle = tone; ctx.globalAlpha = 0.12; ctx.fill();
+    cone('hi50', 'lo50'); ctx.globalAlpha = 0.18; ctx.fill();
+    ctx.globalAlpha = 0.9; ctx.strokeStyle = tone; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]); ctx.beginPath();
+    for (var hh = 0; hh <= fut; hh++) { var pm = fcDraw.path[hh]; if (!pm) continue; if (!hh) ctx.moveTo(Xh(hh), yOf(pm.mid)); else ctx.lineTo(Xh(hh), yOf(pm.mid)); }
     ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
-    var pend = fcDraw.untilted ? null : fcDraw.path[fut];
-    if (pend) {
-      var Ye = yOf(pend.mid);
-      if (Ye >= yP0 && Ye <= yP0 + hP) {
-        if (!window._vsaChartTags) window._vsaChartTags = [];
-        window._vsaChartTags.push({ y: Ye, text: 'P50 ' + fpx(pend.mid), col: tone, prio: 2 });
-      }
-    }
-    ctx.restore();
+    // el borde del cono a ese plazo, en el eje: dónde termina la banda del 80 %
+    var pe = fcDraw.path[fut];
+    if (pe) { tag(yOf(pe.hi80), '80%↑ ' + fpxAx(pe.hi80), tone, 1); tag(yOf(pe.lo80), '80%↓ ' + fpxAx(pe.lo80), tone, 1); }
   }
-  if (lay.liq && !S.demo && typeof computeLiquidationHeatmap === 'function') {
-    var hm = computeLiquidationHeatmap(an, S.micro && S.micro.oiUsd, S.micro && S.micro.funding, livePx());
-    if (hm && hm.grid && hm.grid.length) {
-      ctx.save();
-      // Fondo Viridis sutil + bandas de intensidad (violeta -> azul -> verde -> amarillo brillante)
-      hm.grid.forEach(function (cell) {
-        var yTop = yOf(cell.px + hm.stepPx * 0.5);
-        var yBot = yOf(cell.px - hm.stepPx * 0.5);
-        if (yBot < yP0 || yTop > yP0 + hP) return;
-        var yA = Math.max(yP0, Math.min(yTop, yBot));
-        var yB = Math.min(yP0 + hP, Math.max(yTop, yBot));
-        var hh = Math.max(1, yB - yA);
-        ctx.fillStyle = typeof viridisColor === 'function' ? viridisColor(cell.intensity) : 'rgba(250,204,21,0.25)';
-        ctx.fillRect(x0, yA, x1 - x0, hh);
-      });
-      if (hm.topShorts && hm.topShorts[0]) {
-        var yS = yOf(hm.topShorts[0].px);
-        if (yS >= yP0 && yS <= yP0 + hP) window._vsaChartTags.push({ y: yS, text: 'LIQ-S ' + fMoneyShort(hm.topShorts[0].usd), col: '#fde047', prio: 1 });
-      }
-      if (hm.topLongs && hm.topLongs[0]) {
-        var yL = yOf(hm.topLongs[0].px);
-        if (yL >= yP0 && yL <= yP0 + hP) window._vsaChartTags.push({ y: yL, text: 'LIQ-L ' + fMoneyShort(hm.topLongs[0].usd), col: '#34d399', prio: 1 });
-      }
-      ctx.restore();
-    }
-  }
-  if (lay.sr && !S.demo && typeof computeStructuralSR === 'function') {
-    var srData = computeStructuralSR(an, livePx());
-    if (srData) {
-      ctx.save();
-      var drawSRList = function (arr, isRes) {
-        arr.forEach(function (z) {
-          var yMid = yOf(z.px), yHi = yOf(z.bandHi), yLo = yOf(z.bandLo);
-          if (yLo < yP0 || yHi > yP0 + hP) return;
-          var yTop = Math.max(yP0, Math.min(yHi, yLo)), yBot = Math.min(yP0 + hP, Math.max(yHi, yLo));
-          ctx.fillStyle = isRes ? 'rgba(239,68,68,0.11)' : 'rgba(16,185,129,0.11)';
-          ctx.fillRect(x0, yTop, x1 - x0, Math.max(2, yBot - yTop));
-          if (yMid >= yP0 && yMid <= yP0 + hP) {
-            ctx.strokeStyle = isRes ? 'rgba(248,113,113,0.75)' : 'rgba(52,211,153,0.75)';
-            ctx.lineWidth = z.touches >= 3 ? 1.4 : 1;
-            ctx.setLineDash(z.touches >= 3 ? [6, 3] : [3, 4]);
-            ctx.beginPath(); ctx.moveTo(x0, Math.round(yMid) + 0.5); ctx.lineTo(x1, Math.round(yMid) + 0.5); ctx.stroke();
-            ctx.setLineDash([]);
-            window._vsaChartTags.push({ y: yMid, text: z.code + ' (' + z.touches + 't)', col: isRes ? '#f87171' : '#34d399', prio: 1 });
-          }
-        });
-      };
-      drawSRList(srData.resistances, true);
-      drawSRList(srData.supports, false);
-      ctx.restore();
-    }
-  }
+  // ── velas
   for (i = start; i < end; i++) {
-    var q = K(i), up = q.c >= q.o, X = xOf(i), col = up ? C.bull : C.bear;
-    ctx.globalAlpha = i >= n ? 0.5 : 1; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1;
+    var q = K(i), up = q.c >= q.o, X = xOf(i), col = up ? C.bull : C.bear, isF = i >= n;
+    ctx.globalAlpha = isF ? 0.75 : 1; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(Math.round(X) + 0.5, yOf(q.h)); ctx.lineTo(Math.round(X) + 0.5, yOf(q.l)); ctx.stroke();
-    var yo = yOf(q.o), yc = yOf(q.c), top = Math.min(yo, yc), hh = Math.max(1, Math.abs(yc - yo));
-    if (i >= n) { ctx.setLineDash([3, 2]); ctx.strokeRect(X - bw / 2, top, bw, hh); ctx.setLineDash([]); } else ctx.fillRect(X - bw / 2, top, bw, hh);
+    var yo = yOf(q.o), yc = yOf(q.c), top = Math.min(yo, yc), hh2 = Math.max(1, Math.abs(yc - yo));
+    if (isF) { ctx.fillStyle = up ? 'rgba(16,185,129,0.25)' : 'rgba(239,68,68,0.25)'; ctx.fillRect(X - bw / 2, top, bw, hh2); ctx.setLineDash([3, 2]); ctx.strokeRect(X - bw / 2, top, bw, hh2); ctx.setLineDash([]); }
+    else ctx.fillRect(X - bw / 2, top, bw, hh2);
   }
   ctx.globalAlpha = 1;
-  if (pf && lay.levels) {
-    [[pf.poc, C.poc, [], 'POC'], [pf.vah, C.bear2, [6, 4], 'VAH'], [pf.val, C.bull2, [6, 4], 'VAL']].forEach(function (L) {
-      var Y = Math.round(yOf(L[0])) + 0.5; if (Y < yP0 || Y > yP0 + hP) return;
-      ctx.strokeStyle = L[1]; ctx.lineWidth = 1; ctx.setLineDash(L[2]); ctx.beginPath(); ctx.moveTo(x0, Y); ctx.lineTo(x1, Y); ctx.stroke(); ctx.setLineDash([]);
-      window._vsaChartTags.push({ y: Y, text: L[3], col: L[1], prio: 1 });
+  // números de las medias en la punta de cada línea, para saber cuál es cuál sin leyenda
+  if (emaEnds.length) {
+    ctx.font = FONTB; ctx.textAlign = 'right';
+    emaEnds.sort(function (a, b) { return a.y - b.y; });
+    for (var ei = 1; ei < emaEnds.length; ei++) if (emaEnds[ei].y - emaEnds[ei - 1].y < 12) emaEnds[ei].y = emaEnds[ei - 1].y + 12;
+    emaEnds.forEach(function (e) {
+      var tx = Math.min(x1 - 3, e.x + cw * 0.5 + 22), ty = clamp(e.y, yP0 + 7, yP0 + hP - 7), tw = ctx.measureText(e.t).width + 6;
+      ctx.fillStyle = 'rgba(11,17,32,0.78)'; ctx.fillRect(tx - tw, ty - 7, tw, 14);
+      ctx.fillStyle = e.col; ctx.fillText(e.t, tx - 3, ty);
     });
+    ctx.textAlign = 'left';
   }
   if (lay.sig) {
     var evT = S.demo ? null : S.ev[tf];
@@ -11501,95 +11676,144 @@ function drawChart() {
       if (!picked || picked.rule.id === 40) continue;
       var rr = picked.rule, filled = picked.label === 'respaldo', isProm = picked.label === 'prometedora';
       if (!filled && !isProm && Math.abs(rr.pts) < 1.75 && rr.id !== 39) continue;
-      var X2 = xOf(i), s2 = Math.max(3.5, Math.min(6, cw * 0.45));
-      ctx.lineWidth = 1.4;
-      if (rr.bias > 0) { var Yb = yOf(c[i].l) + 6; ctx.strokeStyle = C.bull; ctx.fillStyle = C.bull; ctx.beginPath(); ctx.moveTo(X2, Yb); ctx.lineTo(X2 - s2, Yb + s2 * 1.6); ctx.lineTo(X2 + s2, Yb + s2 * 1.6); ctx.closePath(); filled ? ctx.fill() : ctx.stroke(); }
-      else if (rr.bias < 0) { var Ya = yOf(c[i].h) - 6; ctx.strokeStyle = C.bear; ctx.fillStyle = C.bear; ctx.beginPath(); ctx.moveTo(X2, Ya); ctx.lineTo(X2 - s2, Ya - s2 * 1.6); ctx.lineTo(X2 + s2, Ya - s2 * 1.6); ctx.closePath(); filled ? ctx.fill() : ctx.stroke(); }
-      else { var Yd = yOf(c[i].h) - 8; ctx.fillStyle = C.warn; ctx.beginPath(); ctx.moveTo(X2, Yd - 3); ctx.lineTo(X2 + 3, Yd); ctx.lineTo(X2, Yd + 3); ctx.lineTo(X2 - 3, Yd); ctx.closePath(); ctx.fill(); }
+      var X2 = xOf(i), s2 = Math.max(4, Math.min(7, cw * 0.5));
+      ctx.lineWidth = 1.5;
+      if (rr.bias > 0) { var Yb = yOf(c[i].l) + 5; ctx.strokeStyle = C.bull; ctx.fillStyle = C.bull; ctx.beginPath(); ctx.moveTo(X2, Yb); ctx.lineTo(X2 - s2, Yb + s2 * 1.6); ctx.lineTo(X2 + s2, Yb + s2 * 1.6); ctx.closePath(); if (filled) ctx.fill(); else ctx.stroke(); }
+      else if (rr.bias < 0) { var Ya = yOf(c[i].h) - 5; ctx.strokeStyle = C.bear; ctx.fillStyle = C.bear; ctx.beginPath(); ctx.moveTo(X2, Ya); ctx.lineTo(X2 - s2, Ya - s2 * 1.6); ctx.lineTo(X2 + s2, Ya - s2 * 1.6); ctx.closePath(); if (filled) ctx.fill(); else ctx.stroke(); }
     }
   }
-  if (lay.plan && !S.demo) {
-    var pl = planFor(tf);
-    if (pl && !pl.none && !pl.sellSpot && isNum(pl.ref) && isNum(pl.sl) && isNum(pl.tp)) {
-      var yE = clamp(yOf(pl.ref), yP0, yP0 + hP), yS = clamp(yOf(pl.sl), yP0, yP0 + hP), yT = clamp(yOf(pl.tp), yP0, yP0 + hP);
-      ctx.globalAlpha = 0.09;
-      ctx.fillStyle = C.bear; ctx.fillRect(x0, Math.min(yE, yS), x1 - x0, Math.abs(yS - yE));
-      ctx.fillStyle = C.bull; ctx.fillRect(x0, Math.min(yE, yT), x1 - x0, Math.abs(yT - yE));
-      ctx.globalAlpha = 1;
-      [[pl.ref, C.acc, [4, 3], 'ENT ' + fpx(pl.ref)], [pl.sl, C.bear2, [5, 3], 'SL ' + fpx(pl.sl)], [pl.tp1, C.cyan, [2, 3], '1R/BE'], [pl.tp, C.bull2, [5, 3], 'OBJ ' + fpx(pl.tp)]].forEach(function (L2) {
-        var Yp = Math.round(yOf(L2[0])) + 0.5; if (Yp < yP0 || Yp > yP0 + hP) return;
-        ctx.strokeStyle = L2[1]; ctx.lineWidth = 1.2; ctx.setLineDash(L2[2]); ctx.beginPath(); ctx.moveTo(x0, Yp); ctx.lineTo(x1, Yp); ctx.stroke(); ctx.setLineDash([]);
-        window._vsaChartTags.push({ y: Yp, text: L2[3], col: L2[1], prio: 3 });
-      });
-    }
-  }
-  // v15.4 Anti-collision right-edge pill stack (evita solapamientos entre Plan, Perfil y P50)
-  if (window._vsaChartTags && window._vsaChartTags.length) {
-    var tags = window._vsaChartTags.slice().sort(function (a, b) { return a.y - b.y; });
-    var minGap = 15, topLim = yP0 + 9, botLim = yP0 + hP - 9;
-    for (var ti = 0; ti < tags.length; ti++) tags[ti].dy = clamp(tags[ti].y, topLim, botLim);
-    for (var pass = 0; pass < 4; pass++) {
-      for (ti = 1; ti < tags.length; ti++) {
-        if (tags[ti].dy - tags[ti - 1].dy < minGap) {
-          var mid = (tags[ti].dy + tags[ti - 1].dy) / 2;
-          tags[ti - 1].dy = Math.max(topLim, mid - minGap / 2);
-          tags[ti].dy = Math.min(botLim, tags[ti - 1].dy + minGap);
-        }
-      }
-      for (ti = tags.length - 2; ti >= 0; ti--) {
-        if (tags[ti + 1].dy - tags[ti].dy < minGap) {
-          tags[ti].dy = Math.max(topLim, tags[ti + 1].dy - minGap);
-        }
-      }
-    }
-    ctx.save();
-    ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.textBaseline = 'middle';
-    tags.forEach(function (tg) {
-      var tw = Math.ceil(ctx.measureText(tg.text).width) + 10;
-      var rx = x1 - tw - 4, ry = Math.round(tg.dy) - 7;
-      if (Math.abs(tg.dy - tg.y) > 2) {
-        ctx.strokeStyle = tg.col; ctx.globalAlpha = 0.45; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(x1 - 2, tg.y); ctx.lineTo(x1 - 4, tg.dy); ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
-      ctx.fillStyle = 'rgba(11,17,32,0.88)';
-      ctx.strokeStyle = tg.col; ctx.lineWidth = 1;
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(rx, ry, tw, 14, 4); else ctx.rect(rx, ry, tw, 14);
-      ctx.fill(); ctx.stroke();
-      ctx.fillStyle = tg.col; ctx.textAlign = 'left';
-      ctx.fillText(tg.text, rx + 5, ry + 7.5);
+  if (pf && lay.levels) {
+    [[pf.poc, C.poc, [], 'POC'], [pf.vah, C.bear2, [6, 4], 'VAH'], [pf.val, C.bull2, [6, 4], 'VAL']].forEach(function (L) {
+      var Y = Math.round(yOf(L[0])) + 0.5; if (Y < yP0 || Y > yP0 + hP) return;
+      ctx.strokeStyle = L[1]; ctx.lineWidth = 1.1; ctx.setLineDash(L[2]); ctx.beginPath(); ctx.moveTo(x0, Y); ctx.lineTo(x1, Y); ctx.stroke(); ctx.setLineDash([]);
+      tag(Y, L[3] + ' ' + fpxAx(L[0]), L[1], 2);
     });
-    ctx.restore();
   }
-  var lastK = K(end - 1), Yl = yOf(lastK.c);
-  if (Yl >= yP0 && Yl <= yP0 + hP) { ctx.fillStyle = lastK.c >= lastK.o ? C.bull : C.bear; ctx.fillRect(x1 + 1, Yl - 8, axisW - 2, 16); ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(fpx(lastK.c), x1 + 5, Yl); }
+  // ── precio en vivo: línea punteada y etiqueta con lo que falta para el cierre
+  var yLive = yOf(live), liveUp = Fv ? live >= Fv.o : true, liveCol = liveUp ? C.bull : C.bear;
+  if (ch.off === 0 && yLive >= yP0 && yLive <= yP0 + hP) {
+    ctx.strokeStyle = liveCol; ctx.globalAlpha = 0.85; ctx.lineWidth = 1; ctx.setLineDash([2, 2]);
+    ctx.beginPath(); ctx.moveTo(x0, Math.round(yLive) + 0.5); ctx.lineTo(x1, Math.round(yLive) + 0.5); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+  // la etiqueta del precio va siempre: si el precio quedó fuera de la vista (desplazada o con zoom), en el borde con una flecha
+  var liveTag = { y: clamp(yLive, yP0 + 9, yP0 + hP - 9), yReal: yLive, text: fpxAx(live) + (yLive < yP0 ? ' ↑' : yLive > yP0 + hP ? ' ↓' : ''), col: liveCol, prio: 9, live: true,
+    sub: Fv ? chLeftTxt(Fv.T + 1 - nowS) : '' };
+  // ── etiquetas del eje sin taparse: primero el precio y después por prioridad; cada una va al hueco libre más cercano a su nivel
+  // (con una rayita que la une a su línea) y, si no hay hueco a menos de 70 px, no se muestra. Antes se acomodaban por orden de altura
+  // y se descartaban las de abajo aunque fueran las más importantes (S1 y S2 desaparecían con «Todo»).
+  var topLim = yP0 + 2, botLim = yP0 + hP - 2, kept = [];
+  liveTag.h = liveTag.sub ? 26 : 15;
+  tags.forEach(function (t) { t.h = 15; });
+  tags.sort(function (a, b) { return b.prio - a.prio || Math.abs(a.y - yLive) - Math.abs(b.y - yLive); });
+  function fits(p, h) {
+    if (p - h / 2 < topLim || p + h / 2 > botLim) return false;
+    for (var q = 0; q < kept.length; q++) if (Math.abs(kept[q].dy - p) < (kept[q].h + h) / 2 + 1) return false;
+    return true;
+  }
+  function place(t, want, maxShift) {
+    var cand = [clamp(want, topLim + t.h / 2, botLim - t.h / 2)];
+    kept.forEach(function (o) { cand.push(o.dy - (o.h + t.h) / 2 - 1.5, o.dy + (o.h + t.h) / 2 + 1.5); });
+    cand.push(topLim + t.h / 2, botLim - t.h / 2);
+    var best = null;
+    cand.forEach(function (p) { if (fits(p, t.h) && Math.abs(p - want) <= maxShift && (best == null || Math.abs(p - want) < Math.abs(best - want))) best = p; });
+    if (best == null) return false;
+    t.dy = best; kept.push(t); return true;
+  }
+  place(liveTag, liveTag.y, 1e9);
+  tags.forEach(function (t) { place(t, t.y, 70); });
+  kept.sort(function (a, b) { return a.dy - b.dy; });
+  ctx.font = FONTT; ctx.textBaseline = 'middle';
+  kept.forEach(function (tg) {
+    var tw = W - xA - 3, rx = xA + 2, ry = Math.round(tg.dy - tg.h / 2);
+    if (!tg.live && Math.abs(tg.dy - tg.y) > 2) {
+      ctx.strokeStyle = tg.col; ctx.globalAlpha = 0.5; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x1 - 6, tg.y); ctx.lineTo(xA + 2, tg.dy); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    if (tg.live) { ctx.fillStyle = tg.col; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(rx, ry, tw, tg.h, 4); else ctx.rect(rx, ry, tw, tg.h); ctx.fill(); ctx.fillStyle = '#fff'; }
+    else { ctx.fillStyle = 'rgba(11,17,32,0.92)'; ctx.strokeStyle = tg.col; ctx.lineWidth = 1; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(rx, ry, tw, tg.h, 4); else ctx.rect(rx, ry, tw, tg.h); ctx.fill(); ctx.stroke(); ctx.fillStyle = tg.col; }
+    ctx.textAlign = 'left';
+    if (tg.live && tg.sub) { ctx.font = FONTB; ctx.fillText(tg.text, rx + 5, ry + 8); ctx.font = FONTS; ctx.globalAlpha = 0.9; ctx.fillText(tg.sub, rx + 5, ry + 19); ctx.globalAlpha = 1; ctx.font = FONTT; }
+    else ctx.fillText(tg.text, rx + 5, ry + tg.h / 2 + 0.5);
+  });
+  window._vsaChartTags = kept.map(function (t) { return { y: t.yReal != null ? t.yReal : t.y, dy: t.dy, h: t.h, text: t.text, col: t.col, prio: t.prio, live: !!t.live, sub: t.sub }; });
+  // ── volumen: compras agresivas (verde) abajo y ventas agresivas (rojo) arriba
   var mv = 0; for (i = start; i < end; i++) if (K(i).v > mv) mv = K(i).v;
-  ctx.fillStyle = C.tx3; ctx.textAlign = 'left'; ctx.fillText('Volumen · compras / ventas agresivas', x0 + 2, yV0 + 6);
+  ctx.font = FONTS; ctx.fillStyle = C.tx3; ctx.textAlign = 'left'; ctx.fillText('Volumen · verde compras, rojo ventas', x0 + 2, yV0 + 6);
   for (i = start; i < end; i++) {
     var kv = K(i); if (!(mv > 0)) break;
     var hb = kv.tb / mv * (hV - 12), hs = Math.max(0, kv.v - kv.tb) / mv * (hV - 12), Xv = xOf(i) - bw / 2, base = yV0 + hV;
-    ctx.globalAlpha = i >= n ? 0.45 : 0.85;
+    ctx.globalAlpha = i >= n ? 0.5 : 0.85;
     ctx.fillStyle = C.bull; ctx.fillRect(Xv, base - hb, bw, hb);
     ctx.fillStyle = C.bear; ctx.fillRect(Xv, base - hb - hs - (hs > 2 && hb > 2 ? 1 : 0), bw, hs);
   }
   ctx.globalAlpha = 1;
-  var cv0 = start > 0 ? an.fl.cvd[Math.min(start, n) - 1] : 0, cvs = [], cmin = 0, cmax = 0;
-  for (i = start; i < end; i++) { var val = i < n ? an.fl.cvd[i] - cv0 : (an.fl.cvd[n - 1] - cv0) + (2 * F.tb - F.v); cvs.push(val); if (val < cmin) cmin = val; if (val > cmax) cmax = val; }
-  var cr = (cmax - cmin) || 1, yC = function (v) { return yF0 + 14 + (cmax - v) / cr * (hF - 18); };
-  ctx.fillStyle = C.tx3; ctx.fillText('CVD (delta acumulado desde la primera vela visible)', x0 + 2, yF0 + 6);
-  ctx.strokeStyle = C.line2; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x0, Math.round(yC(0)) + 0.5); ctx.lineTo(x1, Math.round(yC(0)) + 0.5); ctx.stroke(); ctx.setLineDash([]);
-  ctx.strokeStyle = C.cyan; ctx.lineWidth = 1.8; ctx.beginPath();
-  cvs.forEach(function (v, j) { var X3 = xOf(start + j), Y3 = yC(v); if (!j) ctx.moveTo(X3, Y3); else ctx.lineTo(X3, Y3); }); ctx.stroke();
-  ctx.fillStyle = C.tx3; ctx.textAlign = 'left'; ctx.fillText(fvol(cmax), x1 + 6, yC(cmax)); ctx.fillText(fvol(cmin), x1 + 6, yC(cmin));
-  ctx.fillStyle = C.tx3; ctx.textAlign = 'center';
-  var ticks = Math.max(2, Math.floor(plotW / 95));
-  for (var tt = 0; tt < ticks; tt++) { var ii = start + Math.round((tt + 0.5) * span / ticks); if (ii >= end) continue; ctx.fillText(ftime(K(ii).t, tf), xOf(ii), H - timeH / 2); }
-  if (selI >= start && selI < end) { ctx.strokeStyle = C.tx2; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(Math.round(xOf(selI)) + 0.5, yP0); ctx.lineTo(Math.round(xOf(selI)) + 0.5, yF0 + hF); ctx.stroke(); ctx.setLineDash([]); }
+  if (mv > 0) { ctx.fillStyle = C.tx3; ctx.fillText(fvol(mv), xA + 6, yV0 + 12); }
+  // ── CVD
+  var cvs = null;
+  if (showCvd) {
+    var cv0 = start > 0 ? an.fl.cvd[Math.min(start, n) - 1] : 0, cmin = 0, cmax = 0; cvs = [];
+    for (i = start; i < end; i++) { var val = i < n ? an.fl.cvd[i] - cv0 : (an.fl.cvd[n - 1] - cv0) + (Fv ? 2 * Fv.tb - Fv.v : 0); cvs.push(val); if (val < cmin) cmin = val; if (val > cmax) cmax = val; }
+    var cr = (cmax - cmin) || 1, yC = function (v) { return yF0 + 14 + (cmax - v) / cr * (hF - 18); };
+    ctx.fillStyle = C.tx3; ctx.fillText('CVD · compras − ventas, acumulado', x0 + 2, yF0 + 6);
+    ctx.strokeStyle = C.line2; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x0, Math.round(yC(0)) + 0.5); ctx.lineTo(x1, Math.round(yC(0)) + 0.5); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = C.cyan; ctx.lineWidth = 1.8; ctx.beginPath();
+    cvs.forEach(function (v, j) { var X3 = xOf(start + j), Y3 = yC(v); if (!j) ctx.moveTo(X3, Y3); else ctx.lineTo(X3, Y3); }); ctx.stroke();
+    ctx.fillStyle = C.tx3; ctx.textAlign = 'left'; ctx.fillText(fvol(cmax), xA + 6, yC(cmax)); ctx.fillText(fvol(cmin), xA + 6, yC(cmin));
+  }
+  // ── tiempo
+  ctx.fillStyle = C.tx3; ctx.textAlign = 'center'; ctx.font = FONTS;
+  var ticks = Math.max(2, Math.floor(plotW / 105)), lastX = -1e9;
+  for (var tt = 0; tt < ticks; tt++) {
+    var ii = start + Math.round((tt + 0.5) * span / ticks); if (ii >= end) continue;
+    var lbl = ftime(K(ii).t, tf), lw = ctx.measureText(lbl).width, xl = clamp(xOf(ii), x0 + lw / 2, x1 - lw / 2);
+    if (xl - lastX < lw + 8) continue; lastX = xl; ctx.fillText(lbl, xl, H - timeH / 2);
+  }
+  // resumen de lo dibujado, para la leyenda que explica cada capa (renderChart)
+  var cvdDir = 0, pxDir = 0;
+  if (showCvd && cvs && cvs.length > 1) { cvdDir = cvs[cvs.length - 1] - cvs[0]; pxDir = K(end - 1).c - K(start).o; }
+  var peI = fut && fcDraw ? fcDraw.path[fut] : null;
+  S.chInfo = { live: live, liveUp: liveUp, left: Fv ? Fv.T + 1 - nowS : NaN, off: ch.off, span: span, n: n,
+    emas: lay.emas ? { e21: an.e21[n - 1], e50: an.e50[n - 1], e200: an.e200[n - 1] } : null,
+    sr: srShow.map(function (z) { return { code: z.code, px: z.px, touches: z.touches, max: !!z.touchesMax, res: z.px >= live }; }),
+    pf: pf && (lay.levels || lay.prof) ? { poc: pf.poc, vah: pf.vah, val: pf.val } : null,
+    liq: hm ? { up: hm.topShorts && hm.topShorts[0], dn: hm.topLongs && hm.topLongs[0] } : null,
+    vwap: lay.vwap ? an.vw.v[n - 1] : null, fc: peI ? { h: fut, hi80: peI.hi80, lo80: peI.lo80, hi50: peI.hi50, lo50: peI.lo50 } : null, fcOn: !!lay.fc,
+    plan: pl ? { ref: pl.ref, sl: pl.sl, tp: pl.tp, side: pl.side } : null, planOn: !!lay.plan, cvd: showCvd, cvdDir: cvdDir, pxDir: pxDir, sig: !!lay.sig };
+  // ── cruz y ficha de la vela tocada
+  if (selI >= start && selI < end) {
+    var ks = K(selI), xs = Math.round(xOf(selI)) + 0.5;
+    ctx.strokeStyle = C.tx2; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(xs, yP0); ctx.lineTo(xs, showCvd ? yF0 + hF : yV0 + hV); ctx.stroke();
+    var ySel = isNum(ch.selY) && ch.selY >= yP0 && ch.selY <= yP0 + hP ? ch.selY : yOf(ks.c);
+    ctx.beginPath(); ctx.moveTo(x0, Math.round(ySel) + 0.5); ctx.lineTo(x1, Math.round(ySel) + 0.5); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = C.tx2; ctx.fillRect(xA + 1, ySel - 8, axisW - 2, 16); ctx.fillStyle = C.bg || '#0b1120'; ctx.font = FONTB; ctx.textAlign = 'left'; ctx.fillText(fpxAx(pOfY(ySel)), xA + 5, ySel + 0.5);
+    var chg = (ks.c - ks.o) / ks.o, shr = ks.v > 0 ? ks.tb / ks.v : NaN, isFs = selI >= n;
+    var l1 = ftime(ks.t, tf) + (isFs ? ' · abierta' : '') + ' · ' + fsig(chg * 100, 2) + ' %';
+    var l2 = 'A ' + fpxAx(ks.o) + '  M ' + fpxAx(ks.h) + '  m ' + fpxAx(ks.l) + '  C ' + fpxAx(ks.c);
+    var l3 = 'Vol ' + fvol(ks.v) + ' · compras ' + (isNum(shr) ? fnum(shr * 100, 0) + ' %' : '—');
+    ctx.font = FONTT;
+    var bwT = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width, ctx.measureText(l3).width) + 14, bhT = 48;
+    var bx = xs - x0 < plotW / 2 ? x1 - bwT - 4 : x0 + 4, by = yP0 + 4;
+    ctx.fillStyle = 'rgba(11,17,32,0.9)'; ctx.strokeStyle = C.line2; ctx.lineWidth = 1; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(bx, by, bwT, bhT, 6); else ctx.rect(bx, by, bwT, bhT); ctx.fill(); ctx.stroke();
+    ctx.textAlign = 'left'; ctx.fillStyle = chg >= 0 ? C.bull : C.bear; ctx.fillText(l1, bx + 7, by + 9);
+    ctx.fillStyle = C.tx; ctx.fillText(l2, bx + 7, by + 24); ctx.fillStyle = C.tx2; ctx.fillText(l3, bx + 7, by + 39);
+  }
 }
-
-// ─── pestaña 3: 52 reglas y pruebas ───
+// la vela en formación del par activo sigue al precio en vivo; el gráfico se redibuja como mucho 4 veces por segundo
+var chLiveAt = 0, chLiveT = 0;
+function liveForming(px) {
+  if (!(px > 0) || !S.data || S.demo) return;
+  var now = D.now();
+  V.TF.forEach(function (t) {
+    var st = S.data[t.id], f = st && st.forming; if (!f || now < f.t || now > f.T) return;
+    f.c = px; if (px > f.h) f.h = px; if (px < f.l) f.l = px;
+  });
+  if (!(S.tab === 'chart' || document.body.classList.contains('ws')) || document.hidden) return;
+  var dt = Date.now() - chLiveAt;
+  if (dt >= 250) { chLiveAt = Date.now(); scheduleDraw(); }
+  else if (!chLiveT) chLiveT = setTimeout(function () { chLiveT = 0; chLiveAt = Date.now(); scheduleDraw(); }, 250 - dt);
+}
 function getBt(tf) {
   var an = S.an[tf]; if (!an || S.demo) return null;
   var key = an.key + '|' + costRT().toFixed(6) + '|' + S.set.slAtr + '|' + S.set.rr + '|' + S.set.maxBars + '|' + S.set.h + '|' + allowShort() + '|' + S.set.hardRegime + '|' + S.set.be1r + '|' + S.set.trailAtr;
@@ -12619,9 +12843,16 @@ function bind() {
   });
   $('#chTfBar').addEventListener('click', function (e) { var b = e.target.closest('[data-tf]'); if (b) selectTf(b.getAttribute('data-tf')); });
   $('#chLayers').addEventListener('click', function (e) { var b = e.target.closest('[data-layer]'); if (!b) return; var k = b.getAttribute('data-layer'); S.set.layers[k] = !S.set.layers[k]; saveSettings(); render('chart'); });
-  $('#cvWrap').addEventListener('click', function (e) {
+  // v15.5.23: atajos de capas y capas sueltas plegadas
+  $('#chPresets').addEventListener('click', function (e) {
+    if (e.target.closest('#chMore')) { var ly = $('#chLayers'), mo = $('#chMore'); ly.hidden = !ly.hidden; mo.setAttribute('aria-expanded', String(!ly.hidden)); mo.textContent = ly.hidden ? 'Capas ▾' : 'Capas ▴'; return; }
+    var b = e.target.closest('[data-preset]'); if (!b || !CH_PRESETS[b.getAttribute('data-preset')]) return;
+    S.set.layers = JSON.parse(JSON.stringify(CH_PRESETS[b.getAttribute('data-preset')])); saveSettings(); render('chart');
+  });
+  $('#cvNow').addEventListener('click', function (e) { e.stopPropagation(); S.ch.off = 0; S.ch.selT = null; scheduleDraw(); });
+  $('#cvTools').addEventListener('click', function (e) {
     var b = e.target.closest('[data-z]'); if (!b) return; var z = b.getAttribute('data-z'), ch = S.ch;
-    if (z === 'in') ch.span = ch.span / 1.4; else if (z === 'out') ch.span = ch.span * 1.4; else if (z === 'left') ch.off += Math.round(ch.span * 0.3); else if (z === 'right') ch.off = Math.max(0, ch.off - Math.round(ch.span * 0.3)); else { ch.span = 0; ch.off = 0; ch.selT = null; }
+    if (z === 'in') ch.span = ch.span / 1.4; else if (z === 'out') ch.span = ch.span * 1.4; else if (z === 'left') ch.off += Math.round(ch.span * 0.3); else if (z === 'right') ch.off = Math.max(0, ch.off - Math.round(ch.span * 0.3)); else { ch.span = 0; ch.off = 0; ch.selT = null; ch.selY = null; }
     scheduleDraw();
   });
   bindCanvas();
@@ -12774,13 +13005,21 @@ function bindCanvas() {
     else if (count() === 2) { pinch = { d: dist(), span: S.ch.span }; drag = null; }
   });
   cv.addEventListener('pointermove', function (e) {
-    if (!pts[e.pointerId]) { if (e.pointerType === 'mouse') { var t = tAt(idxAt(e.clientX)); if (t !== S.ch.hoverT) { S.ch.hoverT = t; scheduleDraw(); } } return; }
+    if (!pts[e.pointerId]) { if (e.pointerType === 'mouse') { var t = tAt(idxAt(e.clientX)), ry = e.clientY - cv.getBoundingClientRect().top; if (t !== S.ch.hoverT || Math.abs((S.ch.selY || 0) - ry) > 2) { S.ch.hoverT = t; S.ch.selY = ry; scheduleDraw(); } } return; }
     pts[e.pointerId] = { x: e.clientX, y: e.clientY };
     if (pinch && count() >= 2) { S.ch.span = pinch.span * pinch.d / dist(); scheduleDraw(); return; }
     if (drag) { var dx = e.clientX - drag.x; if (Math.abs(dx) > 6) drag.moved = true; if (drag.moved && S.chGeom) { S.ch.off = drag.off + Math.round(dx / S.chGeom.cw); scheduleDraw(); } }
   });
+  var lastTap = null;
   function up(e) {
-    if (drag && !drag.moved && count() === 1 && pts[e.pointerId]) { var t = tAt(idxAt(e.clientX)); S.ch.selT = (t != null && t === S.ch.selT) ? null : t; scheduleDraw(); }
+    if (drag && !drag.moved && count() === 1 && pts[e.pointerId]) {
+      var now = Date.now(), rct = cv.getBoundingClientRect();
+      if (lastTap && now - lastTap.at < 320 && Math.abs(e.clientX - lastTap.x) < 30) { lastTap = null; S.ch.off = 0; S.ch.selT = null; S.ch.selY = null; scheduleDraw(); }
+      else {
+        lastTap = { at: now, x: e.clientX };
+        var t = tAt(idxAt(e.clientX)); S.ch.selT = (t != null && t === S.ch.selT) ? null : t; S.ch.selY = e.clientY - rct.top; scheduleDraw();
+      }
+    }
     delete pts[e.pointerId]; if (count() < 2) pinch = null; if (!count()) drag = null;
   }
   cv.addEventListener('pointerup', up);
@@ -12885,6 +13124,7 @@ function applyMini(d) {
   var prev = S.ticker && S.ticker.last;
   S.ticker = S.ticker || {};
   S.ticker.last = last; S.ticker.hi = +d.h; S.ticker.lo = +d.l; if (typeof updateStickyQuote === 'function') updateStickyQuote(last, chg); if (+d.q) S.ticker.qv = +d.q; if (isNum(chg)) S.ticker.chg = chg;
+  liveForming(last);   // v15.5.23
   paintLiveRel(last);
   var el = $('#tPx');
   if (el) {
@@ -12935,6 +13175,7 @@ function pushTape(d) {
   if (!d || d.s !== (S.sym || S.set.sym)) return;
   var px = +d.p, qty = +d.q; if (!(px > 0) || !(qty > 0)) return;
   tape.push({ px: px, qty: qty, buy: !d.m, notion: px * qty });
+  liveForming(px);   // v15.5.23: la vela abierta del gráfico sigue a cada operación
   if (tape.length > 48) tape.splice(0, tape.length - 48);
   if (!tapeRAF) tapeRAF = requestAnimationFrame(paintTape);
 }
@@ -13312,6 +13553,12 @@ function a2Anchor(L, tf, hs) {
   if (h1 && isNum(h1.b80) && isNum(live)) {
     var lo1 = L.c * Math.exp(-h1.b80), hi1 = L.c * Math.exp(h1.b80);
     if (live > hi1 || live < lo1) out1 = ' <b>La vela abierta ya salió ' + (live > hi1 ? 'por arriba' : 'por abajo') + ' de su banda del 80 %</b> (' + fpx(live > hi1 ? hi1 : lo1) + '): ya se movió más que 8 de cada 10 velas de ' + esc(V.TFMAP[tf].label) + '; falta ver dónde cierra.';
+    // v15.5.23: el 17/12 la fila de 6 velas también decía «ya afuera ↓» y el texto no lo nombraba
+    var h6a = hs ? hs.filter(function (x) { return x.h === 6; })[0] : null;
+    if (out1 && h6a && isNum(h6a.b80)) {
+      var lo6 = L.c * Math.exp(-h6a.b80), hi6 = L.c * Math.exp(h6a.b80);
+      if (live > hi6 || live < lo6) out1 += ' Y ya pasó también la banda de 6 velas (' + fpx(live > hi6 ? hi6 : lo6) + '): en una sola vela recorrió lo que en 8 de cada 10 casos lleva 6.';
+    }
   }
   return '<div class="a2-sub">Bandas medidas desde el último cierre (<b>' + esc(ftime(L.t + ms, 'clock')) + '</b> · <b>' + fpx(L.c) + '</b>), igual que en el marcador. «1 vela» es la que está abierta: cierra ' + a2WhenTxt(tC) + (left > 0 && left < 864e5 ? ' (en ' + (Math.ceil(left / 6e4) < 60 ? Math.ceil(left / 6e4) + ' min' : Math.floor(Math.ceil(left / 6e4) / 60) + ' h ' + String(Math.ceil(left / 6e4) % 60).padStart(2, '0') + ' min') + ')' : '') + '.' +
     (isNum(live) ? ' Precio ahora: ' + fpx(live) + ' (<span class="' + (live >= L.c ? 'c-bull' : 'c-bear') + '">' + fsig((live / L.c - 1) * 100, 2) + ' %</span> desde ese cierre).' + out1 + ' El Anticipo clásico centra su banda en el precio actual y usa otra volatilidad (EWMA): por eso sus rangos no coinciden con estos.' : '') + a2EwNote(tf) + '</div>';
@@ -13438,7 +13685,11 @@ function renderAnticipo2() {
     var ne = isNum(s.nEff) ? s.nEff : s.n, small = ne < MIN_N, eT = effTxt(s.n, ne); if (small) smallAny = true;
     // v15.5.21: en renglones cortos: «≈ 27 indep. · de 30» en uno solo ensanchaba la columna y la tabla se salía de la pantalla
     var tr = '<tr' + (small ? ' class="c-mut"' : '') + '><td>' + NAMES[k] + '</td><td class="num">' + s.n + (eT ? '<i class="a2-ne">' + eT + '</i>' : '') + (small ? '<i class="a2-ne">de ' + MIN_N + '</i>' : '') + '</td>';
-    if (s.kind === 'range') return tr + '<td>cobertura <b>' + a2Pct(s.cov80, 0) + '</b> <i class="c-mut">(objetivo 80 %' + (isNum(s.covCI[0]) ? '; IC 90 %: ' + a2Pct(s.covCI[0], 0) + '–' + a2Pct(s.covCI[1], 0) : '') + ')</i></td><td>' + (isNum(s.bssBig) ? 'P(grande) BSS <b>' + fsig(s.bssBig * 100, 1) + ' %</b>' : '—') + '</td></tr>';
+    // v15.5.23: con muestra suficiente, la cobertura dice si cumple. El 17/12 mostraba 91 % (IC 90 %: 81 %–97 %) sin decir que eso es
+    // cubrir de más: las bandas venían más anchas de lo necesario.
+    var covV = s.kind !== 'range' || small || !s.covCI || !isNum(s.covCI[0]) ? '' : s.covCI[0] > 0.8 ? ' · <b class="c-warn">cubre de más</b> <i class="c-mut">(bandas más anchas de lo necesario)</i>'
+      : s.covCI[1] < 0.8 ? ' · <b class="c-bear">cubre de menos</b> <i class="c-mut">(bandas angostas)</i>' : ' · <b class="c-bull">cumple</b>';
+    if (s.kind === 'range') return tr + '<td>cobertura <b>' + a2Pct(s.cov80, 0) + '</b> <i class="c-mut">(objetivo 80 %' + (isNum(s.covCI[0]) ? '; IC 90 %: ' + a2Pct(s.covCI[0], 0) + '–' + a2Pct(s.covCI[1], 0) : '') + ')</i>' + covV + '</td><td>' + (isNum(s.bssBig) ? 'P(grande) BSS <b>' + fsig(s.bssBig * 100, 1) + ' %</b>' : '—') + '</td></tr>';
     return tr + '<td>' + (s.sideN ? 'acierto <b>' + a2Pct(s.hitRate, 0) + '</b> en ' + s.sideN + ciTxt(s.hitCI, s.sideN, s.sideNEff) + ' · ' + fsig(s.avgRet * 1e4, 0) + ' pb' : 'sin llamadas con lado') + '</td><td>' + (isNum(s.bss) ? 'BSS <b class="' + (small ? '' : s.bss > 0 ? 'c-bull' : 'c-bear') + '">' + fsig(s.bss * 100, 1) + ' %</b>' + (s.nOld ? ' <i class="c-mut">(incluye ' + (s.nOld === 1 ? '1 registro viejo, medido' : s.nOld + ' registros viejos, medidos') + ' contra 50 %)</i>' : '') : '—') + '</td></tr>';
   }).join('');
   var s4 = '<div class="a2-tw"><table class="a2-t a2-score"><thead><tr><th>Fuente</th><th>Vencidos</th><th>Resultado</th><th>Contra la tasa base</th></tr></thead><tbody>' + rowsT + '</tbody></table></div>' +
@@ -13497,6 +13748,786 @@ function boot() {
   setTimeout(function () { trackJournal(false); }, 9000);
   setInterval(function () { if (!document.hidden) trackJournal(false); }, 300000);
 }
+// v15.5.23 · explicaciones en el lugar · pestaña Radar
+// t: título simple · one: resumen de una línea (siempre visible) · que: qué es · lee: cómo se lee · uso: para qué sirve · ojo: qué no dice
+var XP_CARDS = {};
+var XP_METRICS = {};
+XP_CARDS.cQuickRead = {
+  one: 'un resumen de 5 segundos del contexto: si las piezas básicas acompañan una compra, una venta o ninguna.',
+  que: 'Junta tres datos simples de la última vela cerrada y del mercado, y los resume en una frase. Cada dato suma +1 si apunta arriba, −1 si apunta abajo o 0.',
+  lee: [
+    '<b>Estructura de medias (EMA 21/50):</b> precio arriba de la media de 21 velas y esa media arriba de la de 50 suma +1 (alcista); todo al revés resta 1; si están cruzados, 0 («en transición»).',
+    '<b>Flujo de la última vela cerrada:</b> si las compras agresivas fueron bastante más que lo normal (ShareZ mayor a +0,7) suma +1; si fueron las ventas (menor a −0,7) resta 1.',
+    '<b>Diagnóstico multi-exchange:</b> si Coinbase, Kraken y los perpetuos muestran demanda o presión clara suma o resta 1; si hay algo raro, lo avisa con «ojo».',
+    '<b>Resultado:</b> +2 o más = «contexto favorable para largos»; −2 o menos = «contexto defensivo» (en Spot: no comprar o proteger lo que tenés); entre −1 y +1 = «mercado mixto, esperar».',
+    'Si hay un dato macro de EE.UU. (inflación, empleo, tasas) en las próximas horas, dice «ESPERAR» aunque lo demás acompañe: esos datos mueven todo el mercado en segundos.'
+  ],
+  uso: 'Para saber en un vistazo si vale la pena mirar el resto o si conviene esperar.',
+  ojo: 'No es una señal de entrada ni tiene ventaja medida: es un resumen del contexto. Las señales con respaldo están en el Veredicto, el Plan y la pestaña Edge.'
+};
+XP_CARDS.cIgnition = {
+  one: 'siete condiciones (pilares) suman puntos para comprar o para vender; con 55 o más de un lado, arma niveles de entrada.',
+  que: 'Revisa siete cosas a la vez y, para cada lado (compra y venta), suma los puntos de las que se cumplen. Cada pilar tiene puntos fijos: tendencia 15, flujo agresivo 18, compresión 12, spot contra perpetuos 16, funding 13, imán de liquidaciones 14 y modelo adaptativo con macro 12 (en total, 100).',
+  lee: [
+    '<b>Puntaje COMPRA / VENTA:</b> la suma de los pilares que se cumplen para ese lado, sobre 100. Entre paréntesis, cuántos de los 7 pilares cumplen.',
+    '<b>Menos de 55 en los dos lados:</b> «sin gatillo»: no arma entrada.',
+    '<b>55 o más de un lado:</b> arma niveles de entrada para ese lado. Con 75 o más suena la alarma (si la casilla está marcada).',
+    '<b>Cada pilar dice si suma y por qué:</b> ▲ COMPRA o ▼ VENTA con sus puntos, «↕ suma a los dos» (la compresión prepara un movimiento sin lado) o «⚪ no suma», con el umbral que le falta.',
+    'Tocá la ⓘ de cada pilar para ver qué mide y cuándo suma.'
+  ],
+  uso: 'Para ver de un golpe cuántas condiciones clásicas de una entrada están presentes y cuáles faltan.',
+  ojo: 'Los puntos son fijos, elegidos a mano, y no hay historia para medirlos hacia atrás: es un puntaje heurístico sin ventaja probada. Se mide hacia adelante en el marcador en vivo («7 pilares (alarmas)» en el Anticipo v2). Hasta que ese marcador junte 30 casos o más, tomalo como una lista de chequeo, no como una señal.'
+};
+XP_METRICS.cIgnition = [
+  ['Puntaje COMPRA', 'Puntaje de compra', 'Suma de los puntos de los pilares que hoy apoyan una compra, sobre 100. Entre paréntesis, cuántos pilares cumplen. Desde 55 arma niveles; desde 75 suena la alarma si está activada.'],
+  ['Puntaje VENTA', 'Puntaje de venta', 'Lo mismo para el lado vendedor. En Spot, una venta no es un corto: sirve para no comprar o para tomar ganancias.'],
+  ['Tendencia \\(EMA 21/50\\)', 'Pilar tendencia (15 puntos)', 'Suma a compra si el precio de cierre está arriba de la media de 21 velas y esa media arriba de la de 50 (con un margen de 0,2 % para no contar empates). Suma a venta con todo al revés. Si están cruzadas no suma: la tendencia de corto plazo no está definida.'],
+  ['Flujo agresivo \\(CVD/RVOL\\)', 'Pilar flujo agresivo (18 puntos)', 'Mira quién empujó en la última vela cerrada. ShareZ mide cuánto se apartó la proporción de compras agresivas de lo normal (en desvíos). Suma a compra con ShareZ desde +0,75 y, además, cierre en la parte alta de la vela (arriba del 57,5 % de su rango) o volumen alto (RVOL desde 1,3x). Venta: lo mismo hacia abajo.'],
+  ['Compresión / Energía \\(NR7\\)', 'Pilar compresión (12 puntos, a los dos lados)', 'Suma si la volatilidad está baja: el ATR por debajo del 92 % de su media o una vela NR7 (la de menor rango de las últimas 7). Una compresión suele terminar en un movimiento grande, pero no dice para qué lado: por eso suma igual a compra y a venta.'],
+  ['Spot vs Perps', 'Pilar spot contra perpetuos (16 puntos)', 'Compara la demanda de contado con la de derivados. Suma a compra si el CVD spot de 30 h (compras menos ventas agresivas en contado) es +1,5 % o más y Coinbase no va en contra (prima desde −0,04 %): hay compradores reales, no solo apalancados. Venta: CVD de −1,5 % o menos y Coinbase hasta +0,04 %.'],
+  ['Funding de perpetuos', 'Pilar funding (13 puntos)', 'El funding es lo que se pagan largos y cortos cada 8 h en los perpetuos. Desde −0,0050 % (los cortos pagan) suma a compra: muchos cortos apalancados son combustible si el precio sube. Desde +0,0250 % (los largos pagan caro) suma a venta. El neutro de Binance es +0,0100 %.'],
+  ['Imán de liquidez \\(Heatmap\\)', 'Pilar imán de liquidaciones (14 puntos)', 'Usa el mapa estimado de liquidaciones. Si el 55 % o más de lo que se liquidaría está arriba (cortos), suma a compra: el precio suele ir a buscar esas zonas. Si está abajo (largos), suma a venta. Es una estimación con fórmulas, no un dato del exchange.'],
+  ['Modelo Adaptativo \\+ Macro', 'Pilar modelo adaptativo y macro (12 puntos)', 'Suma solo si el Aprendizaje Adaptativo de este par le gana a la tasa base fuera de muestra (t de 1,65 o más), apunta a ese lado y no hay un evento macro cerca. Si el modelo no tiene ventaja medida, no suma nunca.']
+];
+XP_CARDS.cSessions = {
+  one: 'en qué franja horaria del mundo estás y cómo se suele mover este par en cada una.',
+  que: 'El mercado cripto opera las 24 horas, pero el volumen cambia según qué bolsas del mundo están abiertas. La tarjeta divide el día en cuatro franjas (en hora UTC) y mide, con las velas de este par, cómo se comportó cada una.',
+  lee: [
+    '<b>Vol:</b> volumen típico de esa franja contra el promedio del día. 1,48x = un 48 % más de volumen que lo normal.',
+    '<b>Rango:</b> cuánto se mueve el precio, en promedio, en una vela de esa franja (de máximo a mínimo).',
+    '<b>Velas verdes:</b> qué porcentaje de velas cerró en suba. Cerca de 50 % = la franja no tiene sesgo.',
+    '<b>VIVO:</b> la franja de ahora. «Franja de liquidez baja» quiere decir que ahora se opera menos que lo normal: los movimientos pueden ser más erráticos y las órdenes grandes mueven más el precio.',
+    'Las horas locales: Asia 21:00–05:00, Londres 05:00–10:00, superposición Londres + Nueva York 10:00–14:00 y Nueva York tarde 14:00–21:00 (hora argentina).'
+  ],
+  uso: 'Para saber cuándo hay más volumen (mejor ejecución, movimientos más limpios) y cuándo el mercado está «flaco».',
+  ojo: 'Que una franja tenga más velas verdes no es una ventaja operable: los porcentajes cerca de 50 % son ruido.'
+};
+XP_METRICS.cSessions = [
+  ['Vol:', 'Volumen de la franja', 'El volumen típico de esa franja contra el promedio de todo el día, con las velas de este par. 1,48x = un 48 % más; 0,83x = un 17 % menos.'],
+  ['Rango:', 'Rango de la franja', 'Cuánto se mueve el precio, en promedio, entre el máximo y el mínimo de una vela de esa franja.'],
+  ['Velas verdes', 'Velas verdes', 'Qué porcentaje de las velas de esa franja cerró en suba. Cerca de 50 % = sin sesgo; no es una ventaja operable.']
+];
+XP_CARDS.cAnticipo2 = {
+  one: 'lo que sí se puede anticipar con datos: cuánto se va a mover (no para dónde), en qué régimen estás y la prueba honesta de la dirección.',
+  que: 'Es la tarjeta más importante para decidir. Separa lo que tiene ventaja medida (el tamaño del movimiento y el régimen de varias semanas) de lo que no la tiene (la dirección de las próximas velas), y lleva un marcador en vivo que puntúa cada pronóstico cuando vence.',
+  lee: [
+    '<b>1 · Tamaño del próximo movimiento:</b> una banda que contiene el cierre en 8 de cada 10 casos, a 1, 6 y 24 velas, medida desde el último cierre. Si la banda es ancha, hay que usar stops más amplios y posiciones más chicas.',
+    '<b>2 · Régimen de varias semanas:</b> mira si los retornos de 24, 60 y 120 días son positivos. Con 2 de 3 positivos, «ADENTRO» (estar comprado); si no, «AFUERA» (en USDT). No anticipa la próxima vela: evita estar comprado en las bajas largas.',
+    '<b>3 · Dirección a 6 velas:</b> la prueba de honestidad. Compara los pronósticos de dirección con simplemente decir la tasa base (el porcentaje de veces que subió). Si no le gana, la dirección se comporta como ruido y la probabilidad honesta es la tasa base.',
+    '<b>4 · Marcador en vivo:</b> cada pronóstico de la app se guarda al cierre de la vela y se puntúa solo cuando vence. Es la única validación imposible de sobreajustar: nadie sabía el resultado cuando se registró.',
+    'Tocá la ⓘ de cada número para ver qué mide.'
+  ],
+  uso: 'Para dimensionar el stop y el tamaño (sección 1), para saber si conviene estar comprado en general (sección 2) y para no creerle a una dirección sin ventaja (sección 3).',
+  ojo: 'Que el tamaño del movimiento se pueda anticipar no dice hacia dónde: una banda de ±2 % puede terminar en +2 % o en −2 %.'
+};
+XP_METRICS.cAnticipo2 = [
+  ['1 · Tamaño del próximo movimiento', 'Tamaño del próximo movimiento', 'Usa un modelo de volatilidad (HAR-RV: mira cuánto se movió el precio en 1, 6, 24 y 120 velas, más el rango, el ATR, el volumen, la hora y el día) entrenado sin mirar el futuro. La banda se ajusta con los errores reales del modelo, así que «80 %» quiere decir que en el pasado el cierre quedó adentro en 8 de cada 10 casos.'],
+  ['Horizonte', 'Horizonte', 'Cuántas velas hacia adelante: 1 vela es la que está abierta; 6 velas, las próximas 6; 24 velas, un día en 1H.'],
+  ['±80 %', 'Ancho de la banda del 80 %', 'Cuánto puede subir o bajar el precio desde el último cierre en 8 de cada 10 casos, en porcentaje.'],
+  ['Rango 80 %', 'Rango del 80 %', 'La banda en precios: entre esos dos valores quedó el cierre en 8 de cada 10 casos. «ya afuera ↑/↓» quiere decir que el precio de ahora ya salió de esa banda: se movió más que lo habitual.'],
+  ['P\\(>típ', 'Probabilidad de un movimiento más grande que lo típico', 'Probabilidad de que el movimiento supere la mediana histórica (el movimiento «típico»). Arriba de 50 % = se espera más movimiento que lo normal; abajo, menos.'],
+  ['2 · Régimen de varias semanas', 'Régimen de varias semanas (momentum diario)', 'Regla fija de la literatura (momentum de series de tiempo): si al menos 2 de los retornos de 24, 60 y 120 días son positivos, estar comprado; si no, en USDT. Se prueba con velas diarias de Spot y costos por cada cambio.'],
+  ['Regla', 'La regla (estar adentro o afuera)', 'Resultado de seguir la regla en este par: Sharpe (retorno por unidad de riesgo; más alto es mejor) y caída máxima (la peor baja desde un máximo).'],
+  ['Comprar y mantener', 'Comprar y mantener', 'Lo mismo sin regla: comprar y no vender nunca. Sirve de comparación: la regla vale la pena si mejora el Sharpe o achica la caída máxima.'],
+  ['Sharpe 1\\.ª mitad', 'Sharpe en la primera mitad', 'El Sharpe de la regla y el de comprar y mantener en la primera mitad de la historia. Si la regla gana en las dos mitades, el resultado es más confiable que si gana solo en una.'],
+  ['Sharpe 2\\.ª mitad', 'Sharpe en la segunda mitad', 'Lo mismo en la segunda mitad, la más reciente.'],
+  ['3 · Dirección a 6 velas', 'Dirección a 6 velas: prueba de honestidad', 'Se hace un pronóstico de dirección cada 6 velas, sin solaparse, y se compara con decir siempre la tasa base. Así se ve si el modelo sabe algo más que «sube la mitad de las veces».'],
+  ['Brier Skill', 'Brier Skill', 'Cuánto mejor (o peor) que la tasa base es el pronóstico, en porcentaje. Positivo = le gana; negativo = le pierde. La «t» dice si la diferencia es real: hace falta t de 1,65 o más para creerle.'],
+  ['AUC', 'AUC', 'Qué tan bien ordena los casos: 0,500 es azar (como tirar una moneda) y 1 sería perfecto. Cerca de 0,5 = no distingue cuándo va a subir de cuándo va a bajar.'],
+  ['Tasa base', 'Tasa base', 'Qué porcentaje de las veces el precio terminó más arriba a 6 velas, en la ventana medida. Sin ventaja, esa es la probabilidad honesta de suba.'],
+  ['Llamadas fuertes', 'Llamadas fuertes', 'Las veces que el modelo se animó (probabilidad lejos de 50 %): cuántas acertó y cuánto dejaron netas, en puntos básicos (1 pb = 0,01 %), después de costos. «Sin ventaja»: lo que habría dado una moneda con la misma cantidad de compras y ventas. Si las dos cifras son parecidas, el modelo no aporta.'],
+  ['4 · Marcador en vivo', 'Marcador en vivo', 'Cada pronóstico se guarda con hora al cierre de la vela y se puntúa solo cuando vence. Columnas: «Vencidos» (cuántos ya se pudieron puntuar; «≈ N indep.» cuenta los que se pisan como uno), «Resultado» (acierto o cobertura, con su intervalo) y «Contra la tasa base» (BSS: positivo = mejor que no saber nada). Con menos de 30 independientes la fila va en gris: todavía no dice nada.'],
+  ['Rango HAR 80 %', 'Fila: rango del 80 %', 'Cuántas veces el cierre quedó adentro de la banda del 80 % cuando venció. Lo ideal es 80 %. «cubre de más» (intervalo arriba de 80 %): las bandas vienen más anchas de lo necesario; «cubre de menos» (abajo de 80 %): más angostas, el riesgo real es mayor; «cumple»: dentro de lo esperado.'],
+  ['Anticipo \\(factores\\)', 'Fila: Anticipo clásico', 'Las lecturas de dirección del Anticipo clásico, puntuadas cuando vencen: acierto, resultado medio en puntos básicos y BSS contra la tasa base.'],
+  ['Aprendizaje adaptativo', 'Fila: aprendizaje adaptativo', 'Las probabilidades del modelo adaptativo, puntuadas al vencer. «sin llamadas con lado»: nunca se alejó lo suficiente de 50 % como para tomar partido.'],
+  ['7 pilares \\(alarmas\\)', 'Fila: 7 pilares', 'Las alarmas del motor de 7 pilares (75 o más), puntuadas a las 6 velas. Es la forma de saber, con el tiempo, si ese puntaje heurístico sirve.'],
+  ['Avisos S/R', 'Fila: avisos de soporte y resistencia', 'Cada aviso de soporte o resistencia, puntuado a las 6 velas: si el precio fue para el lado que sugería el aviso.'],
+  ['Avisos RSI y squeeze', 'Fila: avisos de osciladores', 'Avisos de RSI en extremo, divergencias y compresión (squeeze), puntuados a las 6 velas.'],
+  ['Avisos imán', 'Fila: avisos de imán', 'Avisos de imán de liquidaciones (el precio cerca de un bolsón grande), puntuados a las 6 velas.'],
+  ['Régimen diario', 'Fila: régimen diario', 'Cada día que la regla de régimen dijo «adentro» o «afuera», puntuado al día siguiente. En las pruebas históricas es la parte con mejor resultado (mejoró el Sharpe en el 80 % de 45 monedas).']
+];
+XP_CARDS.cAnticipo = {
+  one: 'la lectura de los factores clásicos (tendencia, flujo, temporalidad mayor, valor) para las próximas velas, con sus bandas y los montajes que pueden dispararse.',
+  que: 'Combina cuatro factores en un porcentaje de suba a 1, 3, 6, 12 y 24 velas, y agrega lo que puede pasar antes del movimiento: montajes (spring, upthrust, bobina), niveles de estructura e imanes.',
+  lee: [
+    '<b>Aviso de arriba:</b> si dice «sin ventaja direccional medida», el porcentaje es una lectura descriptiva de los factores, no una probabilidad: en esta serie no le ganó a la tasa base.',
+    '<b>Lectura de factores a 6 velas:</b> qué marcan juntos los factores y cuál pesa más. «Acuerdo» (0–100) dice cuántos tiran para el mismo lado.',
+    '<b>Tabla:</b> para cada plazo, la lectura de suba y la banda del 80 % centrada en el precio de ahora (volatilidad EWMA, distinta del Anticipo v2).',
+    '<b>Acuerdo entre temporalidades:</b> la lectura a ~6 horas en 15m, 1H, 4H y 1D. Si las cuatro coinciden, el contexto es más claro; si no, no hay acuerdo.',
+    '<b>Barras de factores (−100 a +100):</b> a la derecha empuja arriba, a la izquierda abajo. Las de «solo en vivo» no entran en el porcentaje.',
+    '<b>Qué puede dispararse:</b> montajes que suelen anteceder un movimiento (barridas de stops, compresión). <b>Niveles de estructura</b> e <b>imanes</b>: precios donde el movimiento se confirmaría o donde el precio suele ir.'
+  ],
+  uso: 'Para entender por qué el mercado «se ve» alcista o bajista y qué niveles mirar, sabiendo que la dirección no tiene ventaja medida.',
+  ojo: 'Si el aviso dice «sin ventaja», no operes el porcentaje: es la misma moneda al aire con mejor explicación. Para decidir, usá el Anticipo v2 y las reglas con respaldo.'
+};
+XP_METRICS.cAnticipo = [
+  ['Lectura de factores a 6 velas', 'Lectura de factores a 6 velas', 'Combinación de tendencia, flujo, temporalidad mayor y valor en un porcentaje de suba a 6 velas. El título («leve lectura bajista», etc.) resume ese porcentaje; el texto dice qué factor pesa más.'],
+  ['Acuerdo', 'Acuerdo', 'Qué proporción de los factores tira para el mismo lado (de 0 a 100) y cuántos factores marcan algo. 50 con 2 factores = uno para cada lado.'],
+  ['Lectura ↑', 'Lectura de suba', 'El porcentaje de suba que marcan los factores a ese plazo. Sin ventaja medida es una lectura descriptiva: la probabilidad honesta es la tasa base del Anticipo v2.'],
+  ['± ?80 %', 'Ancho de la banda del 80 %', 'Cuánto puede moverse el precio a ese plazo en 8 de cada 10 casos, según la volatilidad EWMA (pesa más lo reciente). La banda está centrada en el precio de ahora.'],
+  ['Banda 80 %', 'Banda del 80 %', 'Entre esos dos precios quedaría el cierre en 8 de cada 10 casos. Sirve para ubicar stops fuera del ruido normal.'],
+  ['Acuerdo entre temporalidades', 'Acuerdo entre temporalidades', 'La lectura a unas 6 horas en cuatro temporalidades. «Arriba/Abajo X %»: el lado y su porcentaje; «Neutro»: sin lado. «mismo lado hasta 24 h»: a todos los plazos que mira esa temporalidad marca lo mismo; «a 144 h ya no»: a ese plazo deja de marcar ese lado.'],
+  ['Tendencia', 'Factor tendencia', 'Cuántas de las medias 9, 21, 50 y 200 están en orden alcista o bajista (pesa 62 %) más la pendiente de la deriva Kalman (38 %). Positivo empuja arriba, negativo abajo.'],
+  ['Flujo', 'Factor flujo', 'Compras agresivas de la última vela cerrada contra lo normal (50 %), el balance de compras y ventas de las últimas 10 velas (35 %) y dónde cerró la vela dentro de su rango (15 %). Positivo = dominan las compras.'],
+  ['HTF', 'Factor temporalidad mayor (HTF)', 'El régimen de la temporalidad mayor según sus medias 50 y 200: +100 si la de 50 está arriba de la de 200 por más de 0,25 % (alcista), −100 si está abajo (bajista), 0 si están pegadas. Mide la tendencia de fondo, no la última vela de esa temporalidad.'],
+  ['Valor', 'Factor valor', 'Dónde cerró el precio respecto del área de valor (VAH y VAL) y del VWAP. Si el mercado tiende a volver a la media (Hurst menor a 0,48), estar muy arriba del VWAP empuja abajo y muy abajo empuja arriba. Si es tendencial, cerrar fuera del área de valor empuja hacia ese lado (aceptación), con un descuento si el precio está muy estirado.'],
+  ['Libro', 'Libro de órdenes (solo en vivo)', 'Desequilibrio entre órdenes de compra y de venta cerca del precio. Solo se lee en velas de 5 minutos o menos: en velas largas el libro cambia muchas veces antes del cierre.'],
+  ['Posición', 'Posición (solo en vivo)', 'Cómo están posicionados los traders de derivados (funding, largos/cortos). No entra en el porcentaje porque no hay historia para probarlo.'],
+  ['Multi-TF', 'Multi-temporalidad (solo en vivo)', 'Las reglas activas en las otras temporalidades, pesadas por su respaldo. Positivo = la mayoría apunta arriba.'],
+  ['Deriva Kalman', 'Deriva Kalman', 'Cuánto sube o baja el precio por vela, en promedio, según un filtro que separa la tendencia del ruido. +0,05 %/vela es una deriva leve.'],
+  ['Vol EWMA', 'Volatilidad EWMA', 'Cuánto se mueve el precio por vela (un desvío típico), dando más peso a lo reciente. Sirve para el ancho de las bandas de la tabla.'],
+  ['Bobina', 'Bobina (compresión)', 'De 0 a 100: cuánto se achicaron el rango y el volumen respecto de lo normal. Desde 52 se considera «armada»: suele seguir un movimiento grande, sin decir para qué lado.'],
+  ['Medias 50/200', 'Medias 50/200 de esta temporalidad', 'Si la media de 50 velas está arriba (alcista) o abajo (bajista) de la de 200, y hace cuántas velas que está así.'],
+  ['Qué puede dispararse', 'Qué puede dispararse antes del movimiento', 'Montajes que suelen anteceder un movimiento: spring (barrida de stops abajo y vuelta arriba), upthrust (lo mismo arriba), bobina (compresión), aceptación fuera del valor. Dicen qué está armado, no que vaya a pasar: su resultado no está medido.'],
+  ['Niveles de estructura', 'Niveles de estructura', 'El cierre que haría falta arriba o abajo para romper la estructura reciente (máximo o mínimo de 20 velas, VAH o VAL), con la distancia en porcentaje.'],
+  ['Imanes más cercanos', 'Imanes más cercanos', 'Precios que suelen atraer al precio: POC, VWAP, máximos y mínimos de 20 velas y paredes grandes del libro, con la distancia en ATR (1 ATR = el movimiento típico de una vela).'],
+  ['Prob\\. Suba / Baja', 'Probabilidad del modelo adaptativo', 'Si el modelo no le gana a la tasa base, muestra la tasa base de su ventana (y lo dice). Si le ganara, mostraría su propia probabilidad.'],
+  ['Brier Skill OOS', 'Brier Skill fuera de muestra', 'Cuánto mejor o peor que la tasa base fue el modelo en datos que no vio al entrenar. Negativo con t de −1,65 o menos = significativamente peor.'],
+  ['Acierto OOS sesgo fuerte', 'Acierto en las llamadas fuertes', 'Cuántas veces acertó cuando se alejó mucho de 50 %. «sin ventaja daría X %»: lo que habría acertado diciendo siempre el lado más frecuente. Si el acierto es menor, el modelo resta.'],
+  ['Lo que más pesa', 'Lo que más pesa', 'Los factores que más mueven la lectura del modelo hoy, con su aporte. «al revés»: el modelo aprendió a usar ese factor al contrario de lo habitual (por ejemplo, compras agresivas como señal de baja).']
+];
+XP_CARDS.cVerdict = {
+  one: 'el resumen de todas las temporalidades: el clima del mercado (RISK-ON/OFF), si hay reglas con respaldo y los datos de contexto.',
+  que: 'Arriba, la amplitud del mercado: de las 40 criptos más grandes, cuántas suben y cuántas bajan en 24 h. Abajo, el veredicto: si en alguna temporalidad hay una regla activa con ventaja verificada, y los datos que lo rodean.',
+  lee: [
+    '<b>RISK-ON / RISK-OFF:</b> RISK-ON si la mayoría de las que se movieron (más de ±0,5 %) suben. «Mediana 24h» es el cambio de la cripto del medio; «≥+5 % / ≤−5 %», cuántas se movieron fuerte.',
+    '<b>Veredicto:</b> «señales sin respaldo» = hay reglas activas pero ninguna con ventaja neta verificada; «con respaldo» = alguna la tiene en este par y temporalidad.',
+    '<b>Régimen HTF:</b> la tendencia de la temporalidad mayor (medias 50/200). Con el candado 🔒, el filtro duro bloquea planes en contra de esa tendencia.',
+    '<b>Triggers adaptativos:</b> los umbrales de RSI que usa este par (se adaptan a cómo se mueve) y el coeficiente de Hurst (H mayor a 0,5 = tendencial, menor = vuelve a la media).',
+    '<b>Sesgo ponderado:</b> suma de las reglas activas en las 11 temporalidades, pesadas por plazo y respaldo; «descriptivo» porque no tiene ventaja propia.',
+    '<b>Compras agresivas, volumen relativo y posición:</b> el flujo real ponderado, el volumen contra lo normal para la franja y dónde está el precio respecto del POC y el VWAP.'
+  ],
+  uso: 'Para ver si hay algo con respaldo para operar hoy o si todo es ruido, y en qué clima general está el mercado.',
+  ojo: 'RISK-ON con miedo extremo en el Fear & Greed no es una contradicción: uno mide cuántas suben hoy y el otro el ánimo acumulado. Ninguno de los dos anticipa la próxima vela.'
+};
+XP_METRICS.cVerdict = [
+  ['Amplitud', 'Amplitud del mercado', 'De las 40 criptos más grandes (sin estables, oro tokenizado ni acciones tokenizadas), cuántas suben y cuántas bajan en 24 h. Si casi todas suben, el movimiento es general; si suben pocas, está concentrado.'],
+  ['Régimen HTF', 'Régimen de la temporalidad mayor', 'Si la media de 50 velas está arriba o abajo de la de 200 en la temporalidad mayor, y por cuánto. Es la tendencia de fondo que filtra los planes.'],
+  ['Triggers adaptativos', 'Umbrales adaptativos', 'RSI X/Y: los niveles de sobreventa y sobrecompra que usa este par (no siempre 30/70). «Comp.»: compresión del rango. «H»: Hurst; mayor a 0,5 = el precio tiende a seguir su dirección, menor = tiende a volver.'],
+  ['Paper trading', 'Paper trading', 'Resultado del simulador: ganancia o pérdida virtual y posiciones abiertas. Es dinero ficticio para probar sin riesgo.'],
+  ['Sesgo ponderado', 'Sesgo ponderado', 'Suma de las reglas activas en las 11 temporalidades (compras positivas, ventas negativas), pesadas por plazo y respaldo, sobre el máximo posible. Lo de abajo separa la parte macro (temporalidades largas) de la micro (cortas).'],
+  ['Compras agresivas', 'Compras agresivas', 'Qué parte del volumen fueron compras a mercado (el que compró aceptó el precio de venta). 50 % = equilibrio; arriba, presión compradora.'],
+  ['Volumen relativo', 'Volumen relativo', 'Volumen de la última vela contra el normal para esa franja horaria. 1x = normal; 1,5x = 50 % más.'],
+  ['Posición en', 'Posición', 'Distancia del cierre al POC de 60 velas (el precio con más volumen) y al VWAP. Lejos de los dos, el precio está estirado.']
+];
+XP_CARDS.cMicro = {
+  one: 'lo que están haciendo los apalancados: cuánto pagan (funding), cuánto dinero hay en juego (interés abierto), quién entra o sale, y el libro de órdenes.',
+  que: 'Datos de los contratos perpetuos de Binance (los derivados más operados) y del libro de órdenes del par. Sirven para ver si el movimiento lo hacen compradores reales o apalancados, y dónde hay órdenes grandes.',
+  lee: [
+    '<b>Funding:</b> positivo = los largos les pagan a los cortos (hay más ganas de comprar con apalancamiento); negativo = al revés.',
+    '<b>Interés abierto (OI):</b> cuántos contratos hay abiertos. Si sube con el precio, entra dinero nuevo; si baja, se cierran posiciones.',
+    '<b>Flujo OI vs precio:</b> cruza las dos cosas en cuatro casos: entran largos (sube OI y precio), entran cortos (sube OI, baja precio), salen cortos (baja OI, sube precio) y salen largos (baja OI y precio).',
+    '<b>Long/Short:</b> cuántas cuentas están compradas por cada vendida. Muy alto = mucha gente del mismo lado (combustible si se dan vuelta).',
+    '<b>Libro:</b> desequilibrio de órdenes cerca del precio y las paredes (órdenes grandes) más cercanas.',
+    '<b>Detector de squeeze:</b> junta todo lo anterior en un puntaje de barrida de cortos o de largos. Es heurístico.'
+  ],
+  uso: 'Para ver si una suba tiene «combustible» (cortos atrapados) o si está sostenida solo por apalancados que pueden salir corriendo.',
+  ojo: 'El libro se mueve en segundos y las paredes se cancelan: no son soportes garantizados. El detector de squeeze no está validado.'
+};
+XP_METRICS.cMicro = [
+  ['Funding \\(8h\\)', 'Funding', 'Lo que se pagan largos y cortos cada 8 horas en el perpetuo. El neutro de Binance es +0,0100 %. Debajo de −0,0050 % los cortos pagan (posible combustible alcista); arriba de +0,0250 %, los largos están cargados. APR: el mismo costo llevado a un año. Es una estimación que Binance actualiza todo el tiempo: puede cambiar de un segundo a otro.'],
+  ['Open Interest', 'Interés abierto', 'Valor total de los contratos abiertos, y cuánto cambió en 24 h y en 1 h (en cantidad de contratos, para que no lo mueva solo el precio).'],
+  ['Flujo OI vs Precio', 'Flujo de interés abierto contra precio', 'Entran largos: sube el interés abierto y sube el precio. Entran cortos: sube el interés abierto y baja el precio. Salen cortos: baja el interés abierto y sube el precio (recompras, puede acelerar la suba). Salen largos: bajan los dos (ventas forzadas o tomas de ganancia). El basis es la diferencia entre el perpetuo y el contado.'],
+  ['Long/Short Global', 'Relación largos/cortos', 'Cuentas compradas por cada cuenta vendida en el perpetuo. 2,28 = casi 7 de cada 10 cuentas compradas. El «σ vs 7 días» dice si eso es mucho o poco comparado con la última semana.'],
+  ['Pared Compradora', 'Pared compradora', 'La orden de compra más grande del libro (fuera del primer 0,05 %), su tamaño y su distancia al precio. Puede frenar una baja… o cancelarse.'],
+  ['Pared Vendedora', 'Pared vendedora', 'La orden de venta más grande del libro, su tamaño y distancia. Puede frenar una suba… o cancelarse.'],
+  ['Short Squeeze', 'Detector de barrida de cortos', 'Puntaje de 0 a 100 que suma funding negativo, cortos que entran, relación largos/cortos, libro y compras agresivas. Alto = hay condiciones para que los cortos tengan que recomprar a la fuerza. No está validado.'],
+  ['Short Selling', 'Detector de barrida de largos', 'Lo mismo para el otro lado: largos cargados que podrían tener que vender a la fuerza.'],
+  ['Cortos abiertos ahora', 'Liquidación de cortos abiertos ahora', 'A qué precio se liquidaría alguien que abre un corto ahora con 50x, 25x o 10x (aproximadamente 1 dividido el apalancamiento). No son liquidaciones reales: dónde están las de verdad depende de a qué precio entró cada uno.'],
+  ['Largos abiertos ahora', 'Liquidación de largos abiertos ahora', 'A qué precio se liquidaría un largo abierto ahora con 50x, 25x o 10x. Sirve para dimensionar cuánto «aguanta» cada apalancamiento.']
+];
+XP_CARDS.cMacroPro = {
+  one: 'datos de afuera del gráfico: calendario macro, otros exchanges, on-chain, dólar y oro, opciones y liquidaciones.',
+  que: 'Siete pestañas con datos públicos gratis que suelen mover a cripto antes que el gráfico, o que muestran quién está comprando.',
+  lee: [
+    '<b>Macro & F&G:</b> el índice de Miedo y Codicia (0 = miedo extremo, 100 = codicia extrema) y las fechas de datos de EE.UU. (empleo, inflación, tasas). Cerca de esos datos conviene no abrir posiciones nuevas.',
+    '<b>Multi-Exchange:</b> si en Coinbase (compradores de EE.UU.) el precio está más alto que en Binance (prima positiva), hay demanda institucional; también el basis y el CVD de contado y perpetuos.',
+    '<b>On-Chain:</b> dominancia de BTC y ETH, capitalización total, monedas en tendencia, stablecoins y flujos en las redes.',
+    '<b>TradFi & Noticias:</b> dólar, oro, tasas y titulares que pueden mover el mercado.',
+    '<b>Opciones Deribit:</b> cómo se cubren los grandes: relación put/call, «max pain», volatilidad implícita y skew.',
+    '<b>Liquidaciones est.:</b> el mapa de dónde se liquidarían los apalancados por período. <b>Estado APIs:</b> qué fuentes responden.'
+  ],
+  uso: 'Para no operar a ciegas antes de un dato macro y para confirmar si un movimiento tiene demanda real.',
+  ojo: 'Son datos de contexto: ninguno tiene ventaja medida para la próxima vela.'
+};
+XP_METRICS.cMacroPro = [
+  ['Crypto Fear & Greed', 'Índice de Miedo y Codicia', 'Encuesta y datos de mercado resumidos de 0 a 100. Miedo extremo (menos de 25) suele aparecer cerca de pisos, pero puede durar semanas; codicia extrema (más de 75), cerca de techos. No marca el momento.'],
+  ['Evento de alto impacto', 'Próximo evento macro', 'El próximo dato de EE.UU. que mueve todo el mercado: NFP (empleo), CPI (inflación) o FOMC (tasas). En las horas cercanas el precio puede saltar en segundos.'],
+  ['Coinbase Premium', 'Prima de Coinbase', 'Diferencia entre el precio en Coinbase (donde compran instituciones de EE.UU.) y en Binance. Positiva = demanda de EE.UU.; negativa = venden más allá.'],
+  ['Basis Perp vs Spot', 'Basis perpetuo contra contado', 'Diferencia entre el precio del perpetuo y el de contado. Positivo = los apalancados pagan más por estar comprados.'],
+  ['CVD Spot', 'CVD de contado (30 h)', 'Compras agresivas menos ventas agresivas en el mercado de contado, en las últimas 30 horas, como porcentaje del volumen. Positivo = compradores reales.'],
+  ['CVD Perps', 'CVD de perpetuos (30 h)', 'Lo mismo en los perpetuos. Si el de perpetuos sube y el de contado no, la suba la empujan apalancados.'],
+  ['Kraken Spread', 'Diferencia con Kraken', 'Precio en Kraken contra Binance. Otra medida de demanda en exchanges de EE.UU. y Europa.'],
+  ['Funding Bybit', 'Funding en Bybit', 'El funding del perpetuo en Bybit, para comparar con Binance. N/D: no se pudo leer (Bybit bloquea pedidos desde algunos navegadores).'],
+  ['Market Cap Total', 'Capitalización total', 'El valor de todas las criptomonedas juntas y su cambio en 24 h.'],
+  ['Dominancia BTC', 'Dominancia de Bitcoin', 'Qué parte del valor total es Bitcoin. Si sube, el dinero se refugia en BTC; si baja, rota hacia altcoins («altseason»).'],
+  ['Dominancia ETH', 'Dominancia de Ethereum', 'Qué parte del valor total es Ethereum.'],
+  ['Put / Call OI Ratio', 'Relación put/call', 'Contratos de venta (put, protección contra bajas) por cada contrato de compra (call). Mayor a 1 = más cobertura bajista; menor, más apuestas alcistas.'],
+  ['Max Pain', 'Max pain', 'El precio de vencimiento en el que más opciones vencerían sin valor. A veces el precio se acerca en los días previos al vencimiento, sin garantía.'],
+  ['ATM IV', 'Volatilidad implícita', 'Cuánto movimiento anual esperan las opciones (en el dinero). Alta = el mercado paga caro por protegerse: espera movimientos grandes.'],
+  ['Skew 25D', 'Skew', 'Diferencia de volatilidad entre puts y calls equivalentes. Positivo = pagan más por protegerse de bajas que por apostar a subas.'],
+  ['OI Total Opciones', 'Interés abierto en opciones', 'Cuántos BTC hay en contratos de opciones abiertos en Deribit.']
+];
+XP_CARDS.cForming = {
+  one: 'la vela que todavía no cerró: cuánto se movió, con cuánto volumen, quién empuja y qué le falta para armar un montaje.',
+  que: 'Ninguna regla se evalúa sobre la vela abierta, porque su volumen y su cierre están incompletos. Esta tarjeta muestra cómo viene, para estar listo cuando cierre.',
+  lee: [
+    '<b>Desde la apertura:</b> cuánto se movió el precio desde que abrió la vela, en porcentaje y en ATR (1 ATR = el movimiento típico de una vela). Más de 1 ATR ya es un movimiento grande.',
+    '<b>Ritmo de volumen:</b> el volumen que lleva, proyectado a la vela completa, contra lo normal a esta altura de la vela. 1,59x = viene un 59 % arriba de lo normal.',
+    '<b>Compras agresivas:</b> qué parte del volumen fueron compras a mercado, y el delta (compras menos ventas).',
+    '<b>Transcurrido:</b> qué parte del tiempo de la vela ya pasó. Cerca del 100 %, lo que ves es casi el cierre.',
+    '<b>Antes del cierre · qué falta:</b> para cada montaje posible (spring, upthrust, rango comprimido), qué condiciones ya cumple y cuáles le faltan.'
+  ],
+  uso: 'Para anticipar qué regla puede activarse al cierre y no reaccionar a una vela que todavía puede darse vuelta.',
+  ojo: 'Una vela abierta puede cambiar por completo en los últimos minutos: lo que «cumple» ahora puede dejar de cumplir.'
+};
+XP_METRICS.cForming = [
+  ['Desde la apertura', 'Desde la apertura', 'Cambio del precio desde la apertura de la vela, en porcentaje y en ATR, con el precio de apertura y el de ahora.'],
+  ['Ritmo de volumen', 'Ritmo de volumen', 'Volumen acumulado, proyectado al cierre y comparado con lo normal para esa hora y esa altura de la vela. Arriba de 1,5x es un ritmo alto.'],
+  ['Compras agresivas', 'Compras agresivas en la vela', 'Proporción de compras a mercado sobre el volumen de la vela y el delta en monedas. Debajo de 45 % dominan las ventas; arriba de 55 %, las compras.'],
+  ['Transcurrido', 'Transcurrido', 'Porcentaje del tiempo de la vela que ya pasó y la hora de cierre.'],
+  ['Antes del cierre', 'Qué falta para cada montaje', 'Cada montaje lista lo que ya cumple («Por ahora cumple») y lo que le falta («Falta»). Nada se confirma hasta el cierre.']
+];
+XP_CARDS.cPlan = {
+  one: 'el plan concreto de la regla activa en la última vela cerrada: entrada, stop, objetivo, costos y, sobre todo, si tiene evidencia.',
+  que: 'Cuando una regla se activa al cierre, el plan calcula dónde entrar, dónde cortar la pérdida (stop) y dónde tomar la ganancia (objetivo), con el stop medido en ATR. Y muestra la evidencia de esa regla en este par.',
+  lee: [
+    '<b>Etiqueta de la regla:</b> «con respaldo» = tiene ventaja neta medida en este par; «prometedora» = buena pero sin muestra suficiente; «sin evidencia» = no hay que operarla.',
+    '<b>Evidencia del par:</b> cuántas veces se dio (n), cuántas terminó ganando después de costos (acierto neto, con su intervalo), el resultado medio y si supera a una vela cualquiera (p menor a 0,05 = sí).',
+    '<b>Entrada, stop, 1R y objetivo:</b> 1R es la distancia al stop; el objetivo está a 2R (el doble de lo que se arriesga). En 1R se puede tomar una parte y mover el stop a la entrada.',
+    '<b>Costos:</b> comisiones y deslizamiento de ida y vuelta, también expresados en R.',
+    '<b>Acierto necesario:</b> con ese stop, objetivo y costos, qué porcentaje de operaciones hay que ganar para empatar, y cuánto ganó de verdad en la historia de este par.',
+    '<b>Bloqueos:</b> el filtro de régimen frena planes en contra de la tendencia mayor.'
+  ],
+  uso: 'Si la regla tiene respaldo, el plan te dice exactamente qué hacer y cuánto arriesgar (con la calculadora de riesgo). Si no, te dice por qué no operar.',
+  ojo: 'Un plan sin evidencia es solo geometría: entrada, stop y objetivo bien calculados de algo que no le gana al azar.'
+};
+XP_METRICS.cPlan = [
+  ['Evidencia del par', 'Evidencia del par', 'h = a cuántas velas se mide; n = cuántas veces se dio; acierto neto = qué porcentaje terminó en ganancia después de costos (con intervalo del 90 %); neto = resultado medio por operación y su t (desde 1,65 es significativo); exceso = cuánto mejor que comprar en una vela cualquiera, con su p (menor a 0,05 = no es casualidad).'],
+  ['Entrada', 'Entrada de referencia', 'El precio de referencia para entrar: la apertura de la vela siguiente al cierre que activó la regla (en la práctica, el precio de ahora).'],
+  ['Stop Loss', 'Stop', 'Donde se corta la pérdida: a 1,3 ATR (o lo que pongas en Ajustes) de la entrada. Afuera del ruido normal de una vela.'],
+  ['1R', '1R (parcial)', 'La distancia entre la entrada y el stop, del lado de la ganancia. Al llegar ahí se puede tomar una parte y mover el stop a la entrada (riesgo cero).'],
+  ['Objetivo', 'Objetivo', 'Donde se toma la ganancia: a 2R (el doble de lo arriesgado) por defecto.'],
+  ['Vence', 'Vencimiento', 'Si no tocó stop ni objetivo en ese plazo, se cierra al precio de ese momento.'],
+  ['Costos ida y vuelta', 'Costos', 'Comisiones más deslizamiento, entrada y salida. «= 0,16 R» quiere decir que los costos se comen el 16 % de lo que se arriesga en cada operación.'],
+  ['Acierto necesario', 'Acierto necesario para empatar', 'Con este stop, objetivo y costos, el porcentaje de operaciones ganadoras para no perder ni ganar. Abajo, cuánto ganó esta regla en la historia del par con el mismo plan.']
+];
+XP_CARDS.cMtf = {
+  one: 'la regla principal de la última vela cerrada en cada una de las 11 temporalidades, de 1 mes a 1 minuto.',
+  que: 'Un mapa para ver si las temporalidades coinciden. Cada fila es una temporalidad con la regla que se activó en su última vela cerrada.',
+  lee: [
+    '<b>Botones de arriba:</b> color lleno = hay una regla con respaldo; solo una línea de color abajo = el lado de una regla sin respaldo (lectura, no señal).',
+    '<b>Etiqueta de cada fila:</b> «sin señal» (V40, equilibrio), «sin evidencia», «poca muestra (n)» (menos casos de los necesarios para medir), «prometedora» o «con respaldo».',
+    '<b>h=6v · neto:</b> resultado medio histórico de esa regla en ese par a 6 velas, después de costos.',
+    '<b>Δ, RVOL y compras:</b> cambio de la vela, volumen contra lo normal y proporción de compras agresivas.',
+    'Tocá una fila para pasar el Radar a esa temporalidad.'
+  ],
+  uso: 'Para ver si una señal en 1H tiene apoyo en 4H y 1D o si va contra corriente.',
+  ojo: 'Muchas temporalidades «verdes» sin respaldo siguen siendo ruido: lo que cuenta es la etiqueta.'
+};
+
+// v15.5.23 · explicaciones en el lugar · pestañas Gráfico, Paper, Escáner y Edge
+XP_CARDS.cChart = {
+  one: 'velas con volumen y las capas que elijas; «Qué estás viendo», debajo, explica cada cosa dibujada con su valor de ahora.',
+  que: 'El gráfico de precio del par y la temporalidad elegidos. Arriba elegís qué ver: «Simple» (velas, medias, soportes y resistencias, señales), «Niveles» (perfil de volumen y liquidaciones), «Flujo» (VWAP, señales y CVD), «Plan» (stop, objetivo y cono) o «Todo». «Capas ▾» deja prender o apagar cada una.',
+  lee: [
+    '<b>Eje derecho:</b> la etiqueta llena es el precio en vivo y, debajo, cuánto falta para que cierre la vela. Las demás etiquetas son los niveles de las capas prendidas, sin taparse entre sí.',
+    '<b>Tocá una vela</b> para ver sus datos (apertura, máximo, mínimo, cierre, volumen y compras agresivas) en la ficha del gráfico y en la barra de arriba; la línea horizontal marca el precio donde tocaste.',
+    '<b>Arrastrá</b> para ver velas anteriores, <b>pellizcá</b> para acercar o alejar y <b>tocá dos veces</b> para volver al presente («Ahora ▶▶» hace lo mismo).',
+    '<b>Abajo:</b> volumen de cada vela (verde compras agresivas, rojo ventas) y, si está prendido, el CVD.'
+  ],
+  uso: 'Para ver el contexto del precio y los niveles que mencionan las otras tarjetas.',
+  ojo: 'Que el precio toque una línea no es una señal: las señales con respaldo están marcadas con ▲▼ llenos.'
+};
+XP_CARDS.cOscillators = {
+  one: 'osciladores clásicos (RSI, MACD, squeeze) con su lectura de ahora.',
+  que: 'Indicadores que miden la fuerza y la velocidad de los movimientos recientes.',
+  lee: [
+    '<b>RSI (14):</b> de 0 a 100, compara las subas con las bajas de las últimas 14 velas. Cerca de 70 o más = sobrecompra; 30 o menos = sobreventa (las reglas usan umbrales adaptados a cada par). El percentil dice qué tan extremo es el valor de hoy en la historia de este par.',
+    '<b>Divergencia RSI:</b> el precio hace un máximo (o mínimo) nuevo y el RSI no lo acompaña: el impulso se debilita.',
+    '<b>MACD (12, 26, 9):</b> diferencia entre dos medias. Un cruce alcista o bajista marca un cambio de impulso.',
+    '<b>TTM Squeeze:</b> cuando las bandas de Bollinger entran en el canal de Keltner, la volatilidad está comprimida; al soltarse suele venir un movimiento grande.'
+  ],
+  uso: 'Para ver si un movimiento viene perdiendo fuerza o si la volatilidad está por expandirse.',
+  ojo: 'Sobrecompra no quiere decir «va a bajar»: en tendencias fuertes el RSI puede quedarse arriba de 70 mucho tiempo. Los avisos de esta tarjeta se puntúan en el marcador del Anticipo v2.'
+};
+XP_METRICS.cOscillators = [
+  ['RSI \\(14\\)', 'RSI de 14 velas', 'Fuerza relativa de las últimas 14 velas: arriba de 70 sobrecompra, debajo de 30 sobreventa. El percentil dice en qué lugar de su historia está el valor de hoy (80 % = más alto que el 80 % de los días).'],
+  ['Divergencia RSI', 'Divergencia', 'Alcista: el precio marca un mínimo más bajo y el RSI uno más alto. Bajista: precio con máximo más alto y RSI más bajo. Avisa que el impulso se agota, no cuándo gira.'],
+  ['MACD', 'MACD (12, 26, 9)', 'La diferencia entre la media de 12 y la de 26 velas, y su promedio de 9. Cruce alcista: la diferencia pasa por arriba de su promedio; bajista, por abajo.'],
+  ['TTM Squeeze', 'TTM Squeeze', 'Compresión de volatilidad: las bandas de Bollinger quedaron adentro del canal de Keltner. Cuando se libera, el precio suele moverse fuerte hacia algún lado.']
+];
+XP_CARDS.cSR = {
+  one: 'los techos (resistencias) y pisos (soportes) donde el precio frenó varias veces, con su fuerza.',
+  que: 'Busca los giros del precio (máximos y mínimos locales), agrupa los que están cerca en zonas y cuenta cuántas veces el precio llegó y rebotó.',
+  lee: [
+    '<b>R1, R2, R3:</b> las resistencias más cercanas arriba del precio; <b>S1, S2, S3:</b> los soportes más cercanos abajo.',
+    '<b>Zona:</b> el rango de precios de cada nivel (no es una línea exacta). El porcentaje es la distancia al precio de ahora.',
+    '<b>Toques y fuerza:</b> 4 toques o más (o 3 si cambió de papel) = «Fuerte»; 2–3 = «Moderado»; 1 = «Inicial». El tope que se muestra es «12+».',
+    '<b>🔄 Flip:</b> el nivel cambió de papel (un techo roto que pasó a ser piso, o al revés). Suele ser un nivel vigilado.',
+    '<b>EN ZONA:</b> el precio está ahora dentro de esa zona.'
+  ],
+  uso: 'Para ubicar stops del otro lado de una zona y objetivos antes de la siguiente.',
+  ojo: 'Los niveles se rompen: un soporte con 12 toques también puede ceder. Los avisos de esta tarjeta se puntúan en el marcador.'
+};
+XP_METRICS.cSR = [
+  ['Resistencias', 'Resistencias', 'Zonas arriba del precio donde antes frenó al subir. La más cercana (R1) es la primera que tendría que superar.'],
+  ['Soportes', 'Soportes', 'Zonas abajo del precio donde antes frenó al bajar. S1 es la primera que tendría que perforar.']
+];
+XP_CARDS.cLiqSummary = {
+  one: 'dónde se estima que se liquidarían los traders apalancados, por período, y hacia qué lado hay más.',
+  que: 'Con los máximos y mínimos recientes y el interés abierto, estima a qué precios se cerrarían a la fuerza posiciones con 10x, 25x, 50x y 100x. Borra las zonas que el precio ya barrió.',
+  lee: [
+    '<b>Período:</b> 24H y 3D para la liquidez fresca (intradía); 7D para swing; 30D y 90D para los bolsones grandes.',
+    '<b>Imán #1:</b> el nivel con más liquidez estimada, su tamaño, la distancia y el apalancamiento dominante.',
+    '<b>Arriba (cortos) y abajo (largos):</b> los niveles clave de cada lado. El precio suele ir a buscar los bolsones grandes.',
+    '<b>Resumen:</b> cuánta liquidez estimada hay de cada lado. Mucho más de un lado = asimetría de imán.'
+  ],
+  uso: 'Para anticipar hacia dónde puede «tirar» el precio en un barrido y dónde no poner el stop.',
+  ojo: 'Es una estimación con fórmulas (los exchanges no publican las posiciones). Los montos son relativos, no dólares reales.'
+};
+XP_METRICS.cLiqSummary = [
+  ['Liquidez abierta estimada', 'Liquidez abierta estimada', 'Suma de lo que se liquidaría en todo el período, y cómo se reparte entre largos y cortos.'],
+  ['Mayor nivel individual', 'Mayor nivel individual', 'El bolsón estimado más grande de un solo nivel de precio.']
+];
+XP_CARDS.cFootprint = {
+  one: 'cada operación que llega en vivo, agrupada por precio: dónde compraron y vendieron a mercado dentro de la vela.',
+  que: 'Toma las operaciones de Binance en tiempo real (aggTrade) y las suma por escalón de precio, separando compras agresivas (al precio de venta) y ventas agresivas (al de compra).',
+  lee: [
+    '<b>Ventas / Compras agresivas:</b> cuánto se vendió y compró a mercado en cada precio.',
+    '<b>Delta:</b> compras menos ventas en ese precio. Positivo = ganaron los compradores ahí.',
+    '<b>IMB COMPRA / IMB VENTA:</b> desequilibrio de 3 a 1 o más: un lado dominó ese precio.',
+    '<b>POC VIVO:</b> el precio con más volumen desde que se empezó a capturar.'
+  ],
+  uso: 'Para ver si una suba se apoya en compras agresivas o si hay absorción (mucho volumen sin que el precio avance).',
+  ojo: 'Solo cuenta lo capturado desde que abriste la pestaña («Reiniciar» empieza de cero).'
+};
+XP_CARDS.cPaper = {
+  one: 'el simulador: opera con dinero ficticio para medir las señales antes de arriesgar plata real.',
+  que: 'Cada operación virtual usa la misma entrada, stop y objetivo que el plan, y se controla con velas de 1 minuto. Está aislado de tu diario real.',
+  lee: [
+    '<b>Capital virtual y P&L:</b> el saldo ficticio y la ganancia o pérdida total, cerrada y abierta.',
+    '<b>Acierto:</b> qué porcentaje de operaciones cerró en ganancia. Con objetivo a 2R, alcanza con poco más de 33 % para empatar antes de costos.',
+    '<b>PF (factor de ganancia):</b> lo ganado dividido lo perdido. Mayor a 1 = gana; desde 1,2, con margen.',
+    '<b>Expectancy:</b> resultado medio por operación.',
+    '<b>Máx. drawdown:</b> la peor caída del capital desde un máximo.',
+    '<b>Auditoría en vivo:</b> las condiciones para pasar a capital real: 30 operaciones o más, resultado medio positivo con 95 % de confianza, PF de 1,20 o más y caída máxima menor al 15 %.'
+  ],
+  uso: 'Para saber si una estrategia funciona de verdad, sin perder dinero, antes de usarla con capital real.',
+  ojo: 'Con menos de 30 operaciones, cualquier resultado puede ser suerte.'
+};
+XP_METRICS.cPaper = [
+  ['Capital Virtual', 'Capital virtual', 'El saldo del simulador. Arranca en 10.000 USDT y no es dinero real.'],
+  ['P&L Total', 'Resultado total', 'Ganancia o pérdida de todas las operaciones virtuales cerradas, en USDT y en porcentaje del capital.'],
+  ['P&L Abierto', 'Resultado abierto', 'Ganancia o pérdida de las posiciones que siguen abiertas, al precio de ahora.'],
+  ['Acierto', 'Acierto', 'Porcentaje de operaciones cerradas en ganancia y el factor de ganancia (lo ganado dividido lo perdido).'],
+  ['Expectancy', 'Resultado medio', 'Lo que dejó, en promedio, cada operación. Positivo de forma sostenida = la estrategia gana.'],
+  ['Máx\\. Drawdown', 'Caída máxima', 'La peor baja del capital desde un máximo, contando las posiciones abiertas a precio de mercado.']
+];
+XP_CARDS.cPortRisk = {
+  one: 'cuánto se parecen tus posiciones a estar comprado en Bitcoin y los frenos automáticos de pérdida.',
+  que: 'Mide la correlación y la beta del par contra BTC, el riesgo sugerido según la volatilidad y los límites de pérdida diaria y semanal.',
+  lee: [
+    '<b>Correlación vs BTC:</b> de −1 a 1; cerca de 1 = se mueve igual que Bitcoin.',
+    '<b>Beta vs BTC:</b> cuánto se mueve por cada 1 % de BTC. 1,5x = si BTC cae 2 %, esta suele caer 3 %.',
+    '<b>Exposición Beta-BTC:</b> tus posiciones abiertas expresadas como si fueran BTC.',
+    '<b>Riesgo vol-targeting:</b> el riesgo por operación sugerido para que la volatilidad diaria quede en tu objetivo.',
+    '<b>Kill switch:</b> si las pérdidas cerradas del día o la semana superan el porcentaje que pongas, bloquea operaciones nuevas.'
+  ],
+  uso: 'Para no tener tres posiciones que en realidad son la misma apuesta a Bitcoin y para cortar a tiempo una mala racha.',
+  ojo: 'La correlación cambia: en las caídas fuertes casi todo se mueve igual que BTC.'
+};
+XP_METRICS.cPortRisk = [
+  ['Correlación vs BTC', 'Correlación con Bitcoin', 'De −1 a 1: cuánto acompaña este par a Bitcoin. Cerca de 1 = casi lo mismo.'],
+  ['Beta vs BTC', 'Beta', 'Cuánto se mueve este par por cada 1 % que se mueve Bitcoin.'],
+  ['Exposición Beta-BTC', 'Exposición equivalente', 'Tus posiciones abiertas convertidas a «BTC equivalentes» usando la beta.'],
+  ['Riesgo Vol-Targeting', 'Riesgo sugerido', 'El porcentaje de capital a arriesgar por operación para que la volatilidad diaria quede en el objetivo configurado.'],
+  ['PnL 24h', 'Resultado 24 h / 7 días', 'Ganancia o pérdida cerrada en el último día y la última semana, la base del kill switch.']
+];
+XP_CARDS.cBt = {
+  one: 'la prueba histórica de las reglas en este par y temporalidad, separando lo que entrena de lo que se prueba.',
+  que: 'Opera hacia atrás todas las reglas con el mismo plan (entrada en la apertura siguiente, stop, objetivo y costos), pero solo usa reglas que tenían respaldo con los datos anteriores a cada tramo.',
+  lee: [
+    '<b>C · Walk-forward 3 tramos:</b> entrena con lo viejo y prueba en lo nuevo, tres veces, sin que la prueba mire datos de la prueba. Es el modo más honesto.',
+    '<b>B · Examen 60/40:</b> entrena con el 60 % más viejo y prueba en el 40 % más reciente.',
+    '<b>A · Sin filtro de evidencia:</b> opera todas las reglas: sirve para ver cuánto empeora sin el filtro.',
+    '<b>«Ninguna regla superó la validación»:</b> no hay nada para operar en este par y temporalidad; no operar también protege el capital.',
+    'Si una vela toca stop y objetivo a la vez, se cuenta el stop (lo peor).'
+  ],
+  uso: 'Para saber si las reglas que ves activas tuvieron ventaja real fuera de muestra en este par.',
+  ojo: 'El pasado no garantiza el futuro, pero una regla que no ganó en la prueba no tiene por qué ganar ahora.'
+};
+XP_CARDS.cRules = {
+  one: 'las 70 reglas de la app, con su condición, su hipótesis y su evidencia en este par a cada plazo.',
+  que: 'Cada regla es una condición objetiva sobre la vela cerrada (volumen, mechas, rango, flujo, medias). Para cada una, la app mide qué pasó después en la historia del par, a 1, 3, 6, 12 y 24 velas.',
+  lee: [
+    '<b>Filtros:</b> «Activas ahora» (las de la última vela cerrada), «Con respaldo», «Prometedoras» y por tipo.',
+    '<b>Condición e hipótesis:</b> qué tiene que pasar en la vela y qué se supone que indica. «Última cerrada… → se cumple»: el chequeo con los números de hoy.',
+    '<b>Por plazo (1v, 3v, 6v…):</b> n = cuántas veces se dio; acierto con su intervalo; neto = resultado medio después de costos y su t; exceso = mejor que una vela cualquiera, con su p; mitades = si funcionó en las dos mitades de la historia.',
+    '<b>Veredicto:</b> «con respaldo» (gana neto, es significativo y estable), «prometedora» (bien pero con poca muestra), «sin evidencia» o «no cubre costos».'
+  ],
+  uso: 'Para entender por qué una señal tiene o no tiene respaldo.',
+  ojo: 'Con 70 reglas y varios plazos, alguna va a parecer buena por casualidad: por eso el respaldo exige significancia, estabilidad entre mitades y costos.'
+};
+XP_CARDS.cSelf = {
+  one: 'una prueba automática de que cada fórmula detecta lo que dice detectar.',
+  que: 'Arma velas sintéticas con un escenario conocido (por ejemplo, un spring) y verifica que se active la regla correcta. ✓ = la detectó.',
+  lee: ['Cada fila: el escenario, el nombre de la regla y las reglas que se activaron con esas velas. Si alguna no se activara, aparecería con ✗.'],
+  uso: 'Para confiar en que las reglas miran lo que dicen mirar.',
+  ojo: 'Prueba las fórmulas, no la ventaja: que una regla detecte un spring no quiere decir que el spring sea rentable.'
+};
+XP_CARDS.cAlarmLog = {
+  one: 'todas las alarmas que sonaron, con su explicación, hasta que las borres.',
+  que: 'Cada alarma (señal validada, aviso de nivel, montaje, alerta de precio) queda guardada con hora, par y el texto que explica por qué sonó.',
+  lee: ['Cada alarma queda con la hora, el par, la temporalidad y la explicación de por qué sonó. Los avisos sin validar también se puntúan solos en el marcador del Anticipo v2.'],
+  uso: 'Para revisar después qué pasó y aprender qué avisos sirven.',
+  ojo: 'Que una alarma haya sonado no quiere decir que hubiera que operar.'
+};
+XP_CARDS.cMagScan = {
+  one: 'busca en varios pares cuáles están cerca de un bolsón de liquidaciones o apoyados en un soporte o resistencia fuerte.',
+  que: 'Corre el mapa de liquidaciones y los soportes y resistencias en tus favoritas o en las 12 más líquidas, y las ordena por cercanía.',
+  lee: ['Cada par muestra su imán de liquidaciones más cercano y su soporte o resistencia más próximo, con la distancia.'],
+  uso: 'Para encontrar rápido dónde puede haber un barrido o un rebote.',
+  ojo: 'Los imanes son estimaciones y los niveles se rompen.'
+};
+XP_CARDS.cAlerts = {
+  one: 'qué hace sonar la alarma: señales confirmadas, montajes, avisos y precios que vos elijas.',
+  que: 'La alarma fuerte suena, se ve en pantalla y queda en el historial con su explicación. «Probar sirena» la hace sonar para que verifiques el volumen.',
+  lee: [
+    '<b>Señales confirmadas (con respaldo):</b> al cierre de una vela, si se activa una regla con ventaja medida. Elegí compras, ventas, ambas o ninguna.',
+    '<b>Montajes:</b> spring, upthrust o bobina armándose antes del cierre (aviso, no regla).',
+    '<b>Avisos sin validar:</b> soportes y resistencias, RSI, 7 pilares desde 75, imán, on-chain y titulares. Suenan 2 veces al entrar en la condición y se puntúan en el marcador.',
+    '<b>Alertas de precio:</b> cuando el precio sube o baja a un valor, o se mueve un porcentaje.'
+  ],
+  uso: 'Para no tener que mirar la pantalla todo el tiempo.',
+  ojo: 'Un aviso sin validar es un «mirá esto», no una orden.'
+};
+XP_CARDS.cScan = {
+  one: 'busca en hasta 25 pares las reglas activas con evidencia, en varias temporalidades a la vez.',
+  que: 'Para cada par y temporalidad elegidos, analiza la última vela cerrada y mide la evidencia de las reglas activas, con costos.',
+  lee: [
+    '<b>Temporalidades:</b> todas, intradía, swing o macro.',
+    '<b>Filtros:</b> «Con respaldo» (solo ventaja medida), «Respaldo + Prometedoras», «Confluencia 2+» (la misma dirección en dos o más temporalidades), compras o ventas.',
+    'Tocá un resultado para abrirlo en el Radar.'
+  ],
+  uso: 'Para encontrar oportunidades con evidencia en otros pares sin revisarlos uno por uno.',
+  ojo: 'Si no aparece nada con respaldo, no hay nada: no bajes el filtro para «encontrar algo».'
+};
+XP_CARDS.cRisk = {
+  one: 'cuánto comprar para que, si toca el stop, pierdas solo el porcentaje de capital que elegiste.',
+  que: 'Tamaño de la posición = capital × riesgo % ÷ distancia entre entrada y stop. «Usar el plan» completa entrada, stop y objetivo con el plan del Radar.',
+  lee: [
+    '<b>Capital y riesgo:</b> con 1.000 USDT y 1 %, la pérdida máxima por operación es 10 USDT.',
+    '<b>Entrada y stop:</b> cuanto más lejos el stop, más chica la posición, para arriesgar lo mismo.',
+    '<b>Objetivo:</b> calcula la relación ganancia/riesgo y el resultado si llega.'
+  ],
+  uso: 'Para que ninguna operación pueda hacerte mucho daño.',
+  ojo: 'El stop puede ejecutarse peor que el precio puesto si el mercado salta (deslizamiento).'
+};
+XP_CARDS.cDiary = {
+  one: 'tus operaciones reales guardadas desde el plan, con seguimiento automático de stop y objetivo.',
+  que: 'Desde el plan del Radar, «Guardar en el diario» registra la operación; la app revisa con las velas si tocó stop, objetivo o venció.',
+  lee: ['Cada fila muestra cómo va o cómo terminó (stop, objetivo o vencimiento) y su resultado. Podés copiarlo o descargarlo en CSV.'],
+  uso: 'Para medir tu propio resultado con la misma vara que el simulador.',
+  ojo: 'El seguimiento usa velas: no sabe a qué precio ejecutaste realmente.'
+};
+XP_CARDS.cOpps = {
+  one: 'solo las señales que pasaron el Laboratorio de Ventaja: probadas en todo el universo de pares, con costos y fuera de muestra.',
+  que: 'El «libro de ventajas»: las combinaciones de regla y temporalidad que le ganaron al azar después de costos en muchos pares a la vez, con corrección por haber probado muchas cosas.',
+  lee: [
+    'Si está vacío, primero hay que correr el Laboratorio (abajo).',
+    '<b>Vigilancia:</b> encendida, revisa esos pares en segundo plano y avisa cuando se activa una ventaja validada.',
+    'Cada oportunidad muestra la regla, el par, la temporalidad y su resultado fuera de muestra.'
+  ],
+  uso: 'Es la lista más exigente de la app: lo que aparece acá tiene la mejor evidencia disponible.',
+  ojo: 'Validado no es garantizado: el libro vence y hay que volver a correr el laboratorio.'
+};
+XP_CARDS.cCross = {
+  one: 'compara hoy entre sí a las criptos más líquidas para ver hacia dónde rota el dinero.',
+  que: 'Ordena las monedas por fuerza relativa contra Bitcoin, funding y volatilidad, en un puntaje combinado.',
+  lee: ['La guía «📘 ¿Qué es el Ranking…?» de abajo explica cada columna con ejemplos.'],
+  uso: 'Para elegir en qué moneda mirar señales: las que suben más que BTC cuando BTC sube.',
+  ojo: 'La fuerza relativa de 24 h cambia rápido.'
+};
+XP_CARDS.cCompare = {
+  one: 'hasta 12 criptos lado a lado: tendencia, fuerza contra BTC, 7 pilares, soportes y resistencias e imán.',
+  que: 'Corre el análisis principal en varias monedas a la vez y las pone en una tabla.',
+  lee: ['Elegí las monedas (o Top 6, Top 12, Favoritas) y tocá «Comparar ahora».'],
+  uso: 'Para ver de un golpe cuál está mejor ubicada.',
+  ojo: 'Los 7 pilares no tienen ventaja medida.'
+};
+XP_CARDS.cLab = {
+  one: 'prueba cada regla en muchos pares a la vez, con costos y validación fuera de muestra, y arma el libro de ventajas.',
+  que: 'En vez de medir una regla en un solo par (donde puede ganar por suerte), la mide en el universo de pares líquidos agrupado, con los costos reales y una corrección por la cantidad de pruebas.',
+  lee: [
+    '<b>Universo:</b> cuántos pares y con qué filtros (volumen mínimo, spread).',
+    '<b>Temporalidades:</b> en temporalidades cortas los costos se comen más de cada operación (≈0,38 R en 15m contra 0,03 R en 1D).',
+    '<b>Salida a validar:</b> el plan con el que se prueba (cada salida distinta cuenta como otra prueba).',
+    '<b>α fuera de muestra:</b> el nivel de exigencia, corregido por cuántas configuraciones probaste en 30 días.'
+  ],
+  uso: 'Es la forma más honesta que tiene la app de encontrar una ventaja real.',
+  ojo: 'Correr el laboratorio muchas veces con distintas opciones hasta que algo «pase» es sobreajustar: la corrección por corridas lo penaliza.'
+};
+
+// v15.5.23 · motor de las explicaciones en el lugar. Cada tarjeta lleva arriba «Cómo leerla» (una línea siempre visible; al tocarla, la
+// explicación completa con «Ahora:» en palabras simples) y cada número tiene su ⓘ: al tocarla, la explicación aparece ahí mismo, debajo
+// del número. Se vuelve a poner sola cada vez que la tarjeta se redibuja, y recuerda qué dejaste abierto.
+var XP_PRE = '^[^A-Za-z0-9ÁÉÍÓÚÑÜáéíóúñü¿±]*';
+var XP_RE = {};
+function xpRe(src) { return XP_RE[src] || (XP_RE[src] = new RegExp(XP_PRE + src, 'i')); }
+var XP_ST = null;
+function xpSt() {
+  if (!XP_ST) { try { XP_ST = JSON.parse(localStorage.getItem('vsa_xp_v1') || '{}') || {}; } catch (e) { XP_ST = {}; } }
+  return XP_ST;
+}
+function xpSave() { try { localStorage.setItem('vsa_xp_v1', JSON.stringify(XP_ST || {})); } catch (e) {} }
+function xpTxt(el) { return el ? String(el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+function xpNum(s) { if (s == null) return NaN; var t = String(s).replace(/\u2212/g, '-').replace(/\./g, '').replace(',', '.').replace(/[^\d.+-]/g, ''); return parseFloat(t); }
+var XP_NOW = {
+  cAnticipo: function (card) {
+    var t = xpTxt(card), out = '';
+    var m = t.match(/(LECTURA ALCISTA|LECTURA BAJISTA|LEVE LECTURA ALCISTA|LEVE LECTURA BAJISTA|EQUILIBRIO|SESGO ALCISTA|SESGO BAJISTA|NEUTRAL)/);
+    var noSk = /Sin ventaja direccional medida/i.test(t), base = t.match(/tasa base de los últimos \d+ días, (\d+) %/);
+    if (m) out = 'los factores marcan «' + m[1].toLowerCase() + '»';
+    if (noSk) out += (out ? ', ' : '') + 'pero en este par esa lectura no le ganó a la tasa base: es una descripción, no una probabilidad' + (base ? '; la probabilidad honesta de suba a 6 velas es ' + base[1] + ' %' : '');
+    var sp = t.match(/(Spring armado|Upthrust armado|Bobina armada|Aceptación (?:sobre|bajo) el valor(?:, en duda)?)/); if (sp) out += '. Montaje a la vista: ' + sp[1].toLowerCase() + ' (su resultado no está medido)';
+    return out ? out + '.' : '';
+  },
+  cQuickRead: function (card) {
+    var t = xpTxt(card);
+    if (/MERCADO MIXTO/i.test(t)) return 'las piezas básicas no coinciden (suman entre −1 y +1): conviene esperar a que cierre una vela que defina.';
+    if (/FAVORABLE PARA LONGS/i.test(t)) return 'dos o más piezas apuntan arriba: el contexto acompaña compras, pero buscá una regla con respaldo antes de entrar.';
+    if (/DEFENSIVO|FAVORABLE PARA SHORTS/i.test(t)) return 'dos o más piezas apuntan abajo: en Spot, no comprar o proteger lo que tenés.';
+    if (/Evento Macro/i.test(t)) return 'hay un dato macro de EE.UU. cerca: mejor no abrir posiciones nuevas hasta que pase.';
+    return '';
+  },
+  cOscillators: function (card) {
+    var t = xpTxt(card), out = [];
+    var r = t.match(/RSI \(14\):\s*([\d,]+)/); if (r) { var v = xpNum(r[1]); out.push('RSI ' + r[1] + (v >= 70 ? ' (sobrecompra)' : v <= 30 ? ' (sobreventa)' : ' (zona neutra)')); }
+    var m = t.match(/CRUCE (ALCISTA|BAJISTA) MACD/i); if (m) out.push('el MACD acaba de cruzar ' + (/ALCISTA/i.test(m[1]) ? 'para arriba' : 'para abajo'));
+    if (/Sin divergencia activa/i.test(t)) out.push('sin divergencias'); else if (/Divergencia (alcista|bajista)/i.test(t)) out.push('hay una ' + t.match(/Divergencia (alcista|bajista)/i)[0].toLowerCase());
+    if (/Sin compresión extrema/i.test(t)) out.push('volatilidad sin compresión extrema'); else if (/SQUEEZE ACTIVO|compresión activa/i.test(t)) out.push('volatilidad comprimida (squeeze)');
+    return out.length ? out.join(', ') + '.' : '';
+  },
+  cSR: function (card) {
+    var t = xpTxt(card), out = [];
+    var r = t.match(/R1 · ([\d.,]+)[^]*?([+][\d,]+%)[^]*?(\d+\+?) toque/); if (r) out.push('la primera resistencia está en ' + r[1] + ' (' + r[2] + ', ' + r[3] + ' toques)');
+    var s2 = t.match(/S1 · ([\d.,]+)[^]*?([\u2212-][\d,]+%)[^]*?(\d+\+?) toque/); if (s2) out.push('el primer soporte en ' + s2[1] + ' (' + s2[2] + ', ' + s2[3] + ' toques)');
+    if (/EN ZONA/.test(t)) out.push('el precio está ahora dentro de una zona');
+    return out.length ? out.join('; ') + '.' : '';
+  },
+  cIgnition: function (card) {
+    var pils = Array.prototype.slice.call(card.querySelectorAll('.ig-pil')); if (!pils.length) return '';
+    var buy = [], sell = [], both = [], none = [];
+    pils.forEach(function (p) {
+      var name = xpTxt(p.querySelector('b')).replace(/^[✅⚪]\s*/, ''), t = xpTxt(p);
+      if (/▲ COMPRA/.test(t)) buy.push(name); else if (/▼ VENTA/.test(t)) sell.push(name); else if (/suma a los dos/.test(t)) both.push(name); else none.push(name);
+    });
+    var t = xpTxt(card), mb = t.match(/Puntaje COMPRA\s*(\d+)\/100/i), ms = t.match(/Puntaje VENTA\s*(\d+)\/100/i);
+    var b = mb ? +mb[1] : null, s = ms ? +ms[1] : null, out = '';
+    if (b != null && s != null) {
+      out = 'compra ' + b + ' y venta ' + s + ' de 100. ';
+      out += (b >= 55 || s >= 55) ? 'El lado ' + (b >= s ? 'comprador' : 'vendedor') + ' llegó a 55: el motor arma niveles; antes de operar, mirá si el Plan tiene respaldo. ' : 'Ningún lado llega a 55: no hay gatillo. ';
+    }
+    if (buy.length) out += 'Suman a compra: ' + buy.join(', ') + '. ';
+    if (sell.length) out += 'Suman a venta: ' + sell.join(', ') + '. ';
+    if (both.length) out += both.join(', ') + ': suma a los dos lados. ';
+    if (none.length) out += 'No suman: ' + none.join(', ') + '.';
+    return out;
+  },
+  cAnticipo2: function (card) {
+    var t = xpTxt(card), out = [];
+    var m = t.match(/En 6 velas \(([^)]+)\) la banda del 80 % es ±([\d,]+) %/); if (m) out.push('en las próximas 6 velas (' + m[1] + ') el precio se mueve menos de ±' + m[2] + ' % en 8 de cada 10 casos');
+    var pt = t.match(/movimiento típico \(la mediana, ±([\d,]+) %\): (\d+) %/);
+    if (pt) out.push((+pt[2] >= 60 ? 'se espera más movimiento que lo normal' : +pt[2] <= 40 ? 'se espera menos movimiento que lo normal' : 'se espera un movimiento normal') + ' (' + pt[2] + ' % de superar ±' + pt[1] + ' %)');
+    var rg = t.match(/(ADENTRO|AFUERA)\s*·/i); if (rg) out.push('el régimen de varias semanas dice ' + rg[1].toUpperCase() + (rg[1].toUpperCase() === 'AFUERA' ? ': la regla estaría en USDT' : ': la regla estaría comprada'));
+    var ph = t.match(/Probabilidad honesta de suba: (\d+) %/); if (ph) out.push('la dirección no tiene ventaja: la probabilidad honesta de suba es ' + ph[1] + ' %, cerca de una moneda');
+    else if (/le ganó a la climatología/.test(t)) out.push('en esta serie la dirección le ganó a la tasa base: es la excepción, seguila en el marcador antes de arriesgar');
+    return out.length ? out.join('; ') + '.' : '';
+  },
+  cMicro: function (card) {
+    var t = xpTxt(card), out = [];
+    var f = t.match(/Funding \(8h\)\s*([+\u2212-]?[\d,]+) %/);
+    if (f) { var v = xpNum(f[1]); out.push('funding ' + f[1] + ' % (' + (v <= -0.005 ? 'los cortos pagan: combustible si sube' : v >= 0.025 ? 'los largos pagan caro: exceso de largos' : 'neutro') + ')'); }
+    var o = t.match(/Flujo OI vs Precio\s*([^·]+?)\s+contratos/i); if (o) { var ot = o[1].trim(); out.push('en 24 h: ' + (/^[A-ZÁÉÍÓÚ]{2}/.test(ot) ? ot : ot.charAt(0).toLowerCase() + ot.slice(1))); }
+    var ls = t.match(/([\d,]+) % cuentas Long/); if (ls) out.push(ls[1] + ' % de las cuentas de perpetuos está comprada');
+    return out.length ? out.join('; ') + '.' : '';
+  },
+  cForming: function (card) {
+    var t = xpTxt(card), out = [];
+    var a = t.match(/Desde la apertura\s*([+\u2212-][\d,]+) %\s*([+\u2212-]?[\d,]+) ATR/);
+    if (a) out.push('la vela va ' + a[1] + ' % (' + a[2].replace(/^[+\u2212-]/, '') + ' ATR' + (Math.abs(xpNum(a[2])) >= 1 ? ', un movimiento grande para una sola vela' : '') + ')');
+    var r = t.match(/Ritmo de volumen\s*([\d,]+)x/); if (r) out.push('con ' + r[1] + 'x el volumen normal' + (xpNum(r[1]) >= 1.5 ? ' (alto)' : xpNum(r[1]) <= 0.7 ? ' (bajo)' : ''));
+    var c = t.match(/Compras agresivas\s*([\d,]+) %/); if (c) out.push(c[1] + ' % de compras agresivas (' + (xpNum(c[1]) >= 55 ? 'dominan las compras' : xpNum(c[1]) <= 45 ? 'dominan las ventas' : 'parejo') + ')');
+    var tr = t.match(/Transcurrido\s*(\d+) %/); if (tr) out.push('lleva el ' + tr[1] + ' % de su tiempo' + (+tr[1] >= 85 ? ': lo que ves es casi el cierre' : ': todavía puede cambiar mucho'));
+    return out.length ? out.join(', ') + '.' : '';
+  },
+  cPlan: function (card) {
+    var t = xpTxt(card), top = t.slice(0, 400);
+    var spotOut = /En spot, leída como salida/i.test(t);
+    if (!/Entrada/.test(t) && !spotOut && !/sin evidencia|respaldo|prometedora/i.test(top)) return 'no hay una regla activa con plan en la última vela cerrada de esta temporalidad.';
+    if (spotOut) return 'la regla activa es de venta y en Spot no se abre un corto: se lee como salida (si tenés la moneda, cuánto rindió seguir teniéndola después de esta señal). ' + (/sin evidencia/i.test(top) ? 'No tiene evidencia en este par: no es motivo para vender.' : /respaldo/i.test(top) ? 'Tiene respaldo: es un motivo para reducir o tomar ganancias.' : '');
+    var out = /con respaldo|respaldo/i.test(top) && !/sin respaldo/i.test(top) ? 'la regla tiene respaldo medido en este par: el plan es operable, con el tamaño que te dé la calculadora de riesgo.'
+      : /prometedora/i.test(top) ? 'la regla es prometedora pero sin muestra suficiente: para probar en Paper, no con plata real.'
+      : /sin evidencia/i.test(top) ? 'la regla no tiene evidencia en este par: el plan es solo geometría (entrada, stop y objetivo bien calculados), no una señal para operar.' : '';
+    if (/Bloqueado por/i.test(t)) out += ' Además, el filtro de régimen la bloquea porque va contra la tendencia de la temporalidad mayor.';
+    return out;
+  },
+  cVerdict: function (card) {
+    var t = xpTxt(card), out = [];
+    var r = t.match(/(RISK-ON|RISK-OFF|NEUTRAL)[\s\S]*?([\d,]+) % de las que se movieron (suben|bajan)/); if (r) out.push(r[1] + ': el ' + r[2] + ' % de las criptos que se movieron ' + r[3]);
+    if (/SEÑALES SIN RESPALDO/i.test(t)) out.push('hay reglas activas pero ninguna con ventaja verificada: hoy no hay nada para operar con respaldo');
+    else if (/CON RESPALDO/i.test(t)) out.push('hay al menos una regla con respaldo: mirá el Plan de esa temporalidad');
+    return out.length ? out.join('; ') + '.' : '';
+  },
+  cSessions: function (card) {
+    var t = xpTxt(card), m = t.match(/Sesión activa:\s*\S*\s*([^·]+?)\s*·/), f = t.match(/LIQUIDEZ (\w+) \(típico ([\d,]+)x\)/i), out = [];
+    if (m) out.push('estás en ' + m[1].trim());
+    if (f) out.push('con liquidez ' + f[1].toLowerCase() + ' (' + f[2] + 'x el volumen promedio)' + (/BAJA/i.test(f[1]) ? ': las órdenes grandes mueven más el precio y los movimientos pueden ser erráticos' : ''));
+    return out.length ? out.join(', ') + '.' : '';
+  }
+};
+function xpCardHtml(id, card) {
+  var g = XP_CARDS[id]; if (!g) return '';
+  var now = ''; try { now = XP_NOW[id] ? XP_NOW[id](card) : ''; } catch (e) { now = ''; }
+  var open = !!xpSt()['c:' + id];
+  return '<details class="xp-card" data-xpk="' + id + '"' + (open ? ' open' : '') + '><summary><span class="xp-ic">📘</span><span class="xp-one"><b>Cómo leerla:</b> ' + g.one + '</span></summary><div class="xp-body">' +
+    (now ? '<p class="xp-now"><b>Ahora:</b> ' + now + '</p>' : '') +
+    '<p><b>Qué es.</b> ' + g.que + '</p>' +
+    (g.lee && g.lee.length ? '<p><b>Cómo se lee.</b></p><ul>' + g.lee.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' : '') +
+    (g.uso ? '<p><b>Para qué sirve.</b> ' + g.uso + '</p>' : '') +
+    (g.ojo ? '<p class="xp-ojo"><b>Ojo:</b> ' + g.ojo + '</p>' : '') +
+    (XP_METRICS[id] ? '<p class="xp-tip">Cada número de esta tarjeta tiene su <span class="xpi-demo">i</span>: tocala y la explicación aparece ahí mismo.</p>' : '') +
+    '</div></details>';
+}
+function xpHost(btn, card) {
+  var el = btn.parentElement, tr = el.closest('tr');
+  if (tr && card.contains(tr)) return tr;
+  var cur = el;
+  for (var d = 0; d < 6 && cur && cur !== card; d++) {
+    var par = cur.parentElement; if (!par || par === card) break;
+    var sib = 0;
+    for (var c = par.firstElementChild; c; c = c.nextElementSibling) if (c !== cur && c.tagName === cur.tagName && c.className === cur.className && !c.classList.contains('xp-m')) sib++;
+    if (sib >= 1 && cur.className && !/^(b|i|span|em)$/i.test(cur.tagName)) return cur;
+    cur = par;
+  }
+  var blk = el;
+  while (blk && blk !== card && /^(B|I|SPAN|EM|STRONG|SMALL)$/.test(blk.tagName)) blk = blk.parentElement;
+  return blk && blk !== card ? blk : el;
+}
+function xpShowBox(card, id, k, btn) {
+  if (!btn) return;
+  var key = id + '|' + k; btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true');
+  if (card.querySelector('[data-xpbox="' + key + '"]')) return;
+  var host = xpHost(btn, card), m = XP_METRICS[id][k];
+  var inner = '<button type="button" class="xp-x" data-xpm="' + key + '" aria-label="Cerrar explicación">✕</button><b>' + m[1] + '.</b> ' + m[2];
+  var node;
+  if (host.tagName === 'TR') {
+    node = document.createElement('tr'); node.className = 'xp-tr'; node.setAttribute('data-xpbox', key);
+    node.innerHTML = '<td colspan="' + Math.max(1, host.children.length) + '"><div class="xp-m">' + inner + '</div></td>';
+  } else {
+    var par = host.parentElement, cs = par ? getComputedStyle(par) : null;
+    if (cs && cs.display.indexOf('flex') >= 0 && cs.flexWrap === 'nowrap' && cs.flexDirection.indexOf('row') === 0 && par !== card) { host = par; par = host.parentElement; cs = par ? getComputedStyle(par) : null; }
+    node = document.createElement('div'); node.className = 'xp-m'; node.setAttribute('data-xpbox', key); node.innerHTML = inner;
+    if (cs && cs.display.indexOf('grid') >= 0) { node.style.gridColumn = '1 / -1'; par.style.gridAutoFlow = 'row dense'; }
+    else if (cs && cs.display.indexOf('flex') >= 0) node.style.flexBasis = '100%';
+  }
+  host.after(node);
+}
+function xpMetrics(card, id, ms) {
+  var have = card.querySelectorAll('.xpi').length;
+  if (have && card._xpN === have) return;
+  var st = xpSt(), found = {};
+  var w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+    var p = n.parentElement;
+    if (!p || p.closest('.xp-card, .xp-m, .xpi, button, select, option, textarea, script, style, .card-head, .qr-title, summary, .ch-leg')) return NodeFilter.FILTER_REJECT;
+    var t = n.nodeValue; if (!t || t.length > 220 || !t.trim()) return NodeFilter.FILTER_SKIP;
+    return NodeFilter.FILTER_ACCEPT;
+  } });
+  var nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(function (n) {
+    var t = n.nodeValue.trim();
+    for (var k = 0; k < ms.length; k++) {
+      if (found[k] || !xpRe(ms[k][0]).test(t)) continue;
+      found[k] = true;
+      var p = n.parentElement, key = id + '|' + k, b = p.querySelector(':scope > .xpi[data-xpm="' + key + '"]');
+      if (!b) {
+        b = document.createElement('button'); b.type = 'button'; b.className = 'xpi'; b.setAttribute('data-xpm', key);
+        b.setAttribute('aria-label', 'Qué es: ' + ms[k][1]); b.setAttribute('aria-expanded', 'false');   // la «i» va por CSS: no se mezcla con el texto de la tarjeta
+        n.after(b);
+      }
+      if (st['m:' + key]) xpShowBox(card, id, k, b);
+      break;
+    }
+  });
+  card._xpN = card.querySelectorAll('.xpi').length;
+}
+function xpId(card) { return card ? card.id || card.getAttribute('data-xp') || '' : ''; }
+function xpDecorate(card) {
+  var id = xpId(card); if (!id) return;
+  var g = XP_CARDS[id], ms = XP_METRICS[id];
+  if (!g && !ms) return;
+  if (g && !card.querySelector('.xp-card')) {
+    var h = card.querySelector(':scope > .card-head') || card.querySelector('.card-head') || card.querySelector('.qr-title');
+    var tmp = document.createElement('div'); tmp.innerHTML = xpCardHtml(id, card);
+    var node = tmp.firstChild;
+    if (h) h.after(node); else card.prepend(node);
+  }
+  if (ms) xpMetrics(card, id, ms);
+}
+function xpDecorateAll() { document.querySelectorAll('.view .card[id], .view .card[data-xp]').forEach(xpDecorate); }
+(function xpWire() {
+  if (typeof document === 'undefined') return;
+  // la ⓘ y el ✕ no disparan lo que hace la tarjeta al tocarla (cambiar de temporalidad, abrir otra pestaña)
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.xpi, .xp-x');
+    if (b) {
+      e.preventDefault(); e.stopPropagation();
+      var key = b.getAttribute('data-xpm'), card = b.closest('.card'); if (!key || !card) return;
+      var st = xpSt(), on = !st['m:' + key];
+      if (b.classList.contains('xp-x')) on = false;
+      st['m:' + key] = on; xpSave();
+      if (on) xpShowBox(card, key.split('|')[0], +key.split('|')[1], card.querySelector('.xpi[data-xpm="' + key + '"]'));
+      else {
+        card.querySelectorAll('[data-xpbox="' + key + '"]').forEach(function (x) { x.remove(); });
+        var bb = card.querySelector('.xpi[data-xpm="' + key + '"]'); if (bb) { bb.classList.remove('on'); bb.setAttribute('aria-expanded', 'false'); }
+      }
+      return;
+    }
+    var all = e.target.closest && e.target.closest('[data-xpall]');
+    if (all) {
+      var open = all.getAttribute('data-xpall') === '1', view = all.closest('.view'), st2 = xpSt();
+      (view || document).querySelectorAll('.xp-card').forEach(function (d) { d.open = open; st2['c:' + d.getAttribute('data-xpk')] = open; });
+      xpSave(); return;
+    }
+    if (e.target.closest && e.target.closest('.xp-card, .xp-m')) e.stopPropagation();
+  }, true);
+  document.addEventListener('toggle', function (e) {
+    var d = e.target; if (!d || !d.classList || !d.classList.contains('xp-card')) return;
+    var st = xpSt(), k = 'c:' + d.getAttribute('data-xpk'); if (!!st[k] !== d.open) { st[k] = d.open; xpSave(); }
+  }, true);
+  // una barra por pestaña para abrir o cerrar todas las explicaciones
+  document.querySelectorAll('.view').forEach(function (v) {
+    if (v.querySelector(':scope > .xp-bar')) return;
+    var bar = document.createElement('div'); bar.className = 'xp-bar';
+    bar.innerHTML = '<span>📘 Cada tarjeta explica qué mide en «Cómo leerla», y cada número tiene su <span class="xpi-demo">i</span>: tocala y la explicación aparece ahí mismo.</span><button type="button" data-xpall="1">Abrir todas</button><button type="button" data-xpall="0">Cerrar todas</button>';
+    v.prepend(bar);
+  });
+  // se vuelve a poner sola cada vez que una tarjeta se redibuja, antes de que se vea (sin parpadeo)
+  if (typeof MutationObserver !== 'undefined') {
+    var mo = new MutationObserver(function (muts) {
+      var seen = [];
+      for (var i = 0; i < muts.length; i++) {
+        var t = muts[i].target, el = t.nodeType === 1 ? t : t.parentElement;
+        var card = el && el.closest ? el.closest('.view .card[id], .view .card[data-xp]') : null, cid = xpId(card);
+        if (card && seen.indexOf(card) < 0 && (XP_CARDS[cid] || XP_METRICS[cid])) seen.push(card);
+      }
+      seen.forEach(xpDecorate);
+    });
+    mo.observe(document.querySelector('.app') || document.body, { childList: true, subtree: true });
+  }
+  setTimeout(xpDecorateAll, 300);
+})();
 window.VSAUI = { S: S, render: render, loadDemo: loadDemo, planFor: planFor, planText: planText, journalCsv: journalCsv,
   runLab: runLab, refreshOpps: refreshOpps, buildOpps: buildOpps, vigilTick: vigilTick, openPaperTrade: openPaperTrade, paperEquity: paperEquity, reconcileOne: reconcileOne, buildServerConfig: buildServerConfig,
   // v15.5.17: utilidades puras para las pruebas automáticas
@@ -13507,7 +14538,9 @@ window.VSAUI = { S: S, render: render, loadDemo: loadDemo, planFor: planFor, pla
     // v15.5.20
     avStatsTxt: avStatsTxt, emaStruct: emaStruct, formingWatch: formingWatch, ignition: computeDirectionalIgnition, hmTarget: hmTarget,
     // v15.5.22
-    renderAnticipo: renderAnticipo, currentForecast: currentForecast } };
+    renderAnticipo: renderAnticipo, currentForecast: currentForecast,
+    // v15.5.23
+    xpDecorateAll: xpDecorateAll, chLegendHtml: chLegendHtml, liveForming: liveForming } };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 

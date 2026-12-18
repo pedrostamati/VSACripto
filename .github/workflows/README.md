@@ -1,6 +1,43 @@
-# VSA & Orderflow v15.5.22 · Anticipo validado
+# VSA & Orderflow v15.5.23 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.5.23 · Capturas del 17/12 a las 20:57 (ya con la v15.5.22)
+**Gráfico nuevo para el celular**
+- Arriba se elige qué ver: «Simple» (velas, medias 21/50/200, soportes y resistencias cercanos, señales), «Niveles» (POC/VAH/VAL, perfil de volumen, liquidaciones), «Flujo» (VWAP, señales y CVD), «Plan» (stop, objetivo y cono) o «Todo». «Capas ▾» prende o apaga cada una. Arranca en «Simple» una sola vez.
+- Las etiquetas van en el eje derecho, ordenadas por importancia y sin taparse; las que no entran se omiten. El perfil de volumen pasó a la izquierda y las liquidaciones a una franja angosta junto al eje (antes pintaban todo el fondo y tapaban las últimas velas).
+- El precio en vivo está siempre en el eje, con lo que falta para el cierre de la vela. El 17/12 la etiqueta de ETH mostraba 1.474,13 (el cierre de la última vela visible) con el precio en 1.437,10. La vela abierta ahora sigue a cada operación (cierre, máximo y mínimo; el volumen sigue por REST cada 15 s).
+- Tocar una vela muestra una cruz con su ficha (apertura, máximo, mínimo, cierre, volumen y compras) y el precio donde tocaste; tocar dos veces o «Ahora ▶▶» vuelve al presente. Controles debajo del gráfico, con botones más grandes.
+- Debajo, «Qué estás viendo» explica cada capa visible en palabras simples, con sus valores de ahora (por ejemplo: «el precio está arriba de la 21 y la 21 arriba de la 50: el corto plazo va para arriba»).
+
+**Explicaciones en el lugar**
+- Cada tarjeta de las cinco pestañas tiene arriba «Cómo leerla»: una línea siempre visible y, al tocarla, qué es, cómo se lee, para qué sirve, qué no dice y una lectura de «Ahora» en palabras simples (7 pilares, Anticipo v2, Anticipo, Veredicto, Microestructura, Vela en formación, Plan, Sesiones, osciladores, soportes y resistencias…).
+- Cada número importante tiene su ⓘ: al tocarla, la explicación aparece debajo de ese número, en la misma tarjeta, y queda abierta aunque la tarjeta se redibuje. Tocarla no dispara lo que hace la tarjeta (cambiar de temporalidad, por ejemplo).
+- Cada pestaña tiene «Abrir todas / Cerrar todas».
+
+**Corregido**
+1. Spring y upthrust del cierre: decían «A 0,05 ATR del mínimo de 20 velas (44.756,16)… Si lo perfora» con la vela abierta ya en 44.526,84. Ahora dicen que la vela abierta ya lo perforó, hasta dónde, y que se confirma si cierra arriba; la nota de la vela abierta no repite el mismo montaje como si fuera otro.
+2. «En la lectura pesa más el HTF 4H (medias 50/200) (abajo)»: ahora «…, que tira abajo».
+3. Marcador: la cobertura dice si cumple, cubre de más (bandas más anchas de lo necesario) o cubre de menos. El 17/12 mostraba 91 % con IC 81–97 % sin decirlo.
+4. Reloj de temporalidades: «gira en 144 h» y «sin giro en 24 h» pasaron a «a 144 h ya no» y «mismo lado hasta 24 h», con su explicación.
+5. Anticipo v2: si la vela abierta pasó también la banda de 6 velas, lo dice (la fila decía «ya afuera ↓» y el texto no).
+6. Autoprueba: muestra cada escenario con el nombre de su regla (V01 y V02 todavía decían «con volumen bajo»).
+7. Alertas: el selector «Apagada / Solo Compra / Solo Venta / Compra y Venta» se salía 16 px de la pantalla (ya pasaba en la v15.5.22).
+
+**Revisado y correcto**
+- Funding +0,0038 % en los 7 pilares y +0,0037 % en Microestructura: es la misma estimación que Binance actualiza todo el tiempo, leída con segundos de diferencia.
+- RISK-ON 87 % con Fear & Greed 8: miden cosas distintas (cuántas suben hoy contra el ánimo acumulado).
+
+**Cómo actualizar**
+1. Reemplazá en el repo `index.html`, `sw.js`, `manifest.json` y `README.md` (el backend no cambió desde la v15.5.21).
+2. El push de `index.html` dispara «Compilar App Android (APK)»; si no arranca, corrélo desde Actions → Run workflow.
+3. Instalá el APK nuevo encima del anterior. Al pie de la pantalla tiene que decir «Versión v15.5.23».
+
+**Verificado**
+- Gráfico (Spot y Futuros): los cinco atajos, etiquetas sin encimarse y dentro del panel, una sola etiqueta de precio en vivo igual al precio, la vela abierta siguiendo al precio, tocar, arrastrar, «Ahora ▶▶», dos toques, paso único a «Simple» y leyenda que explica cada capa sin valores vacíos. Sin fallas.
+- Explicaciones: las 31 tarjetas de las cinco pestañas tienen su «Cómo leerla»; las ⓘ aparecen en los números, la explicación sale en la misma tarjeta, sigue abierta cuando la tarjeta se redibuja y tocarla no cambia la temporalidad; con todas abiertas, nada se sale de los 360 px. Sin fallas.
+- Recorrido completo Spot y Futuros (BTC, ETH y SOL; 1D, 4H y 1H) con las invariantes de la v15.5.22 y las nuevas (sin dos paréntesis, reloj con palabras claras, spring/upthrust que dicen lo que ya hizo la vela abierta, veredicto de cobertura, una guía por tarjeta): sin fallas ni errores de página.
+- Alertas, avisos, imán, marcador, muestra efectiva, planes Spot y Futuros, Futuros en vivo y pestañas: sin fallas. La prueba del marcador atrapó un error de esta misma versión antes de entregarla (el veredicto de cobertura rompía la tabla cuando había pronósticos de dirección) y quedó corregido.
 
 ## v15.5.22 · Capturas del 17/12 (Spot BTC 1H, 12:25–12:26)
 Las capturas eran de la **v15.5.20**: lo de la v15.5.21 (marcador que entra en el celular, Sharpe en dos filas, umbrales de los pilares, un sonido por movimiento, montajes con su nivel, V01/V02, «al revés») todavía no estaba en el teléfono.
