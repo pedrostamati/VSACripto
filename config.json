@@ -53,5 +53,8 @@
   "priceAlerts": [],
   "edgeBook": null,
   "dailyReportEnabled": true,
-  "dailyReportHourUtc": 12
+  "dailyReportHourUtc": 12,
+  "especialistaOn": true,
+  "especialistaRiskPct": 2.0,
+  "especialistaCapPct": 40.0
 }

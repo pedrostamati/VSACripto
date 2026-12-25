@@ -1,6 +1,69 @@
-# VSA & Orderflow v15.5.23 · Anticipo validado
+# VSA & Orderflow v15.6 · Anticipo validado
 
 Terminal cuantitativa autocontenida (Web, PWA, Android APK y Backend 24/7 en C# .NET 8) impulsada por APIs públicas gratuitas.
+
+## v15.6 · 💰 Estrategia validada BTC·ETH (25/12/2026)
+Parte de la v15.5.24, que no se había subido al repo: incluye todos sus arreglos (prima de Coinbase con precio viejo, signo del Brier Skill, ATR que dice de qué vela es, ⓘ en su lugar, aviso flotante escondido).
+
+**Nuevo**
+1. **Tarjeta «💰 Estrategia validada · BTC y ETH»**, la primera del Radar. Es la regla diaria del «Especialista BTC·ETH» de Pulso Pro: la única que, en unas 250.000 simulaciones, ganó dinero después de comisiones en los dos períodos probados (2018–2022 y 2023–2026) y cayó mucho menos que comprar y mantener.
+   - **Reglas:** BTC compra cuando el cierre diario supera el mayor de los 20 cierres anteriores con volumen ≥ 1,5× su media de 20 días; ETH compra cuando la SuperTrend (10 · 3 ATR) está alcista y el cierre supera la EMA 20. Las dos, solo con el cierre sobre su SMA 200 y BTC sobre la suya. Venta: vela diaria que cierra bajo la EMA 20. Se decide al cierre (21:00 hora argentina) y se opera en la apertura siguiente. Siempre Spot y velas diarias, sin importar el par o la temporalidad elegidos arriba.
+   - **Qué hacer hoy**, para BTC y para ETH, en palabras: comprar, vender, mantener o esperar en USDT, y por qué (filtros SMA 200 y BTC, volumen, SuperTrend).
+   - **Precio exacto** que tiene que superar o perder el cierre de hoy. Se sabe de antemano: cerrar bajo la EMA 20 de hoy es lo mismo que cerrar bajo la de ayer; cerrar sobre la SMA 200 es superar el promedio de los últimos 199 cierres; el volumen mínimo es 1,5 × la suma de los últimos 19 días ÷ 18,5.
+   - **Tu tamaño:** capital, riesgo (1, 2 o 3 %) y tope por moneda (30, 40 o 60 %): cuánto comprar si hay señal, en USDT y en unidades.
+   - **Historia real** día por día con las velas de Binance desde 2018 (todo, 2018–2022 y 2023 en adelante): ganancia anual, caída máxima, ganancia/caída, operaciones, acierto, factor de beneficio, tiempo invertido, años, robustez por mitades, curva contra comprar y mantener, últimas operaciones y CSV.
+   - **Alarma a las 21:00** si BTC o ETH dan compra o venta (suena hasta silenciarla, queda en el historial y sale por Telegram si está configurado en Ajustes). Una sola vez por vela.
+   - **Por qué esta y no 1 hora:** el resumen del estudio (259 estrategias diarias, ~490.000 variantes, 24 métodos de salida y 234 indicadores en 11 temporalidades) con la tabla por temporalidad.
+2. **Plan operativo:** una línea con lo que dijo el estudio de temporalidades sobre la temporalidad elegida (por ejemplo, en 1H ganó en los dos períodos el 6 % de las combinaciones en BTC y el 4 % en ETH; en 1D, el 84 % y el 75 %).
+3. **Monitor 24/7 (Telegram):** al cierre diario manda «★ COMPRA CONFIRMADA» o «★ VENTA CONFIRMADA» de BTC o ETH con el motivo, qué hacer, el tamaño de referencia y el precio de salida, una sola vez por vela. El reporte diario y el mensaje de prueba suman el estado de la estrategia. Nuevo archivo `VsaMonitor/Especialista.cs`; en `config.json`, `especialistaOn` (prendida por defecto), `especialistaRiskPct` y `especialistaCapPct`. Para probar sin Telegram: `ESP_SELFTEST=1`.
+
+**Verificado**
+- El motor de la tarjeta da exactamente los mismos números que Pulso Pro con los mismos datos (04/03/18 → 21/12/26, capital 1.000, riesgo 2 %, tope 40 %, 0,15 % por lado): +12,49 % por año, caída máxima −10,55 %, 94 operaciones (BTC 27, ETH 67), factor de beneficio 3,90, acierto 43,6 %, comisiones 93,50; mitades +16,67 % y +8,46 %; año por año idéntico.
+- El monitor en C# y la app calculan los mismos niveles con la vela del 24/12/26 (BTC: SMA 200 68.596,27, EMA 20 48.537,01, máximo de 20 cierres 50.433,05, volumen mínimo 44.431; ETH: 2.039,07, 1.519,57, SuperTrend 1.654,25) y la misma última señal (venta del 07/10/26). Con las 2.000 velas que baja el monitor, las señales desde julio de 2022 son idénticas a las de la historia completa.
+- App en el navegador (celular de 360 y 390 px, tema oscuro y claro): la tarjeta es la primera del Radar, tiene «Cómo leerla», sus ⓘ y el botón de plegar; la historia, el tamaño, la alarma (suena una sola vez por vela) y la nota del Plan funcionan; sin desbordes ni errores de página.
+- El monitor compila con .NET 8 sin advertencias.
+
+**Cómo actualizar**
+1. Reemplazá en la raíz del repo `index.html`, `sw.js`, `manifest.json`, `README.md` y `config.json`, y en `VsaMonitor/` los archivos `Program.cs` y `Models.cs`; agregá el nuevo `VsaMonitor/Especialista.cs`.
+2. El push de `index.html` dispara «Compilar App Android (APK)» y el de `VsaMonitor/**` recompila el monitor; si alguno no arranca, corrélo desde Actions → Run workflow.
+3. Instalá el APK nuevo encima del anterior. Al pie de la pantalla tiene que decir «Versión v15.6».
+4. Para ver ya mismo el estado de la estrategia en Telegram: Actions → «VSA & Orderflow v4.0 Monitor» → Run workflow con «Enviar mensaje de prueba» en 1.
+
+## v15.5.24 · Capturas del 19/12, 14:58–15:01 (BTC Spot 1H, con la v15.5.23)
+**Corregido**
+1. **Prima de Coinbase con un precio de hace dos horas.** El 19/12 Coinbase no tuvo operaciones de BTC-USD entre las 13:01 y las 15:13 (hora de Buenos Aires): su ticker seguía dando 47.159,99, que es el precio del último trade. La app lo comparaba con el precio de Binance de ese momento (46.815) y mostraba «Coinbase +0,73 %» en el pilar «Spot vs Perps» (una prima así es rarísima: lo normal es entre −0,1 % y +0,15 %). Ahora:
+   - se lee la hora del último trade de Coinbase (con el reloj corregido contra el servidor de Binance); con más de 5 minutos, la tarjeta Multi-exchange dice «sin operar» y «Coinbase no registra operaciones desde las HH:MM…», y el pilar dice «Coinbase sin operar: no se usa»;
+   - una prima de más de ±0,6 % solo se usa si Kraken (también en dólares) la confirma; si no, «dudoso» y no suma;
+   - Kraken se toma por la punta media del libro (su último trade no trae hora);
+   - el monitor 24/7 hace lo mismo en las alertas de Telegram: «🌐 Coinbase: sin operar desde las HH:MM UTC (último precio viejo, no se usa)».
+   Importa porque esa prima decide si el pilar spot suma: con el dato viejo, una prima de +0,73 % habría frenado el lado venta aunque el CVD spot cayera.
+2. **Brier Skill del Anticipo v2 con un t del signo contrario.** Mostraba «+0,01 %» con «t −0,03». El t promediaba grupos de 5 pronósticos y el último grupo, incompleto, pesaba como uno entero; cuando el Brier Skill está cerca de cero eso podía invertir el signo. Ahora la media del t es la de todos los pronósticos (la misma del Brier Skill) y la varianza pesa cada grupo por su tamaño: con grupos iguales da exactamente lo mismo que antes. En 3.000 series simuladas casi en empate, la cuenta vieja daba el signo contrario en 85 y la nueva en ninguna. Además, el número va en verde o rojo solo si el t es significativo (|t| ≥ 1,65); si no, en gris y con «empate».
+3. **«ATR al 72 %» en los 7 pilares y «ATR al 76 %» en la bobina.** Las dos cuentas eran correctas y usan la última vela cerrada, pero entre una captura y otra cerró la vela de las 15:00 (con velas reales: la de las 13:00 tenía el ATR al 72 % de su media y la de las 14:00 al 76 %). Sin decir la vela, parecía una contradicción. Ahora: «ATR al 72 % de su media en la vela 13:00», «(vela 14:00, la última cerrada)» y, con NR7, «la vela 13:00 fue la más angosta de 7».
+4. **Explicaciones (ⓘ) mal ubicadas.**
+   - Quedaban entre el rótulo y su número («Vol: ⓘ 0,89x», «Deriva Kalman ⓘ+0,106 %/vela», «Bobina ⓘ90/100»): ahora van después del número y su unidad.
+   - La de «Medias 50/200:» se la llevaba el subtítulo «medias 50/200» del factor HTF: los subtítulos ya no reciben ⓘ y la de «Medias 50/200:» quedó en su fila.
+   - En los 7 pilares la ⓘ caía en el renglón de la etiqueta «▲ COMPRA»: ahora va arriba a la derecha de cada pilar.
+   - La barra «Abrir todas / Cerrar todas» ocupaba cuatro renglones: ahora es una sola línea.
+   - En la Lectura Rápida, la guía quedaba entre el veredicto y sus motivos: ahora va debajo de los motivos.
+   - En los pilares, el título ya no llega a la ⓘ y el contenido arranca arriba (antes quedaba centrado y con aire de más).
+5. **Pastilla oscura abajo, en el centro.** El aviso flotante («Copiado», «Marcador borrado»…) escondido asomaba unos 9 px por debajo, porque bajarlo un 140 % de su alto no alcanzaba a sacarlo de la pantalla. Ahora además se vuelve invisible hasta que aparece.
+
+**Revisado y correcto (recalculado con las velas reales de esos momentos)**
+- Aprendizaje adaptativo «t −2,31» el 17/12 y el 19/12: n pasó de 149 a 156 y el Brier Skill de −7,47 % a −7,18 %; el t dio −2,312 y −2,315, que redondean igual.
+- «P(>típ.) 53 %» en 1, 6 y 24 velas: la volatilidad pronosticada estaba cerca de su mediana (percentil 39–42 %). El 17/12 estaba alta (percentil 74–85 %) y daba 66/67/73 %.
+- Suma de los 7 pilares, funding, L/S, niveles de liquidación, ATR de los imanes y el «cumple» del marcador.
+
+**Cómo actualizar**
+1. Reemplazá en el repo `index.html`, `sw.js`, `manifest.json`, `README.md` y `VsaMonitor/Program.cs` (esta vez cambió el monitor 24/7: la prima de Coinbase de las alertas de Telegram).
+2. El push de `index.html` dispara «Compilar App Android (APK)» y el de `VsaMonitor/Program.cs` recompila el monitor en su próxima corrida; si alguno no arranca, corrélo desde Actions → Run workflow.
+3. Instalá el APK nuevo encima del anterior. Al pie de la pantalla tiene que decir «Versión v15.5.24».
+
+**Verificado**
+- Pruebas nuevas de la v15.5.24, en Spot y en Futuros: Coinbase (las funciones y la app entera con un Coinbase sin operar desde hace 2 h 40 min: KPI «sin operar», aviso con la hora y pilar sin la prima; después con un trade reciente: la prima vuelve), Brier Skill (mismo signo que su t, color y «empate»), ATR con su vela (bobina, pilar, NR7 y en vivo), ⓘ en las cinco pestañas (ninguna entre un rótulo y su número, ninguna en subtítulos, la de los pilares arriba a la derecha sin tocar el título y sin desbordes, barra en una línea), Lectura Rápida y aviso flotante. Sin fallas.
+- El t del Brier Skill en simulación: en 3.000 series casi en empate la cuenta vieja daba el signo contrario en 85 y la nueva en 0; en 400 series con sesgo, 23 contra 0.
+- Monitor 24/7: compila con .NET 8 y la validación de Coinbase se probó con un trade de hace dos horas, uno reciente, una prima de +0,74 % sin confirmar y una respuesta sin hora.
+- Recorrido completo Spot y Futuros (BTC, ETH y SOL; 1D, 4H y 1H) con las invariantes de antes y las nuevas (Coinbase solo con dato reciente, signo y color del Brier Skill, ATR con su vela, ⓘ en su lugar, guía de la Lectura Rápida): sin fallas ni errores de página.
+- Pruebas de la v15.5.22 y v15.5.23, explicaciones, alertas, avisos, marcador, muestra efectiva, planes Spot y Futuros, Futuros en vivo y pestañas: sin fallas. La prueba de alertas falló la primera vez por cómo arma su escenario: con el precio de hoy, el salto inicial cruzaba la misma zona que después medía (y la app, como corresponde, no repite el aviso de esa zona por 20 minutos). Se corrigió la prueba; la app no cambió en eso.
 
 ## v15.5.23 · Capturas del 17/12 a las 20:57 (ya con la v15.5.22)
 **Gráfico nuevo para el celular**

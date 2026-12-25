@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>VSA &amp; Orderflow v15.5.23 · Anticipo validado &amp; Quant Suite</title>
+  <title>VSA &amp; Orderflow v15.6 · Anticipo validado &amp; Quant Suite</title>
   <meta name="description" content="Terminal cuantitativa VSA &amp; Orderflow v15.5 (Anticipo v2: volatilidad HAR con cobertura medida, régimen diario y marcador en vivo): 70 reglas, Edge Lab OOS con Brier Score, Anticipo calibrado, Ranking Cross-Sectional, Paper Trading y alertas 24/7.">
   <meta name="theme-color" content="#090d16">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -336,8 +336,8 @@ select:focus, input:focus { border-color: var(--acc); box-shadow: 0 0 0 3px var(
 .opts button.on { background: var(--acc); border-color: var(--acc); color: #fff; }
 .set-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 
-.toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(140%); max-width: calc(100% - 24px); background: var(--card2); border: 1px solid var(--line2); color: var(--tx); border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .22s ease; z-index: 80; pointer-events: none; }
-.toast.on { transform: translateX(-50%) translateY(0); }
+.toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(calc(100% + 30px)); max-width: calc(100% - 24px); background: var(--card2); border: 1px solid var(--line2); color: var(--tx); border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .22s ease, opacity .22s ease, visibility 0s linear .22s; z-index: 80; pointer-events: none; opacity: 0; visibility: hidden; }
+.toast.on { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; transition: transform .22s ease, opacity .22s ease, visibility 0s; }
 .ibtn.albtn { position: relative; }
 .ibtn .bdg { position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; border-radius: 999px; background: var(--bear); color: #fff; font-size: 10px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; padding: 0 4px; }
 .al-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px 12px; max-width: 100%; }
@@ -830,9 +830,13 @@ body.help-mode .tabs button,body.help-mode .card-title,body.help-mode .cs-kpi,bo
 .xp-m b{color:var(--tx)}
 .xp-x{position:absolute;right:4px;top:4px;width:24px;height:24px;border:0;background:transparent;color:var(--tx3);font-size:12px;padding:0}
 tr.xp-tr>td{padding:0 4px 6px!important;white-space:normal!important}
-.xp-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;padding:8px 10px;border:1px dashed var(--line2);border-radius:10px;font-size:.78rem;color:var(--tx2);line-height:1.45}
-.xp-bar>span{flex:1 1 200px}
-.xp-bar button{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--tx2);font-weight:700;font-size:.78rem}
+.xp-bar{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;margin:0 0 8px;padding:3px 4px 3px 10px;border:1px dashed var(--line2);border-radius:10px;font-size:.76rem;color:var(--tx2);line-height:1.3}
+.xp-bar>span{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.xp-bar button{flex:0 0 auto;min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--tx2);font-weight:700;font-size:.74rem;white-space:nowrap}
+.ig-pil{position:relative}
+.ig-pil:has(.xpi)>div::before{content:'';float:right;width:22px;height:16px}
+.ig-pil .xpi{position:absolute;top:5px;right:5px;margin:0}
+.ig-pillars .ig-pil{align-items:flex-start}
 
 /* Full Light Theme ([data-theme="light"]) high-contrast fixes */
 [data-theme="light"] .sticky-quote{background:rgba(255,255,255,.97);color:#0f172a;border-bottom-color:#cbd5e1}
@@ -1012,7 +1016,49 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 .osc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;margin-top:6px}
 [data-theme="light"] .rsi-cv{background:#f8fafc;border-color:#cbd5e1}
 
-  </style>
+  /* v15.6 · tarjeta «💰 Estrategia validada · BTC y ETH» */
+#cEsp { border-color: rgba(16,185,129,.5); }
+.esp-top { padding: 0 12px 8px; font-size: .8rem; color: var(--tx2); }
+.esp-intro { padding: 0 12px 10px; font-size: .86rem; line-height: 1.45; }
+.esp-coin { margin: 0 12px 10px; padding: 10px; border: 1px solid var(--line2); border-radius: var(--r2); background: var(--card2); }
+.esp-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 7px; }
+.esp-sym { font-weight: 800; font-size: 1.05rem; }
+.esp-rule { font-size: .76rem; color: var(--tx2); }
+.esp-px { font-family: var(--mono); font-weight: 700; margin-left: auto; }
+.esp-do { font-size: .86rem; line-height: 1.45; margin-bottom: 8px; }
+.esp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px; }
+.esp-k { background: var(--card); border: 1px solid var(--line); border-radius: var(--r3); padding: 6px 8px; min-width: 0; }
+.esp-k > span { display: block; font-size: .72rem; color: var(--tx2); font-weight: 700; }
+.esp-k > b { display: block; font-family: var(--mono); font-size: .92rem; overflow-wrap: anywhere; }
+.esp-k > small { display: block; font-size: .72rem; color: var(--tx3); line-height: 1.3; overflow-wrap: anywhere; }
+.esp-sec { margin: 0 12px 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.esp-st { font-size: .76rem; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: var(--tx2); margin-bottom: 6px; }
+.esp-in { margin-bottom: 6px; max-width: 240px; }
+.esp-sec .opts { margin-bottom: 6px; }
+.esp-note { font-size: .78rem; color: var(--tx2); line-height: 1.42; margin-top: 4px; }
+.esp-sub { font-size: .78rem; color: var(--tx2); margin: 6px 0; line-height: 1.42; }
+.esp-yrs { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.esp-svg { width: 100%; height: auto; display: block; margin-top: 8px; background: var(--card2); border-radius: var(--r3); }
+.esp-l-st { fill: none; stroke: var(--bull); stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+.esp-l-bh { fill: none; stroke: var(--tx3); stroke-width: 1.2; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.esp-grid-l { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.esp-ax { fill: var(--tx3); font-size: 8px; font-family: var(--mono); }
+.esp-leg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .72rem; color: var(--tx2); margin-top: 4px; }
+.esp-sw { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 4px; border-radius: 2px; }
+.esp-sw.st { background: var(--bull); }
+.esp-sw.bh { background: var(--tx3); }
+.esp-sec .tbl-wrap, .esp-ev .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.esp-tbl { width: 100%; border-collapse: collapse; font-size: .78rem; margin-top: 6px; }
+.esp-tbl th, .esp-tbl td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.esp-tbl th { color: var(--tx2); font-size: .7rem; font-weight: 800; }
+.esp-tbl small { color: var(--tx3); }
+.esp-tbl tr.esp-best td { background: var(--bullbg); font-weight: 700; }
+.esp-ev { margin: 0 12px 12px; border: 1px solid var(--line); border-radius: var(--r2); }
+.esp-ev > summary { padding: 9px 10px; font-weight: 700; font-size: .86rem; cursor: pointer; }
+.esp-ev-b { padding: 0 10px 10px; font-size: .82rem; line-height: 1.45; }
+.esp-ev-b p { margin: 6px 0; }
+.esp-plan-note { font-size: .78rem; line-height: 1.42; }
+</style>
 </head>
 <body>
 <div class="app">
@@ -1020,7 +1066,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
     <div class="brand">
       <svg class="logo-img" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><defs><linearGradient id="vsaLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="36" height="36" rx="9" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/><rect x="7" y="19" width="4" height="10" rx="1.5" fill="#38bdf8"/><rect x="13" y="13" width="4" height="16" rx="1.5" fill="url(#vsaLg)"/><rect x="19" y="16" width="4" height="13" rx="1.5" fill="#10b981"/><rect x="25" y="8" width="4" height="21" rx="1.5" fill="#34d399"/><path d="M7 14 L15 9 L21 12 L28 6" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="brand-txt">
-        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.5.23</span></div>
+        <div class="brand-t">VSA &amp; Orderflow <span class="ver">v15.6</span></div>
         <div class="brand-s">Anticipo validado · volatilidad · régimen · marcador en vivo</div>
       </div>
     </div>
@@ -1151,6 +1197,7 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 
     <!-- 1 · RADAR Y EVIDENCIA -->
     <section id="v-radar" class="view on" role="tabpanel">
+      <div class="card" id="cEsp"></div>
       <div class="card" id="cQuickRead"></div>
       <div class="card" id="cIgnition"></div>
       <div class="card" id="cSessions"></div>
@@ -1166,6 +1213,8 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
         <summary>Cómo se calcula todo esto (v15.5 · sin trampas)</summary>
         <div class="method-body">
           <p><b>Solo velas cerradas y cero sesgo de futuro.</b> Cada regla se evalúa sobre velas cerradas (reloj del servidor de Binance). Perfil de volumen (60 velas previas), VWAP anclado, medias, ATR, régimen de volatilidad y puntajes z usan estrictamente datos previos. Entrada siempre en la apertura de la vela siguiente.</p>
+          <p><b>Novedades v15.6:</b> nueva tarjeta <b>💰 Estrategia validada · BTC y ETH</b>, la primera del Radar: la única regla de la app con ganancia probada después de comisiones en los dos períodos probados (2018–2022 y 2023–2026), la misma del «Especialista BTC·ETH» de Pulso Pro (da exactamente sus mismos números). Dice qué hacer hoy con BTC y con ETH, el precio exacto al que tiene que <b>cerrar</b> la vela diaria para comprar o vender, cuánto comprar con tu capital, la historia día por día desde 2018 contra comprar y mantener, y suena a las 21:00 si hay compra o venta (con la app cerrada, el monitor 24/7 manda el mismo aviso por Telegram). El Plan operativo suma una línea con lo que dijo el estudio de temporalidades (234 indicadores en 11 temporalidades, BTC y ETH) sobre la temporalidad elegida.</p>
+          <p><b>Novedades v15.5.24 (capturas del 19/12, 14:58–15:01, BTC 1H con la v15.5.23):</b> <b>Coinbase sin operar</b>: ese día Coinbase no tuvo operaciones de BTC-USD entre las 13:01 y las 15:13, y su último precio (47.159,99) se tomaba como si fuera de ese momento: «Coinbase +0,73 %» en el pilar spot. Ahora se mira la hora del último trade: con más de 5 minutos dice «sin operar desde…» y no se usa; una prima de más de ±0,6 % solo cuenta si Kraken la confirma (lo mismo en las alertas de Telegram del monitor 24/7). <b>Brier Skill del Anticipo v2</b>: «+0,01 %» con «t −0,03» tenían signos contrarios (el último grupo incompleto de pronósticos pesaba como uno entero en el t); ahora el t sale de la misma media y el color es verde o rojo solo si es significativo (si no, gris y «empate»). <b>ATR con su vela</b>: «ATR al 72 %» en los 7 pilares y «al 76 %» en la bobina eran de velas distintas (entre una captura y otra cerró la de las 15:00): cada texto dice ahora de qué vela es. <b>ⓘ en su lugar</b>: después del número y su unidad («Vol: 0,89x ⓘ»), no entre el rótulo y el número; la de «Medias 50/200:» estaba en el subtítulo del factor HTF; en los 7 pilares va arriba a la derecha; la barra «Explicaciones» ocupa una línea y en la Lectura Rápida la guía va debajo de los motivos. <b>Pastilla oscura abajo</b>: el aviso flotante escondido asomaba unos 9 px en el centro de la pantalla; ahora queda invisible hasta que aparece.</p>
           <p><b>Novedades v15.5.23 (capturas del 17/12 a las 20:57, ya con la v15.5.22):</b> <b>gráfico nuevo para el celular</b>: arriba elegís qué ver («Simple», «Niveles», «Flujo», «Plan» o «Todo»; «Capas ▾» prende o apaga cada una), las etiquetas van en el eje sin taparse ni tapar las velas, el precio en vivo está siempre en el eje con lo que falta para el cierre (el 17/12 la etiqueta de ETH decía 1.474,13 con el precio en 1.437,10), la vela abierta sigue a cada operación, al tocar una vela aparece una cruz con sus datos, tocando dos veces volvés al presente y, debajo, «Qué estás viendo» explica cada cosa dibujada con su valor de ahora. Arranca en «Simple» una vez; después respeta lo que elijas. <b>Explicaciones en el lugar</b>: cada tarjeta tiene arriba «Cómo leerla» (qué es, cómo se lee, para qué sirve, qué no dice y una lectura de ahora en palabras simples) y cada número tiene su <i>i</i>: al tocarla, la explicación aparece ahí mismo. Además: el spring o el upthrust del cierre dicen si la vela abierta ya perforó el nivel (decía «si lo perfora» con la vela ya 0,45 ATR debajo); «pesa más el HTF 4H (medias 50/200) (abajo)» ya no lleva dos paréntesis; el marcador dice si la cobertura cumple, cubre de más o de menos (91 % con IC 81–97 % es cubrir de más); el reloj de temporalidades dice «mismo lado hasta 24 h» o «a 144 h ya no» en vez de «gira en 144 h»; el Anticipo v2 avisa si la vela abierta ya pasó también la banda de 6 velas; la autoprueba usa los nombres de las reglas; y el selector de señales de Alertas ya no se sale de la pantalla.</p>
           <p><b>Novedades v15.5.22 (capturas del 17/12, Spot BTC 1H):</b> «Aceptación sobre el valor» (y «bajo el valor») ya no se queda con el cierre: si el precio en vivo volvió adentro del área de valor, el montaje pasa a «en duda» y no suma para ningún lado. A las 12:25 decía «el camino fácil es la liquidez de arriba» con el precio ya debajo del VAH (45.671,91) y la vela abierta armando un upthrust. El Anticipo clásico nombra el spring o el upthrust de la vela abierta también cuando hay montajes del cierre, y avisa si va para el otro lado. El pilar spot/perps dice cuándo el CVD alcanza pero Coinbase lo frena («Coinbase −0,12 %» con CVD +8,9 %). El factor HTF dice qué mide: las medias 50/200 de la temporalidad mayor, no su última vela (marcaba −100 con la vela de 4H subiendo). En los 7 pilares, el número y su unidad ya no se separan al partir el renglón. La versión se ve al pie de la pantalla: las capturas del 17/12 eran de la v15.5.20.</p>
           <p><b>Novedades v15.5.21 (capturas del 14/12, Spot BTC 1H):</b> la tabla del marcador vuelve a entrar en la pantalla: «≈ 27 indep. · de 30» en un renglón ensanchaba la columna y cortaba «Contra la tasa base». Un segundo aviso sin validar del mismo par y para el mismo lado dentro de 2 minutos queda en el historial y en Telegram, pero no vuelve a sonar: a las 11:41 sonaron «PROBANDO SOPORTE» y «MONTAJE · Spring armado» por la misma bajada a 46.843. Los pilares de flujo y de spot/perps dicen cuándo suman, como los otros: el de flujo decía «ShareZ +1,8 · no suma» sin aclarar que la vela tenía que cerrar en la parte alta de su rango. Los montajes Spring y Upthrust dicen el nivel y si los dispara el flujo o una mecha («Si vuelve adentro o no» no decía adentro de qué). V01 y V02 se llaman por lo que miden («con poco volumen»): «falta de compradores» al lado de «compras 55,5 %» parecía una contradicción. El aprendizaje adaptativo marca «al revés» los factores que lee al contrario de lo habitual (compras agresivas como señal de baja). El Sharpe por mitades del régimen va en dos filas.</p>
@@ -1391,7 +1440,9 @@ body.reorder-mode .view .card.drag-over{outline:2px solid #10b981;background:rgb
 </div>
 
   <script>
-/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-17.v15.5.23 (capturas del 17/12 a las 20:57: gráfico rehecho para el celular,
+/* VSA & Orderflow · Alpha & Portfolio Suite · build 2026-12-25.v15.6 (💰 Estrategia validada BTC·ETH: la regla diaria con ganancia probada; estudio de temporalidades en el Plan;
+   de su último trade, t del Brier Skill con el mismo signo que el Brier Skill, ATR con su vela, ⓘ después del número)
+   · antes v15.5.23 (capturas del 17/12 a las 20:57: gráfico rehecho para el celular,
    explicaciones en cada tarjeta y en cada número, spring/upthrust que dicen lo que la vela abierta ya hizo, veredicto de cobertura del marcador)
    · antes v15.5.22 (capturas del 17/12: aceptación del valor contrastada con el precio
    en vivo, spring/upthrust de la vela abierta junto a los montajes del cierre, motivo de Coinbase en spot/perps, HTF con su medida, versión a la vista)
@@ -2989,6 +3040,15 @@ function kalmanLLT(cl) {
   }
   return used >= 20 ? { level: level, slope: slope, se: Math.sqrt(P11) } : null;
 }
+// v15.5.24: rótulo de la vela a la que se refiere un dato («vela 13:00»; en diario o más, «vela 19/12»). Hora de apertura, como en el gráfico.
+var BAR_FMT_T = null, BAR_FMT_D = null;
+function barLabel(t, tfMs) {
+  if (!isNum(t)) return '';
+  try {
+    if (!BAR_FMT_T) { BAR_FMT_T = new Intl.DateTimeFormat('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false }); BAR_FMT_D = new Intl.DateTimeFormat('es-AR', { day: '2-digit', month: '2-digit' }); }
+    return 'vela ' + ((tfMs || 36e5) >= 864e5 ? BAR_FMT_D : BAR_FMT_T).format(new Date(t));
+  } catch (e) { return ''; }
+}
 function forecastNow(an, ctx) {
   ctx = ctx || {};
   if (!an || an.n < 40 || !an.feats || !an.c) return null;
@@ -3083,7 +3143,8 @@ function forecastNow(an, ctx) {
   }
   if (coil >= 0.52) {
     var lean = coilDir > 0.15 ? ' Los factores se inclinan arriba (lectura sin ventaja medida).' : coilDir < -0.15 ? ' Los factores se inclinan abajo (lectura sin ventaja medida).' : ' Sin lado preferido.';
-    setups.push({ id: 'coil', side: coilDir > 0.15 ? 1 : coilDir < -0.15 ? -1 : 0, title: 'Bobina · volatilidad comprimida', detail: 'ATR al ' + Math.round(volComp * 100) + ' % de su media y volumen seco. La volatilidad tiende a volver a su media (medido en el Anticipo v2); cuándo y para qué lado, no.' + lean });
+    var coilBar = barLabel(an.c[i].t, i > 0 ? an.c[i].t - an.c[i - 1].t : 36e5);
+    setups.push({ id: 'coil', side: coilDir > 0.15 ? 1 : coilDir < -0.15 ? -1 : 0, title: 'Bobina · volatilidad comprimida', detail: 'ATR al ' + Math.round(volComp * 100) + ' % de su media' + (coilBar ? ' (' + coilBar + ', la última cerrada)' : '') + ' y volumen seco. La volatilidad tiende a volver a su media (medido en el Anticipo v2); cuándo y para qué lado, no.' + lean });
   }
   if (isNum(x.pMove10) && isNum(x.dr10Z)) {
     if (x.pMove10 > 0.55 && x.dr10Z < -0.85) setups.push({ id: 'cvdDn', side: -1, title: 'Divergencia de delta en suba', detail: 'El precio subió en 10 velas pero el delta agresivo quedó atrás. Es una divergencia sin validar: falta el cierre de rechazo y no está medido qué sigue en este par.' });
@@ -3314,7 +3375,7 @@ function forecastCalibrate(an, reg) {
 root.VSA = { v: 9, FUND_LO: FUND_LO, FUND_HI: FUND_HI, monteCarlo: monteCarlo, TF: TF, normSf: normSf, tSf: tSf, tInvSf: tInvSf, htfRegimeSeries: htfRegimeSeries, labAllowed: labAllowed, tradeSeries: tradeSeries, labPool: labPool, labAdd: labAdd, labFinalize: labFinalize, labSignalsAt: labSignalsAt, clusterStat: clusterStat, hurstRS: hurstRS, htfFor: htfFor, regimeOf: regimeOf, regimeAllows: regimeAllows, adaptiveBounds: adaptiveBounds, TFMAP: TFMAP, ANCHOR_TXT: ANCHOR_TXT, HORIZONS: HORIZONS, RULES: RULES, RMAP: RMAP, START: START, START_SHORT: START_SHORT, startFor: startFor, SCEN: SCEN, ruleItems: ruleItems,
   isNum: isNum, mean: mean, sdev: sdev, median: median, wilson: wilson, bhMark: bhMark, mulberry32: mulberry32, hashStr: hashStr,
   emaSeries: emaSeries, smaSeries: smaSeries, atrSeries: atrSeries, rsiSeries: rsiSeries, vwapSeries: vwapSeries, anchorKey: anchorKey, flowSeries: flowSeries,
-  rvolSeries: rvolSeries, zPrev: zPrev, slopeNorm: slopeNorm, profileAt: profileAt, nextRefLevels: nextRefLevels,
+  rvolSeries: rvolSeries, zPrev: zPrev, slopeNorm: slopeNorm, profileAt: profileAt, nextRefLevels: nextRefLevels, barLabel: barLabel,
   analyze: analyze, evidence: evidence, labelOf: labelOf, bestEvFor: bestEvFor, fwd: fwd, backtest: backtest, simTrade: simTrade, walkForward: walkForward, walkForwardRolling: walkForwardRolling, verdict: verdict, forecastNow: forecastNow, forecastCalibrate: forecastCalibrate,
   formula: formula, pickPrimary: pickPrimary, scenario: scenario, baseSeries: baseSeries,
   fnum: fnum, fP: fP, fsig: fsig, fpct: fpct, fx: fx, fatr: fatr, fpx: fpx, fz: fz, fshare: fshare, fvol: fvol, decimalsFor: decimalsFor };
@@ -3566,11 +3627,15 @@ function dirSkill(c, h, fcAt, opts) {
     up += e.y; k++;
   });
   // t por bloques de 5 evaluaciones consecutivas (robusto a autocorrelación de errores)
-  var B = 5, bs = [];
-  for (var q = 0; q < gains.length; q += B) { var s = 0, m = 0; for (var w = q; w < Math.min(q + B, gains.length); w++) { s += gains[w]; m++; } bs.push(s / m); }
-  var mb = 0; bs.forEach(function (x) { mb += x; }); mb /= bs.length;
-  var vb = 0; bs.forEach(function (x) { vb += (x - mb) * (x - mb); }); vb /= Math.max(1, bs.length - 1);
-  var tG = vb > 0 ? mb / Math.sqrt(vb / bs.length) : NaN;
+  // v15.5.24: la media es la de TODAS las evaluaciones (Σ ganancia = Brier clima − Brier modelo: mismo signo que el Brier Skill) y la
+  // varianza de esa media suma cada bloque según su tamaño (antes el último bloque, incompleto, pesaba como uno entero y el t podía
+  // salir con el signo contrario: «+0,01 %» con «t −0,03»). Con bloques iguales da exactamente lo mismo que antes.
+  var B = 5, nG = gains.length, gSum = 0, nb = 0, ssB = 0;
+  gains.forEach(function (x) { gSum += x; });
+  var gMean = nG ? gSum / nG : NaN;
+  for (var q = 0; q < nG; q += B) { var s = 0, m = 0; for (var w = q; w < Math.min(q + B, nG); w++) { s += gains[w]; m++; } nb++; ssB += (s - m * gMean) * (s - m * gMean); }
+  var vMean = nb > 1 ? ssB / (nG * nG) * nb / (nb - 1) : NaN;
+  var tG = vMean > 0 ? gMean / Math.sqrt(vMean) : NaN;
   // AUC
   var srt = ev.map(function (e) { return [e.p, e.y]; }).sort(function (a, b) { return a[0] - b[0]; }), rs = 0, pos = 0, neg = 0;
   for (var r = 0; r < srt.length;) { var j = r; while (j + 1 < srt.length && srt[j + 1][0] === srt[r][0]) j++; var rk = (r + j) / 2 + 1; for (var z = r; z <= j; z++) { if (srt[z][1]) { pos++; rs += rk; } else neg++; } r = j + 1; }
@@ -3661,7 +3726,7 @@ function trackStats(list) {
   return by;
 }
 
-var API = { v: '15.5.23', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
+var API = { v: '15.6', absBar: absBar, ridgeFit: ridgeFit, ridgePredict: ridgePredict, quantile: quantile, harPrep: harPrep, harX: harX, harY: harY, harForecast: harForecast,
   tsmomRule: tsmomRule, TS_L: TS_L, dirSkill: dirSkill, trackKey: trackKey, trackResolve: trackResolve, trackStats: trackStats, trackWeights: trackWeights, wilson: wilson };
 root.VSA2 = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3671,7 +3736,7 @@ root.VSA2 = API;
    ============================================================================ */
 (function (root) {
 'use strict';
-var VSA_BUILD = 'v15.5.23';
+var VSA_BUILD = 'v15.6';
 if (typeof window !== 'undefined' && window.__vsaDidBoot && window.__vsaBuild !== VSA_BUILD) {
   window.__vsaBuild = VSA_BUILD;
   try { location.reload(); } catch (eR) {}
@@ -5458,11 +5523,30 @@ function computeDeribitSummary(items, spotPx) {
 }
 
 // --- 4. MULTI-EXCHANGE: COINBASE PREMIUM + KRAKEN + BYBIT + CVD SPOT VS PERPS ---
-function computeMultiExchange(spotKl, perpKl, cbPx, krPx, bybitFr, binFr) {
+// v15.5.24: Coinbase puede quedar sin operar (mantenimiento o pausa del libro). Su «price» es el ÚLTIMO trade, y el 19/12 tenía más de
+// 2 horas (47.159,99 fijo de 13:01 a 15:13): la app mostró «Coinbase +0,73 %» y lo sumó al pilar spot. Ahora se mira la hora de ese
+// trade: con más de 5 minutos el dato se descarta («sin operar desde…»), y una prima mayor a ±0,6 % solo se usa si Kraken (también en
+// dólares) la confirma.
+var CB_MAX_AGE_S = 300, CB_MAX_PREM = 0.6;
+function cbPremState(cbRaw, ageS, krSpreadPct) {
+  if (!isNum(cbRaw)) return 'nd';
+  if (isNum(ageS) && ageS > CB_MAX_AGE_S) return 'stale';
+  if (Math.abs(cbRaw) > CB_MAX_PREM && !(isNum(krSpreadPct) && Math.abs(krSpreadPct - cbRaw) < 0.25)) return 'odd';
+  return 'ok';
+}
+function cbNote(mx, short) {
+  if (!mx || mx.cbState === 'ok' || mx.cbState === 'nd' || !mx.cbState) return '';
+  if (mx.cbState === 'stale') return short ? ' · Coinbase sin operar: no se usa' : 'Coinbase no registra operaciones desde las ' + ftime(mx.cbAt, 'clock') + ' (' + ago(mx.cbAgeS * 1000) + '): su último precio (' + fnum(mx.cbPx, 2) + ') es viejo, así que la prima no se calcula ni suma en los pilares.';
+  return short ? ' · Coinbase dudoso: no se usa' : 'Coinbase da ' + fsig(mx.cbRaw, 2) + ' % contra Binance y Kraken no lo confirma (' + (isNum(mx.krSpreadPct) ? fsig(mx.krSpreadPct, 2) + ' %' : 'sin dato') + '): se toma como dato dudoso y no suma.';
+}
+function computeMultiExchange(spotKl, perpKl, cbPx, krPx, bybitFr, binFr, cbMeta) {
   var sLast = spotKl && spotKl.length ? +spotKl[spotKl.length - 1][4] : NaN;
   var pLast = perpKl && perpKl.length ? +perpKl[perpKl.length - 1][4] : NaN;
-  var cbPremPct = (isNum(cbPx) && isNum(sLast) && sLast > 0) ? (cbPx / sLast - 1) * 100 : NaN;
   var krSpreadPct = (isNum(krPx) && isNum(sLast) && sLast > 0) ? (krPx / sLast - 1) * 100 : NaN;
+  var cbRaw = (isNum(cbPx) && isNum(sLast) && sLast > 0) ? (cbPx / sLast - 1) * 100 : NaN;
+  var cbAgeS = cbMeta && isNum(cbMeta.ageS) ? cbMeta.ageS : NaN;
+  var cbState = cbPremState(cbRaw, cbAgeS, krSpreadPct);
+  var cbPremPct = cbState === 'ok' ? cbRaw : NaN;
   var basisPct = (isNum(pLast) && isNum(sLast) && sLast > 0) ? (pLast / sLast - 1) * 100 : NaN;
   function cvdDeltaPct(kl) {
     if (!Array.isArray(kl) || kl.length < 5) return NaN;
@@ -5484,7 +5568,8 @@ function computeMultiExchange(spotKl, perpKl, cbPx, krPx, bybitFr, binFr) {
   }
   return {
     spotPx: sLast, perpPx: pLast, cbPx: cbPx, krPx: krPx,
-    cbPremPct: cbPremPct, krSpreadPct: krSpreadPct, basisPct: basisPct,
+    cbPremPct: cbPremPct, cbRaw: cbRaw, cbState: cbState, cbAgeS: cbAgeS, cbAt: cbMeta && isNum(cbMeta.at) ? cbMeta.at : NaN,
+    krSpreadPct: krSpreadPct, basisPct: basisPct,
     spotCvd: spotCvd, perpCvd: perpCvd, bybitFr: bybitFr, binFr: binFr,
     diag: diag, cls: cls
   };
@@ -5540,10 +5625,16 @@ function refreshMacroPro() {
       };
     }
     var cbPx = r[3] && r[3].price ? parseFloat(r[3].price) : NaN;
+    var cbT = r[3] && r[3].time ? Date.parse(r[3].time) : NaN;
+    var nowSrv = Date.now() + (D && D.Net && isNum(D.Net.offset) ? D.Net.offset : 0);
+    var cbMeta = { at: isNum(cbT) ? cbT : NaN, ageS: isNum(cbT) ? Math.max(0, (nowSrv - cbT) / 1000) : NaN };
     var krPx = NaN;
     if (r[4] && r[4].result) {
-      var rk = Object.keys(r[4].result)[0];
-      if (rk && r[4].result[rk] && r[4].result[rk].c) krPx = parseFloat(r[4].result[rk].c[0]);
+      var rk = Object.keys(r[4].result)[0], kr = rk && r[4].result[rk];
+      // v15.5.24: punta media del libro (el último trade de Kraken no trae hora y puede quedar viejo)
+      var kA = kr && kr.a ? parseFloat(kr.a[0]) : NaN, kB = kr && kr.b ? parseFloat(kr.b[0]) : NaN;
+      if (isNum(kA) && isNum(kB) && kA > 0 && kB > 0 && kA >= kB) krPx = (kA + kB) / 2;
+      else if (kr && kr.c) krPx = parseFloat(kr.c[0]);
     }
     var byFr = NaN;
     if (r[5] && r[5].result && r[5].result.list && r[5].result.list[0]) {
@@ -5551,7 +5642,7 @@ function refreshMacroPro() {
     }
     // v15.5.12: el funding de Binance se toma solo si es del mismo par (antes podía mezclarse con el del par al que cambiaste)
     var binFr = S.micro && S.micro.sym === sym && isNum(S.micro.funding) ? S.micro.funding : NaN;
-    S.pro.multi = computeMultiExchange(r[1], r[2], cbPx, krPx, byFr, binFr);
+    S.pro.multi = computeMultiExchange(r[1], r[2], cbPx, krPx, byFr, binFr, cbMeta);
     S.pro.multi.sym = sym;
     if (r[6] && r[6].result) {
       var spotOpt = optCur === base && isNum(S.pro.multi.spotPx) ? S.pro.multi.spotPx : NaN;
@@ -5629,13 +5720,13 @@ function renderMacroPro() {
       body = '<div class="pro-body">' +
         '<div style="margin-bottom:8px">Diagnóstico flujo (' + esc(mx.sym || S.set.sym) + '): <span class="chip ' + mx.cls + '">' + esc(mx.diag) + '</span></div>' +
         '<div class="cs-grid" style="padding:0;border:0">' +
-        '<div class="cs-kpi"><span class="k">Coinbase Premium</span><span class="v ' + (mx.cbPremPct > 0 ? 'c-bull' : mx.cbPremPct < 0 ? 'c-bear' : '') + '">' + (isNum(mx.cbPremPct) ? fsig(mx.cbPremPct, 3) + ' %' : 'N/D') + '</span></div>' +
+        '<div class="cs-kpi"><span class="k">Coinbase Premium</span><span class="v ' + (mx.cbPremPct > 0 ? 'c-bull' : mx.cbPremPct < 0 ? 'c-bear' : mx.cbState === 'stale' || mx.cbState === 'odd' ? 'c-warn' : '') + '">' + (isNum(mx.cbPremPct) ? fsig(mx.cbPremPct, 3) + ' %' : mx.cbState === 'stale' ? 'sin operar' : mx.cbState === 'odd' ? 'dudoso' : 'N/D') + '</span></div>' +
         '<div class="cs-kpi"><span class="k">Basis Perp vs Spot</span><span class="v ' + (mx.basisPct > 0.05 ? 'c-warn' : '') + '">' + (isNum(mx.basisPct) ? fsig(mx.basisPct, 3) + ' %' : 'N/D') + '</span></div>' +
         '<div class="cs-kpi"><span class="k">CVD Spot (30h)</span><span class="v ' + (mx.spotCvd > 0 ? 'c-bull' : 'c-bear') + '">' + (isNum(mx.spotCvd) ? fsig(mx.spotCvd, 1) + ' %' : '—') + '</span></div>' +
         '<div class="cs-kpi"><span class="k">CVD Perps (30h)</span><span class="v ' + (mx.perpCvd > 0 ? 'c-bull' : 'c-bear') + '">' + (isNum(mx.perpCvd) ? fsig(mx.perpCvd, 1) + ' %' : '—') + '</span></div>' +
         '<div class="cs-kpi"><span class="k">Kraken Spread</span><span class="v">' + (isNum(mx.krSpreadPct) ? fsig(mx.krSpreadPct, 3) + ' %' : 'N/D') + '</span></div>' +
         '<div class="cs-kpi"><span class="k">Funding Bybit 8h</span><span class="v">' + (isNum(mx.bybitFr) ? fsig(mx.bybitFr * 100, 4) + ' %' : 'N/D') + '</span></div>' +
-        '</div></div>';
+        '</div>' + (cbNote(mx) ? '<div class="card-sub c-warn" style="margin-top:6px">⚠️ ' + esc(cbNote(mx)) + '</div>' : '') + '</div>';
     }
   } else if (t === 'opt') {
     var dr = S.pro.deribit;
@@ -6590,7 +6681,7 @@ function computeBullishIgnition(an, mx, mac, ticker, micro) {
   if (mx && isNum(mx.spotCvd)) {
     var spotOk = mx.spotCvd > 1.5 && (!isNum(mx.cbPremPct) || mx.cbPremPct >= -0.04);
     pillars[3].ok = spotOk;
-    pillars[3].detail = 'Spot ' + fsig(mx.spotCvd, 1) + '%' + (isNum(mx.cbPremPct) ? ' · CB ' + fsig(mx.cbPremPct, 2) + '%' : '');
+    pillars[3].detail = 'Spot ' + fsig(mx.spotCvd, 1) + '%' + (isNum(mx.cbPremPct) ? ' · CB ' + fsig(mx.cbPremPct, 2) + '%' : cbNote(mx, true));
   }
   var fr = micro && isNum(micro.funding) ? micro.funding : NaN;
   if (isNum(fr)) {
@@ -7483,7 +7574,9 @@ function computeDirectionalIgnition(an, mx, mac, ticker, micro, hm) {
     // 3. Compresión (prepara ruptura hacia el lado dominante)
     var coil = !!f.nr7Prev || (isNum(f.volComp) && f.volComp < 0.92);
     buyP[2].ok = coil; sellP[2].ok = coil;
-    buyP[2].detail = sellP[2].detail = f.nr7Prev ? 'NR7 activa ✓' : (isNum(f.volComp) ? ('ATR al ' + Math.round(f.volComp * 100) + ' % de su media' + (f.volComp < 0.92 ? ' ✓' : ' (suma bajo 92 %)')) : 'normal');
+    var cBar = V.barLabel ? V.barLabel(bar.t, an.n > 1 ? bar.t - an.c[an.n - 2].t : 36e5) : '';
+    var nBar = V.barLabel && an.n > 2 ? V.barLabel(an.c[an.n - 2].t, an.c[an.n - 2].t - an.c[an.n - 3].t) : '';
+    buyP[2].detail = sellP[2].detail = f.nr7Prev ? 'NR7 activa ✓' + (nBar ? ' (la ' + nBar + ' fue la más angosta de 7)' : '') : (isNum(f.volComp) ? ('ATR al ' + Math.round(f.volComp * 100) + ' % de su media' + (cBar ? ' en la ' + cBar : '') + (f.volComp < 0.92 ? ' ✓' : ' (suma bajo 92 %)')) : 'normal');
   }
   // 4. Multi-Exchange Spot vs Perps
   if (mx && isNum(mx.spotCvd)) {
@@ -7494,7 +7587,7 @@ function computeDirectionalIgnition(an, mx, mac, ticker, micro, hm) {
         // v15.5.22: el 17/12 mostraba «CVD spot 30 h +8,9 % · Coinbase −0,12 %» sin sumar y sin decir que lo frenaba Coinbase
         : mx.spotCvd > 1.5 && isNum(mx.cbPremPct) ? ': el CVD alcanza (suma desde +1,5 %), pero Coinbase va en contra (para sumar a compra, Coinbase desde −0,04 %)'
         : mx.spotCvd < -1.5 && isNum(mx.cbPremPct) ? ': el CVD alcanza (suma desde −1,5 %), pero Coinbase va en contra (para sumar a venta, Coinbase hasta +0,04 %)'
-        : ' (suma desde ±1,5 %, con Coinbase sin ir en contra)');
+        : ' (suma desde ±1,5 %, con Coinbase sin ir en contra)') + cbNote(mx, true);
   }
   // 5. Posicionamiento (funding de perpetuos)
   // v15.5.10: el pilar se prendía también con el cambio de 24 h (> +1,5 % / < −1,5 %). Eso es momentum, que ya cuenta el pilar 1,
@@ -11196,7 +11289,7 @@ function formingWatch(an, f, coil) {
     items.push({
       id: 'coil', side: 0,
       title: nmC + (releasing ? ' · soltándose, falta el cierre' : ' · la vela abierta sigue chica'),
-      detail: 'La última cerrada tenía el ATR al ' + Math.round((x.volComp || 1) * 100) + ' % de su media' + (x.nr7Prev ? ' y un NR7' : '') + '. Esta vela ya recorrió ' + fnum(rngAtr, 2) + ' ATR. ' +
+      detail: 'La última cerrada' + (V.barLabel && an.n > 1 ? ' (' + V.barLabel(an.c[an.n - 1].t, an.c[an.n - 1].t - an.c[an.n - 2].t) + ')' : '') + ' tenía el ATR al ' + Math.round((x.volComp || 1) * 100) + ' % de su media' + (x.nr7Prev ? ' y venía de un NR7' : '') + '. Esta vela ya recorrió ' + fnum(rngAtr, 2) + ' ATR. ' +
         (!armedC && isNum(coil) ? 'La bobina del Anticipo está en ' + Math.round(coil * 100) + '/100 (se arma desde 52). ' : '') +
         (releasing ? 'Si cierra fuera del rango, la expansión queda hecha; si vuelve adentro, era un falso arranque.' : 'Falta que el rango se abra con volumen. Mientras siga chica, no hay disparo.')
     });
@@ -11248,7 +11341,7 @@ function renderPlan() {
   var el = $('#cPlan'), tf = S.set.tf, T = V.TFMAP[tf], p = planFor(tf), pol = (p && p.pol) || { slAtr: S.set.slAtr, rr: S.set.rr, maxBars: S.set.maxBars };
   var head = '<div class="card-head"><div class="card-title">Plan operativo · ' + T.label + ' (' + esc(mkLabel()) + ')</div><span class="card-sub">stop ' + fnum(pol.slAtr, 1) + ' ATR · obj ' + fnum(pol.rr, 1) + 'R' + (p && p.book ? ' · salida validada' : '') + '</span></div>';
   if (!p) { el.innerHTML = head + '<div class="empty">' + (S.loading ? 'Cargando…' : 'Sin datos de ' + T.label + '.') + '</div>'; return; }
-  if (p.none) { el.innerHTML = head + '<div class="plan-msg">La última vela cerrada de ' + T.label + ' no tiene una regla direccional (' + esc(p.main.rule.code + ' · ' + p.main.rule.name) + '). Sin plan.</div>'; return; }
+  if (p.none) { el.innerHTML = head + '<div class="plan-msg">La última vela cerrada de ' + T.label + ' no tiene una regla direccional (' + esc(p.main.rule.code + ' · ' + p.main.rule.name) + '). Sin plan.</div>' + espPlanNote(tf); return; }
   var r = p.rule, ev = p.ev, warn = [];
   var be0 = p.bev, evx = p.book && be0 ? '<div class="vstat" style="padding:0 12px 8px">' + esc('Universo (' + be0.nSym + ' pares): fuera de muestra ' + fR(be0.E) + '/op (t ' + fnum(be0.te && be0.te.t, 1) + ', n ' + (be0.te ? be0.te.n : 0) + ') · entrenamiento ' + fR(be0.tr && be0.tr.mean) + ' (t ' + fnum(be0.tr && be0.tr.t, 1) + ', n ' + (be0.tr ? be0.tr.n : 0) + ') · acierto ' + fshare(be0.hit)) + '</div>'
     : ev && ev.n ? '<div class="vstat" style="padding:0 12px 8px">' + esc('Evidencia del par: ' + evLine(ev, r.bias, p.h)) + '</div>' : '';
@@ -11301,6 +11394,7 @@ function renderPlan() {
     '</div>' +
     (warn.length ? '<div class="warnbox">' + warn.join('<br>') + '</div>' : '') +
     '<div class="pad row-btns" style="padding-top:0"><button type="button" class="pbtn sm" id="planCopy">Copiar plan</button><button type="button" class="' + (evOk && !blockedP ? 'abtn' : 'pbtn') + ' sm" id="planPaper"' + (S.demo ? ' disabled' : '') + '>' + (blockedP ? 'Paper igual (bloqueada)' : evOk ? '⚡ Ejecutar en Paper' : 'Probar en Paper (sin evidencia)') + '</button><button type="button" class="pbtn sm" id="planSave"' + (S.demo ? ' disabled' : '') + '>Diario real</button><button type="button" class="pbtn sm" id="planRisk">Calcular tamaño</button></div>';
+  el.insertAdjacentHTML('beforeend', espPlanNote(tf));   // v15.6
 }
 function renderMtf() {
   var el = $('#cMtf'), vd = currentVerdict(), by = {};
@@ -13649,7 +13743,8 @@ function renderAnticipo2() {
   else {
     var cal = sk.bins.filter(function (b) { return b.n; }).map(function (b) { return '<span class="a2-cb">' + Math.round(b.lo * 100) + '–' + Math.min(100, Math.round(b.hi * 100)) + ' %: dijo ' + Math.round(b.pred * 100) + ' → pasó ' + Math.round(b.obs * 100) + ' <i>(n ' + b.n + ')</i></span>'; }).join('');
     s3 = '<div class="a2-kpis">' +
-      '<div><span>Brier Skill</span><b class="' + (sk.bss > 0 ? 'c-bull' : 'c-bear') + '">' + fsig(sk.bss * 100, 2) + ' %</b><i>t ' + fsig(sk.t, 2) + '</i></div>' +
+      // v15.5.24: verde o rojo solo si el t es significativo; si no, es un empate con la tasa base y va neutro
+      '<div><span>Brier Skill</span><b class="' + (isNum(sk.t) && sk.t >= 1.65 && sk.bss > 0 ? 'c-bull' : isNum(sk.t) && sk.t <= -1.65 && sk.bss < 0 ? 'c-bear' : 'c-mut') + '">' + fsig(sk.bss * 100, 2) + ' %</b><i>t ' + fsig(sk.t, 2) + (isNum(sk.t) && Math.abs(sk.t) < 1.65 ? ' · empate' : '') + '</i></div>' +
       '<div><span>AUC</span><b>' + fnum(sk.auc, 3) + '</b><i>0,500 = azar</i></div>' +
       '<div><span>Tasa base ↑</span><b>' + Math.round(sk.base * 100) + ' %</b><i>' + sk.n + ' pronósticos · ' + fnum(sk.days, 0) + ' días</i></div>' +
       '<div><span>Llamadas fuertes</span><b>' + (sk.strongN ? a2Pct(sk.strongHit, 0) : '—') + '</b><i>' + (sk.strongN ? 'n ' + sk.strongN + ' · neto ' + fsig(sk.strongNet * 1e4, 0) + ' pb' + (isNum(sk.strongRefNet) ? '<br>sin ventaja: ' + a2Pct(sk.strongRefHit, 0) + ' · ' + fsig(sk.strongRefNet * 1e4, 0) + ' pb' : '') : 'ninguna') + '</i></div></div>' +
@@ -13743,6 +13838,7 @@ function boot() {
   if (S.book) { S.opps.list = buildOpps(S.book.states || []); S.opps.at = S.book.statesAt || S.book.at; seedVigil(true); }
   if (bookUsable()) showTab('opps');
   loadAll(); loadCatalog(mk());
+  try { espInit(); } catch (eEsp) { if (window.console) console.warn('estrategia validada', eEsp); }   // v15.6
   setInterval(tick, 1000);
   setInterval(function () { try { vigilTick(); } catch (e) { if (window.console) console.warn(e); } }, 20000);
   setTimeout(function () { trackJournal(false); }, 9000);
@@ -13784,7 +13880,7 @@ XP_METRICS.cIgnition = [
   ['Tendencia \\(EMA 21/50\\)', 'Pilar tendencia (15 puntos)', 'Suma a compra si el precio de cierre está arriba de la media de 21 velas y esa media arriba de la de 50 (con un margen de 0,2 % para no contar empates). Suma a venta con todo al revés. Si están cruzadas no suma: la tendencia de corto plazo no está definida.'],
   ['Flujo agresivo \\(CVD/RVOL\\)', 'Pilar flujo agresivo (18 puntos)', 'Mira quién empujó en la última vela cerrada. ShareZ mide cuánto se apartó la proporción de compras agresivas de lo normal (en desvíos). Suma a compra con ShareZ desde +0,75 y, además, cierre en la parte alta de la vela (arriba del 57,5 % de su rango) o volumen alto (RVOL desde 1,3x). Venta: lo mismo hacia abajo.'],
   ['Compresión / Energía \\(NR7\\)', 'Pilar compresión (12 puntos, a los dos lados)', 'Suma si la volatilidad está baja: el ATR por debajo del 92 % de su media o una vela NR7 (la de menor rango de las últimas 7). Una compresión suele terminar en un movimiento grande, pero no dice para qué lado: por eso suma igual a compra y a venta.'],
-  ['Spot vs Perps', 'Pilar spot contra perpetuos (16 puntos)', 'Compara la demanda de contado con la de derivados. Suma a compra si el CVD spot de 30 h (compras menos ventas agresivas en contado) es +1,5 % o más y Coinbase no va en contra (prima desde −0,04 %): hay compradores reales, no solo apalancados. Venta: CVD de −1,5 % o menos y Coinbase hasta +0,04 %.'],
+  ['Spot vs Perps', 'Pilar spot contra perpetuos (16 puntos)', 'Compara la demanda de contado con la de derivados. Suma a compra si el CVD spot de 30 h (compras menos ventas agresivas en contado) es +1,5 % o más y Coinbase no va en contra (prima desde −0,04 %): hay compradores reales, no solo apalancados. Venta: CVD de −1,5 % o menos y Coinbase hasta +0,04 %. Si Coinbase no tuvo operaciones en los últimos 5 minutos, o da una prima rara que Kraken no confirma, no se usa y el pilar decide solo con el CVD.'],
   ['Funding de perpetuos', 'Pilar funding (13 puntos)', 'El funding es lo que se pagan largos y cortos cada 8 h en los perpetuos. Desde −0,0050 % (los cortos pagan) suma a compra: muchos cortos apalancados son combustible si el precio sube. Desde +0,0250 % (los largos pagan caro) suma a venta. El neutro de Binance es +0,0100 %.'],
   ['Imán de liquidez \\(Heatmap\\)', 'Pilar imán de liquidaciones (14 puntos)', 'Usa el mapa estimado de liquidaciones. Si el 55 % o más de lo que se liquidaría está arriba (cortos), suma a compra: el precio suele ir a buscar esas zonas. Si está abajo (largos), suma a venta. Es una estimación con fórmulas, no un dato del exchange.'],
   ['Modelo Adaptativo \\+ Macro', 'Pilar modelo adaptativo y macro (12 puntos)', 'Suma solo si el Aprendizaje Adaptativo de este par le gana a la tasa base fuera de muestra (t de 1,65 o más), apunta a ese lado y no hay un evento macro cerca. Si el modelo no tiene ventaja medida, no suma nunca.']
@@ -13877,7 +13973,7 @@ XP_METRICS.cAnticipo = [
   ['Deriva Kalman', 'Deriva Kalman', 'Cuánto sube o baja el precio por vela, en promedio, según un filtro que separa la tendencia del ruido. +0,05 %/vela es una deriva leve.'],
   ['Vol EWMA', 'Volatilidad EWMA', 'Cuánto se mueve el precio por vela (un desvío típico), dando más peso a lo reciente. Sirve para el ancho de las bandas de la tabla.'],
   ['Bobina', 'Bobina (compresión)', 'De 0 a 100: cuánto se achicaron el rango y el volumen respecto de lo normal. Desde 52 se considera «armada»: suele seguir un movimiento grande, sin decir para qué lado.'],
-  ['Medias 50/200', 'Medias 50/200 de esta temporalidad', 'Si la media de 50 velas está arriba (alcista) o abajo (bajista) de la de 200, y hace cuántas velas que está así.'],
+  ['Medias 50/200:', 'Medias 50/200 de esta temporalidad', 'Si la media de 50 velas está arriba (alcista) o abajo (bajista) de la de 200, y hace cuántas velas que está así.'],
   ['Qué puede dispararse', 'Qué puede dispararse antes del movimiento', 'Montajes que suelen anteceder un movimiento: spring (barrida de stops abajo y vuelta arriba), upthrust (lo mismo arriba), bobina (compresión), aceptación fuera del valor. Dicen qué está armado, no que vaya a pasar: su resultado no está medido.'],
   ['Niveles de estructura', 'Niveles de estructura', 'El cierre que haría falta arriba o abajo para romper la estructura reciente (máximo o mínimo de 20 velas, VAH o VAL), con la distancia en porcentaje.'],
   ['Imanes más cercanos', 'Imanes más cercanos', 'Precios que suelen atraer al precio: POC, VWAP, máximos y mínimos de 20 velas y paredes grandes del libro, con la distancia en ATR (1 ATR = el movimiento típico de una vela).'],
@@ -13953,7 +14049,7 @@ XP_CARDS.cMacroPro = {
 XP_METRICS.cMacroPro = [
   ['Crypto Fear & Greed', 'Índice de Miedo y Codicia', 'Encuesta y datos de mercado resumidos de 0 a 100. Miedo extremo (menos de 25) suele aparecer cerca de pisos, pero puede durar semanas; codicia extrema (más de 75), cerca de techos. No marca el momento.'],
   ['Evento de alto impacto', 'Próximo evento macro', 'El próximo dato de EE.UU. que mueve todo el mercado: NFP (empleo), CPI (inflación) o FOMC (tasas). En las horas cercanas el precio puede saltar en segundos.'],
-  ['Coinbase Premium', 'Prima de Coinbase', 'Diferencia entre el precio en Coinbase (donde compran instituciones de EE.UU.) y en Binance. Positiva = demanda de EE.UU.; negativa = venden más allá.'],
+  ['Coinbase Premium', 'Prima de Coinbase', 'Diferencia entre el precio en Coinbase (donde compran instituciones de EE.UU.) y en Binance. Positiva = demanda de EE.UU.; negativa = venden más allá. Lo normal es entre −0,1 % y +0,15 %. Si Coinbase no tuvo operaciones en los últimos 5 minutos (mantenimiento), dice «sin operar» y no se usa; si da más de ±0,6 % y Kraken no lo confirma, dice «dudoso» y tampoco se usa.'],
   ['Basis Perp vs Spot', 'Basis perpetuo contra contado', 'Diferencia entre el precio del perpetuo y el de contado. Positivo = los apalancados pagan más por estar comprados.'],
   ['CVD Spot', 'CVD de contado (30 h)', 'Compras agresivas menos ventas agresivas en el mercado de contado, en las últimas 30 horas, como porcentaje del volumen. Positivo = compradores reales.'],
   ['CVD Perps', 'CVD de perpetuos (30 h)', 'Lo mismo en los perpetuos. Si el de perpetuos sube y el de contado no, la suba la empujan apalancados.'],
@@ -14434,13 +14530,30 @@ function xpShowBox(card, id, k, btn) {
   }
   host.after(node);
 }
+// v15.5.24: dónde va la ⓘ. Si el rótulo es un texto suelto seguido de su valor en negrita («Vol: <b>0,89x</b>», «Bobina <b>90/100</b>»,
+// «Vol EWMA <b>0,22 %</b>/vela»), va después del valor y de su unidad; antes quedaba en el medio: «Vol: ⓘ 0,89x», «Deriva Kalman ⓘ+0,106».
+var XP_UNIT = /^(\s?(?:%\/vela|\/vela|%|x|pb|ATR|USDT|USD|velas?))(?=$|[\s·,;:)])/;
+function xpAnchor(n) {
+  var nx = n.nextSibling;
+  while (nx && nx.nodeType === 3 && !nx.nodeValue.trim()) nx = nx.nextSibling;
+  if (!nx || nx.nodeType !== 1 || !/^(B|STRONG|SPAN|EM|I)$/.test(nx.tagName) || nx.classList.contains('xpi') || nx.classList.contains('xp-m')) return n;
+  var vt = xpTxt(nx);
+  if (!vt || vt.length > 28 || !/^[+\-\u2212±~≈]?\s?[\d.,]/.test(vt)) return n;
+  var after = nx, nn = nx.nextSibling;
+  if (nn && nn.nodeType === 3) {
+    var mU = nn.nodeValue.match(XP_UNIT);
+    if (mU) { if (mU[1].length < nn.nodeValue.length) nn.splitText(mU[1].length); after = nn; }
+  }
+  return after;
+}
 function xpMetrics(card, id, ms) {
   var have = card.querySelectorAll('.xpi').length;
   if (have && card._xpN === have) return;
   var st = xpSt(), found = {};
   var w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
     var p = n.parentElement;
-    if (!p || p.closest('.xp-card, .xp-m, .xpi, button, select, option, textarea, script, style, .card-head, .qr-title, summary, .ch-leg')) return NodeFilter.FILTER_REJECT;
+    // v15.5.24: tampoco los subtítulos (.fc-sub): «HTF 4H · medias 50/200» se llevaba la ⓘ de «Medias 50/200:»
+    if (!p || p.closest('.xp-card, .xp-m, .xpi, button, select, option, textarea, script, style, .card-head, .qr-title, summary, .ch-leg, .fc-sub')) return NodeFilter.FILTER_REJECT;
     var t = n.nodeValue; if (!t || t.length > 220 || !t.trim()) return NodeFilter.FILTER_SKIP;
     return NodeFilter.FILTER_ACCEPT;
   } });
@@ -14454,7 +14567,7 @@ function xpMetrics(card, id, ms) {
       if (!b) {
         b = document.createElement('button'); b.type = 'button'; b.className = 'xpi'; b.setAttribute('data-xpm', key);
         b.setAttribute('aria-label', 'Qué es: ' + ms[k][1]); b.setAttribute('aria-expanded', 'false');   // la «i» va por CSS: no se mezcla con el texto de la tarjeta
-        n.after(b);
+        xpAnchor(n).after(b);
       }
       if (st['m:' + key]) xpShowBox(card, id, k, b);
       break;
@@ -14468,7 +14581,8 @@ function xpDecorate(card) {
   var g = XP_CARDS[id], ms = XP_METRICS[id];
   if (!g && !ms) return;
   if (g && !card.querySelector('.xp-card')) {
-    var h = card.querySelector(':scope > .card-head') || card.querySelector('.card-head') || card.querySelector('.qr-title');
+    // v15.5.24: en la Lectura Rápida va después de los motivos (.qr-text): antes quedaba entre el veredicto y sus motivos
+    var h = card.querySelector(':scope > .card-head') || card.querySelector('.card-head') || card.querySelector('.qr-text') || card.querySelector('.qr-title');
     var tmp = document.createElement('div'); tmp.innerHTML = xpCardHtml(id, card);
     var node = tmp.firstChild;
     if (h) h.after(node); else card.prepend(node);
@@ -14510,7 +14624,9 @@ function xpDecorateAll() { document.querySelectorAll('.view .card[id], .view .ca
   document.querySelectorAll('.view').forEach(function (v) {
     if (v.querySelector(':scope > .xp-bar')) return;
     var bar = document.createElement('div'); bar.className = 'xp-bar';
-    bar.innerHTML = '<span>📘 Cada tarjeta explica qué mide en «Cómo leerla», y cada número tiene su <span class="xpi-demo">i</span>: tocala y la explicación aparece ahí mismo.</span><button type="button" data-xpall="1">Abrir todas</button><button type="button" data-xpall="0">Cerrar todas</button>';
+    // v15.5.24: una sola línea (antes ocupaba tres renglones más los botones)
+    bar.innerHTML = '<span>📘 Explicaciones</span><button type="button" data-xpall="1">Abrir todas</button><button type="button" data-xpall="0">Cerrar todas</button>';
+    bar.title = 'Cada tarjeta explica qué mide en «Cómo leerla», y cada número tiene su i: tocala y la explicación aparece ahí mismo.';
     v.prepend(bar);
   });
   // se vuelve a poner sola cada vez que una tarjeta se redibuja, antes de que se vea (sin parpadeo)
@@ -14540,7 +14656,520 @@ window.VSAUI = { S: S, render: render, loadDemo: loadDemo, planFor: planFor, pla
     // v15.5.22
     renderAnticipo: renderAnticipo, currentForecast: currentForecast,
     // v15.5.23
-    xpDecorateAll: xpDecorateAll, chLegendHtml: chLegendHtml, liveForming: liveForming } };
+    xpDecorateAll: xpDecorateAll, chLegendHtml: chLegendHtml, liveForming: liveForming,
+    // v15.5.24
+    cbPremState: cbPremState, multiX: computeMultiExchange, cbNote: cbNote, xpAnchor: xpAnchor } };
+// ─── v15.6 · ★ Estrategia validada BTC·ETH (velas diarias) — motor ───────────────────────────────────────────────────────────
+// Las mismas reglas que el «Especialista BTC·ETH» de Pulso Pro (v3.7 en adelante), elegidas entre 259 estrategias y confirmadas
+// en dic-2026 con unas 250.000 simulaciones (11 temporalidades, 2018–2022 y 2023–2026, comisión 0,15 % por lado):
+//   BTC · compra si el cierre diario supera el mayor de los 20 cierres anteriores con volumen ≥ 1,5× su media de 20 días.
+//   ETH · compra si la SuperTrend (10 · 3 ATR) está alcista y el cierre supera la EMA 20.
+//   Las dos: solo si el cierre está sobre su SMA 200 y BTC sobre la suya. Venta: cuando la vela diaria CIERRA bajo la EMA 20.
+//   Todo se decide al cierre (00:00 UTC = 21:00 en Argentina) y se ejecuta en la apertura siguiente.
+var ESP = (function () {
+  var R = { ENTRY: 20, VOL_MULT: 1.5, VOL_LEN: 20, EMA: 20, SMA: 200, ST_LEN: 10, ST_MULT: 3, RISK_ATR: 22, RISK_MULT: 3 };
+  var DAY = 864e5;
+  var RULE = { BTC: 'btc_vol', ETH: 'eth_st' };
+  function fin(x) { return typeof x === 'number' && isFinite(x); }
+  function sma(a, p) {
+    var out = new Array(a.length), s = 0;
+    for (var i = 0; i < a.length; i++) { s += a[i]; if (i >= p) s -= a[i - p]; out[i] = i >= p - 1 ? s / p : NaN; }
+    return out;
+  }
+  function ema(a, p) {
+    var out = new Array(a.length), k = 2 / (p + 1), e = NaN;
+    for (var i = 0; i < a.length; i++) {
+      if (i === p - 1) { var s = 0; for (var j = 0; j < p; j++) s += a[j]; e = s / p; }
+      else if (i >= p) e = a[i] * k + e * (1 - k);
+      out[i] = i >= p - 1 ? e : NaN;
+    }
+    return out;
+  }
+  function atr(b, p) {   // ATR de Wilder
+    var n = b.length, out = new Array(n), tr = new Array(n), i;
+    for (i = 0; i < n; i++) {
+      var hl = b[i].h - b[i].l;
+      tr[i] = i === 0 ? hl : Math.max(hl, Math.abs(b[i].h - b[i - 1].c), Math.abs(b[i].l - b[i - 1].c));
+      out[i] = NaN;
+    }
+    if (n < p) return out;
+    var s = 0; for (i = 0; i < p; i++) s += tr[i];
+    out[p - 1] = s / p;
+    for (i = p; i < n; i++) out[i] = (out[i - 1] * (p - 1) + tr[i]) / p;
+    return out;
+  }
+  function supertrend(b, n, m) {   // bandas que solo se ajustan a favor de la tendencia
+    var a = atr(b, n), len = b.length, dir = new Array(len), line = new Array(len), ub = NaN, lb = NaN, d = 1;
+    for (var i = 0; i < len; i++) {
+      dir[i] = -1; line[i] = NaN;
+      if (!fin(a[i])) continue;
+      var md = (b[i].h + b[i].l) / 2, bu = md + m * a[i], bl = md - m * a[i], pub = ub, plb = lb, pc = i > 0 ? b[i - 1].c : b[i].c;
+      ub = !fin(pub) || bu < pub || pc > pub ? bu : pub;
+      lb = !fin(plb) || bl > plb || pc < plb ? bl : plb;
+      if (d === 1 && b[i].c < lb) d = -1; else if (d === -1 && b[i].c > ub) d = 1;
+      dir[i] = d; line[i] = d === 1 ? lb : ub;
+    }
+    return { dir: dir, line: line };
+  }
+  // Series de una moneda. b: velas diarias {t,o,h,l,c,v} ordenadas (solo cerradas).
+  function prep(b) {
+    var n = b.length, c = new Array(n), v = new Array(n), i, j;
+    for (i = 0; i < n; i++) { c[i] = b[i].c; v[i] = b[i].v || 0; }
+    var s = { b: b, n: n, c: c, v: v, sma200: sma(c, R.SMA), ema20: ema(c, R.EMA), atr22: atr(b, R.RISK_ATR), atr14: atr(b, 14), volAvg: sma(v, R.VOL_LEN),
+      st: supertrend(b, R.ST_LEN, R.ST_MULT), dch: new Array(n), mom: new Array(n), idx: {} };
+    for (i = 0; i < n; i++) {
+      var hc = NaN;
+      if (i >= R.ENTRY) { hc = -Infinity; for (j = i - R.ENTRY; j < i; j++) if (c[j] > hc) hc = c[j]; }
+      s.dch[i] = hc;
+      var m = 0;
+      if (i >= 45 && fin(s.atr14[i]) && c[i - 45] > 0 && c[i] > 0) m = (c[i] / c[i - 45] - 1) / Math.max(0.01, s.atr14[i] / c[i]);
+      s.mom[i] = m;
+      s.idx[b[i].t] = i;
+    }
+    return s;
+  }
+  function btcOkAt(btc, t) {   // filtro global: BTC sobre su SMA 200 (sin dato todavía = no bloquea, como en el gráfico de Pulso)
+    if (!btc) return true;
+    var i = btc.idx[t]; if (i == null) return true;
+    return !fin(btc.sma200[i]) || btc.c[i] > btc.sma200[i];
+  }
+  function entryAt(sym, s, i, btc) {
+    if (!(fin(s.sma200[i]) && s.c[i] > s.sma200[i])) return false;
+    if (!btcOkAt(btc, s.b[i].t)) return false;
+    if (RULE[sym] === 'eth_st') return s.st.dir[i] === 1 && fin(s.ema20[i]) && s.c[i] > s.ema20[i];
+    var volOk = s.volAvg[i] > 0 && s.v[i] > R.VOL_MULT * s.volAvg[i];
+    return fin(s.dch[i]) && s.c[i] > s.dch[i] && volOk;
+  }
+  // Señales al cierre, igual que el gráfico: compra al cierre que cumple; venta al primer cierre bajo la EMA 20.
+  function signals(sym, s, btc) {
+    var out = [], inPos = false;
+    for (var i = 0; i < s.n; i++) {
+      if (!inPos) { if (entryAt(sym, s, i, btc)) { inPos = true; out.push({ i: i, t: s.b[i].t, type: 'BUY', px: s.c[i] }); } }
+      else if (fin(s.ema20[i]) && s.c[i] < s.ema20[i]) { inPos = false; out.push({ i: i, t: s.b[i].t, type: 'SELL', px: s.c[i] }); }
+    }
+    return { list: out, inPos: inPos };
+  }
+  // Niveles EXACTOS para la vela que está en formación (se conocen de antemano):
+  //  · vende si hoy cierra bajo la EMA 20 de ayer (cierre < EMA20 de hoy ⇔ cierre < EMA20 de ayer)
+  //  · sobre la SMA 200 ⇔ el cierre supera el promedio de los últimos 199 cierres
+  //  · ruptura ⇔ supera el mayor de los últimos 20 cierres · volumen ⇔ v > 1,5·Σ19 / 18,5
+  function levels(sym, s, btc) {
+    var k = s.n - 1; if (k < R.SMA) return null;
+    var s199 = 0, i; for (i = k - 198; i <= k; i++) s199 += s.c[i];
+    var dch = -Infinity; for (i = k - R.ENTRY + 1; i <= k; i++) if (s.c[i] > dch) dch = s.c[i];
+    var v19 = 0; for (i = k - R.VOL_LEN + 2; i <= k; i++) v19 += s.v[i];
+    var volThr = (R.VOL_MULT / R.VOL_LEN) * v19 / (1 - R.VOL_MULT / R.VOL_LEN);
+    var lv = { sym: sym, rule: RULE[sym], lastT: s.b[k].t, lastC: s.c[k], ema: s.ema20[k], sma: s199 / 199, dch: dch, volThr: volThr, volAvg: s.volAvg[k],
+      stUp: s.st.dir[k] === 1, stLine: s.st.line[k], atr22: s.atr22[k], smaNow: s.sma200[k] };
+    if (btc) { var kb = btc.n - 1, b199 = 0; for (i = kb - 198; i <= kb; i++) b199 += btc.c[i]; lv.btcSma = b199 / 199; lv.btcOk = btcOkAt(btc, s.b[k].t); lv.btcC = btc.c[kb]; }
+    lv.buy = sym === 'ETH' ? Math.max(lv.ema, lv.sma, lv.stUp ? -Infinity : lv.stLine) : Math.max(lv.dch, lv.sma);
+    return lv;
+  }
+  // Tamaño como en el backtest: distancia de referencia = máx(2 % del precio, 3 ATR(22)); invierte lo menor entre
+  // capital × riesgo ÷ distancia y capital × tope. (La venta real es el cierre bajo la EMA 20, no esa distancia.)
+  function sizing(px, atr22, capital, riskPct, capPct) {
+    if (!(px > 0) || !(capital > 0)) return null;
+    var dist = Math.max(px * 0.02, (fin(atr22) ? atr22 : px * 0.05) * R.RISK_MULT), byRisk = capital * riskPct / 100 / (dist / px), byCap = capital * capPct / 100;
+    var inv = Math.min(byRisk, byCap);
+    return { invest: inv, units: inv / px, distPct: dist / px, riskUsd: inv * dist / px, capped: byCap < byRisk };
+  }
+  // Backtest de cartera (BTC + ETH), idéntico al de Pulso Pro: señales al cierre, ejecución en la apertura siguiente, tamaño por riesgo
+  // con tope por moneda, comisión en cada lado, venta al cierre bajo la EMA 20. series: { BTC: prep(...), ETH: prep(...) } solo cerradas.
+  function backtest(series, cfg) {
+    cfg = cfg || {};
+    var assets = (cfg.assets || ['BTC', 'ETH']).filter(function (x) { return series[x] && series[x].n > 210; });
+    if (!assets.length) return null;
+    var capital = cfg.capital || 1000, fee = (cfg.feePct != null ? cfg.feePct : 0.15) / 100, risk = (cfg.riskPct || 2) / 100, cap = (cfg.capPct || 40) / 100;
+    var idleD = Math.pow(1 + (cfg.idlePct || 0) / 100, 1 / 365) - 1, btc = series.BTC || null;
+    var times = series[assets[0]].b.map(function (x) { return x.t; }).filter(function (t) {
+      return assets.every(function (a) { var s = series[a], i = s.idx[t]; return i != null && fin(s.sma200[i]) && fin(s.atr14[i]) && fin(s.dch[i]); });
+    });
+    if (cfg.from) times = times.filter(function (t) { return t >= cfg.from; });
+    if (cfg.to) times = times.filter(function (t) { return t < cfg.to; });
+    if (times.length < 30) return null;
+    var cash = capital, pos = {}, pBuy = [], pSell = [], trades = [], curve = [], bh0 = {}, k, a;
+    assets.forEach(function (x) { bh0[x] = series[x].c[series[x].idx[times[0]]]; });
+    var btc0 = btc ? btc.c[btc.idx[times[0]]] : bh0[assets[0]];
+    function rec(x, t) { var s = series[x]; return { s: s, i: s.idx[t] }; }
+    function equityAt(t, f, skip) { var e = cash; for (var x in pos) if (x !== skip) { var r = rec(x, t); e += pos[x].units * r.s.b[r.i][f] * (1 - fee); } return e; }
+    for (k = 0; k < times.length; k++) {
+      var t = times[k];
+      if (idleD && curve.length) cash += cash * idleD;
+      for (a = 0; a < pSell.length; a++) {
+        var x = pSell[a], p = pos[x]; if (!p) continue;
+        var r = rec(x, t), ex = Math.max(1e-8, r.s.b[r.i].o), gross = p.units * ex, exFee = gross * fee, proceeds = gross - exFee;
+        cash += proceeds;
+        trades.push({ sym: x, entryT: p.entryT, exitT: t, days: Math.max(1, Math.round((t - p.entryT) / DAY)), entryPx: p.entryPx, exitPx: ex, cost: p.cost,
+          fees: p.cost * fee + exFee, pnl: proceeds - p.cost, ret: proceeds / p.cost - 1, eqAfter: equityAt(t, 'c', x) });
+        delete pos[x];
+      }
+      pSell = [];
+      var q = pBuy.slice(); pBuy = [];
+      if (q.length > 1) q.sort(function (u, w) { var ru = rec(u, t), rw = rec(w, t); return (rw.s.mom[rw.i - 1] || 0) - (ru.s.mom[ru.i - 1] || 0); });
+      for (a = 0; a < q.length; a++) {
+        var y = q[a]; if (pos[y]) continue;
+        var ry = rec(y, t), en = ry.s.b[ry.i].o, pa = fin(ry.s.atr22[ry.i - 1]) ? ry.s.atr22[ry.i - 1] : (ry.s.atr14[ry.i - 1] || ry.s.atr14[ry.i]);
+        var stopPx = Math.max(1e-8, en - Math.max(en * 0.02, pa * R.RISK_MULT)), dist = Math.max(en * 0.02, en - stopPx), eq = equityAt(t, 'o');
+        var inv = Math.min(cash * 0.995, eq * risk / (dist / en), eq * cap);
+        if (inv >= 10) { cash -= inv; pos[y] = { entryT: t, entryPx: en, units: inv * (1 - fee) / en, cost: inv }; }
+      }
+      var btcOk = btc ? (function () { var i = btc.idx[t]; return i == null || btc.c[i] > btc.sma200[i]; })() : true;
+      for (var z in pos) { var rz = rec(z, t); if (fin(rz.s.ema20[rz.i]) && rz.s.c[rz.i] < rz.s.ema20[rz.i]) pSell.push(z); }
+      for (a = 0; a < assets.length; a++) {
+        var w = assets[a]; if (pos[w] || pSell.indexOf(w) >= 0) continue;
+        var rw2 = rec(w, t), s2 = rw2.s, i2 = rw2.i;
+        if (!btcOk || !(s2.c[i2] > s2.sma200[i2])) continue;
+        var ok = RULE[w] === 'eth_st' ? (s2.st.dir[i2] === 1 && fin(s2.ema20[i2]) && s2.c[i2] > s2.ema20[i2])
+          : (fin(s2.dch[i2]) && s2.c[i2] > s2.dch[i2] && s2.volAvg[i2] > 0 && s2.v[i2] / s2.volAvg[i2] > R.VOL_MULT);
+        if (ok) pBuy.push(w);
+      }
+      var inv2 = 0; for (var u in pos) { var ru2 = rec(u, t); inv2 += pos[u].units * ru2.s.c[ru2.i] * (1 - fee); }
+      var eqv = cash + inv2, bhr = 0; assets.forEach(function (x2) { var rr = rec(x2, t); bhr += rr.s.c[rr.i] / bh0[x2]; });
+      curve.push({ t: t, eq: eqv, bh: capital * ((btc ? btc.c[btc.idx[t]] : series[assets[0]].c[series[assets[0]].idx[t]]) / btc0),
+        bhPort: capital * (bhr / assets.length) * (1 - fee) * (1 - fee), expo: eqv > 0 ? inv2 / eqv : 0 });
+    }
+    function dd(key) { var pk = -Infinity, m = 0; curve.forEach(function (c) { if (c[key] > pk) pk = c[key]; var d = (c[key] - pk) / pk; if (d < m) m = d; }); return m; }
+    function pf(list) { var gw = 0, gl = 0; list.forEach(function (x) { if (x.pnl > 0) gw += x.pnl; else gl += -x.pnl; }); return gl > 0 ? gw / gl : (gw > 0 ? 9.99 : 0); }
+    var last = curve[curve.length - 1], yrs = Math.max(0.1, (times[times.length - 1] - times[0]) / (DAY * 365.25));
+    var cg = function (v0, v1, y) { return Math.pow(Math.max(0.0001, v1 / v0), 1 / y) - 1; };
+    var maxDD = dd('eq'), cagr = cg(capital, last.eq, yrs);
+    var yearly = [], prevEq = capital, curY = null, lastEq = capital;
+    curve.forEach(function (c) { var yy = new Date(c.t).getUTCFullYear(); if (curY !== null && yy !== curY) { yearly.push({ y: curY, r: lastEq / prevEq - 1 }); prevEq = lastEq; } curY = yy; lastEq = c.eq; });
+    if (curY !== null) yearly.push({ y: curY, r: lastEq / prevEq - 1 });
+    var mid = Math.floor(curve.length / 2), midT = curve[mid].t;
+    function half(pts, trs) {
+      var pk = -Infinity, m = 0; pts.forEach(function (c) { if (c.eq > pk) pk = c.eq; var d = (c.eq - pk) / pk; if (d < m) m = d; });
+      return { from: pts[0].t, to: pts[pts.length - 1].t, cagr: cg(pts[0].eq, pts[pts.length - 1].eq, Math.max(0.05, (pts[pts.length - 1].t - pts[0].t) / (DAY * 365.25))), pf: pf(trs), n: trs.length, maxDD: m };
+    }
+    var wins = trades.filter(function (x) { return x.pnl > 0; }), loss = trades.filter(function (x) { return x.pnl <= 0; });
+    var expoAvg = 0; curve.forEach(function (c) { expoAvg += c.expo; }); expoAvg /= curve.length;
+    var bhDD = dd('bh'), bhPDD = dd('bhPort'), bhC = cg(capital, last.bh, yrs), bhPC = cg(capital, last.bhPort, yrs);
+    return {
+      from: times[0], to: times[times.length - 1], years: yrs, capital: capital, final: last.eq, totalRet: last.eq / capital - 1, cagr: cagr, maxDD: maxDD,
+      calmar: maxDD < 0 ? cagr / -maxDD : 0, pf: pf(trades), win: trades.length ? wins.length / trades.length : 0, n: trades.length,
+      avgWin: wins.length ? wins.reduce(function (s, x) { return s + x.ret; }, 0) / wins.length : 0, avgLoss: loss.length ? loss.reduce(function (s, x) { return s + x.ret; }, 0) / loss.length : 0,
+      fees: trades.reduce(function (s, x) { return s + x.fees; }, 0), expo: expoAvg, trades: trades, curve: curve, yearly: yearly,
+      halves: [half(curve.slice(0, mid + 1), trades.filter(function (x) { return x.exitT <= midT; })), half(curve.slice(mid), trades.filter(function (x) { return x.exitT > midT; }))],
+      bh: { cagr: bhC, maxDD: bhDD, final: last.bh, calmar: bhDD < 0 ? bhC / -bhDD : 0 }, bhPort: { cagr: bhPC, maxDD: bhPDD, final: last.bhPort, calmar: bhPDD < 0 ? bhPC / -bhPDD : 0 },
+      open: Object.keys(pos), pendingBuy: pBuy.slice(), pendingSell: pSell.slice()
+    };
+  }
+  return { R: R, RULE: RULE, prep: prep, signals: signals, levels: levels, entryAt: entryAt, sizing: sizing, backtest: backtest, sma: sma, ema: ema, atr: atr, supertrend: supertrend };
+})();
+
+// ─── v15.6 · tarjeta «💰 Estrategia validada · BTC y ETH» ────────────────────────────────────────────────────────────────────
+// Siempre BTC y ETH en Spot y en velas DIARIAS, sin importar el par, el mercado o la temporalidad elegidos arriba.
+// Estudio de temporalidades (dic-2026): 234 indicadores técnicos × 3 parámetros × 4 formas de salir o filtrar = 936 combinaciones por
+// moneda y temporalidad, comisión 0,15 % por lado, 2018–2022 y 2023–2026. win: % que ganó dinero en LOS DOS períodos.
+// tot: ganancia anual de la regla de esta tarjeta en todo 2018–2026 con las velas de Binance de esa temporalidad.
+var ESP_TF_STUDY = [
+  ['5 min', 1, 0, -98, -100], ['15 min', 1, 0, -69, -94], ['30 min', 3, 1, -37, -67], ['1 hora', 6, 4, -11, -35], ['2 horas', 15, 19, 11, 10],
+  ['4 horas', 55, 37, 27, 35], ['6 horas', 77, 61, 28, 39], ['12 horas', 83, 60, 26, 34], ['1 día ★', 84, 75, 29, 46], ['3 días', 81, 46, 20, 17], ['1 semana', 79, 40, 11, 17]
+];
+var ESP_TF_BY_ID = { '5m': 0, '15m': 1, '30m': 2, '1h': 3, '4h': 5, '12h': 7, '1d': 8, '1w': 10 };
+var ESPK = 'vsa_esp_v1', ESPK_SEEN = 'vsa_esp_seen_v1', ESP_DAY = 864e5;
+var ESPS = { cfg: null, raw: {}, closed: {}, forming: {}, ser: {}, sig: {}, lv: {}, at: 0, busy: false, err: '', bt: null, btWin: 'all', lastTry: 0, wired: false };
+var FMT_UD = new Intl.DateTimeFormat('es-AR', { day: '2-digit', month: '2-digit', year: '2-digit', timeZone: 'UTC' });
+function espD(t) { return isNum(t) ? FMT_UD.format(new Date(t)) : '—'; }
+function espCfg() {
+  if (!ESPS.cfg) {
+    var d = { capital: 1000, risk: 2, cap: 40, alarm: true, fee: 0.15 };
+    try { var o = JSON.parse(localStorage.getItem(ESPK) || '{}') || {}; for (var k in o) if (Object.prototype.hasOwnProperty.call(d, k)) d[k] = o[k]; } catch (e) {}
+    ESPS.cfg = d;
+  }
+  return ESPS.cfg;
+}
+function espSaveCfg() { try { localStorage.setItem(ESPK, JSON.stringify(ESPS.cfg)); } catch (e) {} }
+function espSeen(key) { try { return (JSON.parse(localStorage.getItem(ESPK_SEEN) || '[]') || []).indexOf(key) >= 0; } catch (e) { return false; } }
+function espMarkSeen(key) {
+  try { var a = JSON.parse(localStorage.getItem(ESPK_SEEN) || '[]') || []; if (a.indexOf(key) < 0) a.push(key); localStorage.setItem(ESPK_SEEN, JSON.stringify(a.slice(-60))); } catch (e) {}
+}
+function espNow() { return D && D.now ? D.now() : Date.now(); }
+function espLoad(full) {
+  if (ESPS.busy) return Promise.resolve();
+  ESPS.busy = true; ESPS.lastTry = Date.now(); renderEsp();
+  return Promise.all(['BTC', 'ETH'].map(function (s) {
+    var have = ESPS.raw[s];
+    if (full || !have || have.length < 400) return D.history('spot', s + 'USDT', '1d', 4000).then(function (rows) { if (!rows || rows.length < 400) throw new Error('historia corta de ' + s); ESPS.raw[s] = rows; });
+    return D.klines('spot', s + 'USDT', '1d', 5).then(function (rows) {
+      var a = ESPS.raw[s];
+      rows.forEach(function (k) { var last = a[a.length - 1]; if (k.t === last.t) a[a.length - 1] = k; else if (k.t > last.t) { if (k.t - last.t > ESP_DAY) throw new Error('hueco'); a.push(k); } });
+    }).catch(function () { return D.history('spot', s + 'USDT', '1d', 4000).then(function (rows) { ESPS.raw[s] = rows; }); });
+  })).then(function () { ESPS.at = Date.now(); ESPS.err = ''; espCompute(); },
+    function (e) { ESPS.err = 'No se pudieron bajar las velas diarias de Binance (' + (D.errText ? D.errText(e) : (e && e.message) || 'error') + '). Se reintenta solo.'; })
+    .then(function () { ESPS.busy = false; renderEsp(); });
+}
+function espCompute() {
+  var now = espNow();
+  ['BTC', 'ETH'].forEach(function (s) { var sp = D.split(ESPS.raw[s], now); ESPS.closed[s] = sp.closed; ESPS.forming[s] = sp.forming; ESPS.ser[s] = ESP.prep(sp.closed); });
+  ['BTC', 'ETH'].forEach(function (s) { ESPS.sig[s] = ESP.signals(s, ESPS.ser[s], ESPS.ser.BTC); ESPS.lv[s] = ESP.levels(s, ESPS.ser[s], ESPS.ser.BTC); });
+  if (ESPS.bt) espRunBt();   // si la historia estaba abierta, se recalcula con la vela nueva
+}
+function espState(s) {
+  var lv = ESPS.lv[s], sg = ESPS.sig[s], ser = ESPS.ser[s], f = ESPS.forming[s];
+  if (!lv || !sg || !ser) return null;
+  var last = sg.list.length ? sg.list[sg.list.length - 1] : null, k = ser.n - 1;
+  var px = f && f.c > 0 ? f.c : lv.lastC;
+  var st = { s: s, lv: lv, px: px, open: f ? f.o : NaN, last: last, inPos: sg.inPos, sigToday: last && last.t === lv.lastT ? last.type : null, f: f, k: k, ser: ser };
+  st.smaOk = px > lv.sma;
+  st.btcOk = s === 'BTC' ? true : !!(ESPS.forming.BTC ? ESPS.forming.BTC.c > lv.btcSma : lv.btcOk);
+  st.volNow = f ? f.v : 0;
+  st.volPct = lv.volThr > 0 ? st.volNow / lv.volThr : NaN;
+  st.thr = lv.buy;
+  if (st.sigToday === 'BUY') { st.cls = 'solid-bull'; st.chip = '🟢 COMPRA · comprar hoy'; }
+  else if (st.sigToday === 'SELL') { st.cls = 'solid-bear'; st.chip = '🔴 VENTA · vender hoy'; }
+  else if (st.inPos) { st.cls = 'bull'; st.chip = 'EN POSICIÓN · mantener'; }
+  else if (!st.smaOk || !st.btcOk) { st.cls = 'warn'; st.chip = 'FUERA · bloqueada'; }
+  else { st.cls = 'mut'; st.chip = 'FUERA · esperar en USDT'; }
+  var sz = espCfg(); st.size = ESP.sizing(px, lv.atr22, +sz.capital, +sz.risk, +sz.cap);
+  return st;
+}
+function espMoney(x) {   // montos en USDT con 0 o 2 decimales («20,000» se leía como veinte mil); en USD o ARS, la conversión de la app
+  var c = (typeof window !== 'undefined' && window.__vsaCur) || null;
+  if (!c || !c.code || c.code === 'USDT') return isNum(x) ? fnum(x, Math.abs(x) >= 100 ? 0 : 2) + ' USDT' : '—';
+  return fpx(x);
+}
+function espPctTo(target, px) { return isNum(target) && px > 0 ? target / px - 1 : NaN; }
+function espDoText(st) {
+  var lv = st.lv, s = st.s, base = s === 'BTC' ? 'BTC' : 'ETH';
+  if (st.sigToday === 'BUY') return 'La vela de ayer cerró a <b>' + fpx(lv.lastC) + '</b> y cumplió todo: <b>comprá hoy en la apertura</b>' + (isNum(st.open) ? ' (abrió a ' + fpx(st.open) + ')' : '') +
+    (st.size ? ', por ≈ <b>' + espMoney(st.size.invest) + '</b> con tu tamaño' : '') + '. Después vendé solo cuando una vela diaria <b>cierre bajo la EMA 20</b>; hoy ese precio es <b>' + fpx(lv.ema) + '</b>.';
+  if (st.sigToday === 'SELL') return 'La vela de ayer cerró a <b>' + fpx(lv.lastC) + '</b>, debajo de su EMA 20 (' + fpx(st.ser.ema20[st.k]) + '): <b>vendé hoy en la apertura</b>' + (isNum(st.open) ? ' (abrió a ' + fpx(st.open) + ')' : '') + ' y esperá en USDT.';
+  if (st.inPos) return 'Mantené ' + base + '. Vendé solo si la vela de hoy <b>CIERRA bajo ' + fpx(lv.ema) + '</b> (' + fpct(espPctTo(lv.ema, st.px), 1) + ' desde el precio de ahora). Lo que haga el precio durante el día no cuenta.';
+  if (!st.smaOk) return '<b>No comprar.</b> ' + base + ' está debajo de su SMA 200: la regla recién se habilita con un cierre diario sobre <b>' + fpx(lv.sma) + '</b> (' + fpct(espPctTo(lv.sma, st.px), 1) + ' desde acá).' +
+    (s === 'ETH' && !st.btcOk ? ' Además BTC tiene que cerrar sobre su SMA 200 (' + fpx(lv.btcSma) + ').' : '');
+  if (s === 'ETH' && !st.btcOk) return '<b>No comprar.</b> El filtro de BTC está en contra: BTC tiene que cerrar sobre su SMA 200 (<b>' + fpx(lv.btcSma) + '</b>) para que ETH pueda comprar.';
+  if (s === 'BTC') return 'Comprá solo si la vela de hoy <b>CIERRA sobre ' + fpx(st.thr) + '</b> (' + fpct(espPctTo(st.thr, st.px), 1) + ') con un volumen del día de al menos <b>' + fvol(lv.volThr) + '</b> BTC (hoy va ' + fvol(st.volNow) + ', el ' + fnum(Math.min(999, st.volPct * 100), 0) + ' %). Si no, seguí en USDT.';
+  return 'Comprá solo si la vela de hoy <b>CIERRA sobre ' + fpx(st.thr) + '</b> (' + fpct(espPctTo(st.thr, st.px), 1) + ')' + (lv.stUp ? '' : ': ahí la SuperTrend pasaría a alcista') + '. Si no, seguí en USDT.';
+}
+function espCoinHtml(s) {
+  var st = espState(s); if (!st) return '';
+  var lv = st.lv, sz = st.size, cfg = espCfg(), name = s === 'BTC' ? 'BTC · ruptura con volumen' : 'ETH · SuperTrend + EMA 20';
+  var cell = function (lab, val, sub, cls) { return '<div class="esp-k"><span>' + lab + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + val + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; };
+  var cells = [];
+  if (st.inPos || st.sigToday === 'BUY') cells.push(cell('Vende si CIERRA bajo', fpx(lv.ema), fpct(espPctTo(lv.ema, st.px), 1) + ' desde ahora', 'c-bear'));
+  else cells.push(cell('Compra si CIERRA sobre', fpx(st.thr), fpct(espPctTo(st.thr, st.px), 1) + ' desde ahora', 'c-bull'));
+  cells.push(cell('SMA 200', st.smaOk ? '✓ arriba' : '✗ abajo', 'habilita sobre ' + fpx(lv.sma), st.smaOk ? 'c-bull' : 'c-bear'));
+  if (s === 'BTC') cells.push(cell('Volumen de hoy', isNum(st.volPct) ? fnum(Math.min(999, st.volPct * 100), 0) + ' % del mínimo' : '—', 'mínimo al cierre: ' + fvol(lv.volThr) + ' BTC', st.volPct >= 1 ? 'c-bull' : ''));
+  else {
+    cells.push(cell('SuperTrend (10 · 3)', lv.stUp ? '✓ alcista' : '✗ bajista', lv.stUp ? 'se mantiene sobre ≈ ' + fpx(lv.stLine) : 'cambia con un cierre sobre ≈ ' + fpx(lv.stLine), lv.stUp ? 'c-bull' : 'c-bear'));
+    cells.push(cell('Filtro BTC', st.btcOk ? '✓ BTC sobre su SMA 200' : '✗ BTC debajo', 'BTC tiene que cerrar sobre ' + fpx(lv.btcSma), st.btcOk ? 'c-bull' : 'c-bear'));
+  }
+  if (st.last) {
+    var mv = st.px / st.last.px - 1;
+    cells.push(cell('Última señal', (st.last.type === 'BUY' ? 'Compra' : 'Venta') + ' ' + espD(st.last.t), 'a ' + fpx(st.last.px) + ' · ' + (st.last.type === 'BUY' ? 'desde ahí ' + fpct(mv, 1) : (mv < 0 ? 'evitó una caída de ' + fpct(-mv, 1).replace('+', '') : 'subió ' + fpct(mv, 1) + ' desde la venta'))));
+  }
+  if (sz && (!st.inPos || st.sigToday === 'BUY')) cells.push(cell(st.sigToday === 'BUY' ? 'Si entra hoy: comprar' : 'Si entra: comprar', espMoney(sz.invest), '≈ ' + fnum(sz.units, s === 'BTC' ? 5 : 4) + ' ' + s + ' · riesgo de referencia ' + espMoney(sz.riskUsd) + (sz.capped ? ' (topeado al ' + fnum(+cfg.cap, 0) + ' %)' : '')));
+  return '<div class="esp-coin"><div class="esp-h"><span class="esp-sym">' + s + '</span><span class="esp-rule">' + name + '</span><span class="chip ' + st.cls + '">' + st.chip + '</span><span class="esp-px">' + fpx(st.px) + '</span></div>' +
+    '<div class="esp-do"><b>Qué hacer hoy:</b> ' + espDoText(st) + '</div><div class="esp-grid">' + cells.join('') + '</div></div>';
+}
+function espNextClose() { var n = espNow(); return (Math.floor(n / ESP_DAY) + 1) * ESP_DAY; }
+function espCountdownText() { var nc = espNextClose(); return 'Próximo cierre diario: ' + FMT_T.format(new Date(nc)) + ' (faltan ' + fdur(nc - espNow()) + ')'; }
+function espOpt(group, val, label, cur) { return '<button type="button" data-esp="' + group + '" data-val="' + val + '" class="' + (String(cur) === String(val) ? 'on' : '') + '">' + label + '</button>'; }
+function renderEsp() {
+  var el = document.getElementById('cEsp'); if (!el) return;
+  if (document.activeElement && document.activeElement.id === 'espCap') { ESPS.pendingRender = true; return; }   // no pisar lo que estás escribiendo
+  ESPS.pendingRender = false;
+  var cfg = espCfg(), ready = ESPS.ser.BTC && ESPS.ser.ETH && ESPS.lv.BTC && ESPS.lv.ETH;
+  var head = '<div class="card-head"><div class="card-title">💰 Estrategia validada · BTC y ETH</div><div class="row-btns"><span class="chip bull">1 día ★</span>' +
+    '<button type="button" class="pbtn sm" data-esp="refresh"' + (ESPS.busy ? ' disabled' : '') + '>' + (ESPS.busy ? 'Cargando…' : 'Actualizar') + '</button></div></div>';
+  var top = '<div class="esp-top"><span id="espCountdown">' + espCountdownText() + '</span>' + (ready ? ' · datos al cierre del ' + espD(ESPS.lv.BTC.lastT) + (ESPS.at ? ' · ' + ago(Date.now() - ESPS.at) : '') : '') + '</div>';
+  if (!ready) {
+    el.innerHTML = head + top + (ESPS.err ? '<div class="warnbox bad">' + esc(ESPS.err) + '</div>' : '<div class="empty">Bajando las velas diarias de BTC y ETH desde 2017…</div>');
+    espAfterRender(el); return;
+  }
+  var html = head + top + (ESPS.err ? '<div class="warnbox">' + esc(ESPS.err) + '</div>' : '') +
+    '<div class="esp-intro">La única regla de esta app que <b>ganó dinero después de comisiones</b> en los dos períodos probados (2018–2022 y 2023–2026). Se decide una vez por día, al <b>cierre de las 21:00</b>, y se opera en la apertura siguiente.</div>' +
+    espCoinHtml('BTC') + espCoinHtml('ETH');
+  // tamaño y alarma
+  html += '<div class="esp-sec"><div class="esp-st">Tu tamaño</div><div class="esp-in"><label class="lbl" for="espCap">Capital (USDT)</label><input id="espCap" type="text" inputmode="decimal" value="' + esc(String(cfg.capital)) + '"></div>' +
+    '<div class="opts">' + espOpt('risk', 1, 'Riesgo 1 %', cfg.risk) + espOpt('risk', 2, 'Riesgo 2 %', cfg.risk) + espOpt('risk', 3, 'Riesgo 3 %', cfg.risk) + '</div>' +
+    '<div class="opts">' + espOpt('cap', 30, 'Tope 30 %', cfg.cap) + espOpt('cap', 40, 'Tope 40 %', cfg.cap) + espOpt('cap', 60, 'Tope 60 %', cfg.cap) + '</div>' +
+    '<div class="esp-note">Cada moneda compra lo menor entre <b>capital × riesgo ÷ distancia de referencia</b> (3 ATR de 22 días, mínimo 2 % del precio) y <b>capital × tope</b>. Con riesgo 2 % y tope 40 %, en 2018–2026 la peor caída de la cartera fue de −11 %. Más riesgo da más ganancia y caídas más hondas en la misma proporción.</div></div>';
+  html += '<div class="esp-sec"><div class="esp-st">Alarma al cierre</div><div class="opts">' + espOpt('alarm', 'true', '🔔 Avisarme a las 21:00 si hay COMPRA o VENTA', String(!!cfg.alarm)) + espOpt('alarm', 'false', 'Sin alarma', String(!!cfg.alarm)) + '</div>' +
+    '<div class="esp-note">Suena en la app (y manda Telegram si lo configuraste en Ajustes) cuando cierra la vela diaria con una compra o una venta. Con la app cerrada, el <b>monitor 24/7</b> de GitHub manda el mismo aviso por Telegram.</div></div>';
+  // historia
+  html += '<div class="esp-sec"><div class="esp-st">Historia real (Binance, desde 2018)</div>' +
+    (ESPS.bt ? espBtHtml() : '<button type="button" class="abtn sm" data-esp="bt">📊 Probar en la historia con tu tamaño</button><div class="esp-note">Simula la estrategia día por día con las velas reales, comisión y deslizamiento de ' + fnum(+cfg.fee, 2) + ' % por lado, y la compara con comprar y mantener.</div>') + '</div>';
+  html += espEvidenceHtml();
+  el.innerHTML = html;
+  espAfterRender(el);
+}
+function espAfterRender(el) {
+  try { if (typeof xpDecorate === 'function') { el._xpN = 0; xpDecorate(el); } } catch (e) {}
+  try { if (typeof decorateCollapsibleCards === 'function') decorateCollapsibleCards(); } catch (e2) {}
+}
+function espRunBt() {
+  var cfg = espCfg(), base = { capital: +cfg.capital || 1000, riskPct: +cfg.risk, capPct: +cfg.cap, feePct: +cfg.fee }, sp = Date.UTC(2023, 0, 1);
+  var mkc = function (extra) { var o = {}; for (var k in base) o[k] = base[k]; for (var j in extra) o[j] = extra[j]; return o; };
+  ESPS.bt = { all: ESP.backtest(ESPS.ser, mkc({})), pre: ESP.backtest(ESPS.ser, mkc({ to: sp })), post: ESP.backtest(ESPS.ser, mkc({ from: sp })), cfg: base };
+}
+function espChartSvg(r) {
+  var c = r.curve, n = c.length; if (n < 2) return '';
+  var W = 320, H = 130, pl = 4, pr = 4, pt = 8, pb = 16, lo = Infinity, hi = -Infinity, i;
+  for (i = 0; i < n; i++) { lo = Math.min(lo, c[i].eq, c[i].bhPort); hi = Math.max(hi, c[i].eq, c[i].bhPort); }
+  var L = function (v) { return Math.log(Math.max(1e-9, v)); }, y = function (v) { return pt + (H - pt - pb) * (1 - (L(v) - L(lo)) / Math.max(1e-9, L(hi) - L(lo))); }, x = function (k) { return pl + (W - pl - pr) * k / (n - 1); };
+  var step = Math.max(1, Math.floor(n / 300)), pS = '', pB = '';
+  for (i = 0; i < n; i += step) { pS += (pS ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(c[i].eq).toFixed(1); pB += (pB ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(c[i].bhPort).toFixed(1); }
+  pS += 'L' + x(n - 1).toFixed(1) + ' ' + y(c[n - 1].eq).toFixed(1); pB += 'L' + x(n - 1).toFixed(1) + ' ' + y(c[n - 1].bhPort).toFixed(1);
+  var yr = '', lastY = null;
+  for (i = 0; i < n; i++) { var Y = new Date(c[i].t).getUTCFullYear(); if (Y !== lastY && i > 0) yr += '<line x1="' + x(i).toFixed(1) + '" y1="' + pt + '" x2="' + x(i).toFixed(1) + '" y2="' + (H - pb) + '" class="esp-grid-l"/><text x="' + (x(i) + 2).toFixed(1) + '" y="' + (H - 4) + '" class="esp-ax">' + String(Y).slice(2) + '</text>'; lastY = Y; }
+  return '<svg class="esp-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Capital de la estrategia contra comprar y mantener">' + yr +
+    '<path d="' + pB + '" class="esp-l-bh"/><path d="' + pS + '" class="esp-l-st"/></svg>' +
+    '<div class="esp-leg"><span><i class="esp-sw st"></i>Estrategia</span><span><i class="esp-sw bh"></i>Comprar y mantener BTC + ETH</span><span>escala logarítmica</span></div>';
+}
+function espBtHtml() {
+  var B = ESPS.bt, w = ESPS.btWin, r = B[w] || B.all, cfg = B.cfg;
+  var tabs = '<div class="opts">' + espOpt('btwin', 'all', 'Todo', w) + espOpt('btwin', 'pre', '2018–2022', w) + espOpt('btwin', 'post', '2023 en adelante', w) + '</div>';
+  if (!r) return tabs + '<div class="empty">Sin datos suficientes para ese período.</div>';
+  var k = function (lab, val, sub, cls) { return '<div class="esp-k"><span>' + lab + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + val + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; };
+  var html = tabs + '<div class="esp-sub">' + espD(r.from) + ' → ' + espD(r.to) + ' · ' + fnum(r.years, 1) + ' años · capital ' + espMoney(cfg.capital) + ' · riesgo ' + fnum(cfg.riskPct, 0) + ' % · tope ' + fnum(cfg.capPct, 0) + ' % · costo ' + fnum(cfg.feePct, 2) + ' % por lado</div>' +
+    '<div class="esp-grid">' +
+    k('Ganancia anual', fpct(r.cagr, 1), 'total ' + fpct(r.totalRet, 0) + ' · capital final ' + espMoney(r.final), r.cagr >= 0 ? 'c-bull' : 'c-bear') +
+    k('Caída máxima', fpct(r.maxDD, 1), 'comprar y mantener: ' + fpct(r.bhPort.maxDD, 0), 'c-bear') +
+    k('Ganancia/caída', fnum(r.calmar, 2), 'comprar y mantener: ' + fnum(r.bhPort.calmar, 2) + ' (solo BTC ' + fnum(r.bh.calmar, 2) + ')') +
+    k('Operaciones', String(r.n), fnum(r.n / Math.max(0.1, r.years), 1) + ' por año · ' + fnum(r.trades.reduce(function (s, x) { return s + x.days; }, 0) / Math.max(1, r.n), 0) + ' días promedio') +
+    k('Acierto', fpct(r.win, 0).replace('+', ''), 'ganadoras ' + fpct(r.avgWin, 1) + ' · perdedoras ' + fpct(r.avgLoss, 1)) +
+    k('Factor de beneficio', fnum(r.pf, 2), 'comisiones pagadas ' + espMoney(r.fees)) +
+    k('Tiempo invertido', fpct(r.expo, 0).replace('+', ''), 'el resto espera en USDT') +
+    k('Comprar y mantener', fpct(r.bhPort.cagr, 1) + ' por año', 'BTC + ETH mitad y mitad · solo BTC ' + fpct(r.bh.cagr, 1)) +
+    '</div>' + espChartSvg(r);
+  if (w === 'all' && r.halves) html += '<div class="esp-sub"><b>Robustez:</b> ' + r.halves.map(function (h, i) { return (i ? '2ª mitad ' : '1ª mitad ') + espD(h.from) + '→' + espD(h.to) + ': ' + fpct(h.cagr, 1) + ' por año, caída ' + fpct(h.maxDD, 1) + ', ' + h.n + ' operaciones'; }).join(' · ') + '.</div>';
+  html += '<div class="esp-yrs">' + r.yearly.map(function (y) { return '<span class="chip ' + (y.r > 0.0005 ? 'bull' : y.r < -0.0005 ? 'bear' : 'mut') + '">' + y.y + ' ' + fpct(y.r, 1) + '</span>'; }).join('') + '</div>';
+  var tr = r.trades.slice(-12).reverse();
+  html += '<div class="tbl-wrap"><table class="esp-tbl"><thead><tr><th>Moneda</th><th>Compra</th><th>Venta</th><th>Días</th><th>Resultado</th></tr></thead><tbody>' +
+    tr.map(function (x) { return '<tr><td><b>' + x.sym + '</b></td><td>' + espD(x.entryT) + '<br><small>' + fpx(x.entryPx) + '</small></td><td>' + espD(x.exitT) + '<br><small>' + fpx(x.exitPx) + '</small></td><td>' + x.days + '</td><td class="' + (x.pnl > 0 ? 'c-bull' : 'c-bear') + '">' + fpct(x.ret, 1) + '<br><small>' + fsig(x.pnl, 2) + '</small></td></tr>'; }).join('') +
+    '</tbody></table></div><div class="row-btns" style="padding:6px 0 0"><button type="button" class="pbtn sm" data-esp="csv">Descargar CSV (' + r.n + ')</button><button type="button" class="pbtn sm" data-esp="csvcopy">Copiar CSV</button><button type="button" class="pbtn sm" data-esp="btclose">Cerrar historia</button></div>';
+  return html;
+}
+function espCsv() {
+  var r = ESPS.bt && (ESPS.bt[ESPS.btWin] || ESPS.bt.all); if (!r) return '';
+  var num = function (x, d) { return isNum(x) ? (+x.toFixed(d)).toString().replace('.', ',') : ''; };
+  var rows = [['moneda', 'compra (apertura UTC)', 'precio compra', 'venta (apertura UTC)', 'precio venta', 'dias', 'monto USDT', 'comision USDT', 'resultado %', 'resultado USDT', 'capital despues']];
+  r.trades.forEach(function (x) { rows.push([x.sym, new Date(x.entryT).toISOString().slice(0, 10), num(x.entryPx, 2), new Date(x.exitT).toISOString().slice(0, 10), num(x.exitPx, 2), x.days, num(x.cost, 2), num(x.fees, 2), num(x.ret * 100, 2), num(x.pnl, 2), num(x.eqAfter, 2)]); });
+  return rows.map(function (rw) { return rw.map(csvCell).join(';'); }).join('\r\n');
+}
+function espEvidenceHtml() {
+  var rows = ESP_TF_STUDY.map(function (r) {
+    var cls = function (v) { return v > 0 ? 'c-bull' : v < 0 ? 'c-bear' : ''; }, pc = function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + ' %'; };
+    return '<tr' + (r[0].indexOf('★') >= 0 ? ' class="esp-best"' : '') + '><td>' + r[0] + '</td><td>' + r[1] + ' % · ' + r[2] + ' %</td><td><span class="' + cls(r[3]) + '">' + pc(r[3]) + '</span> · <span class="' + cls(r[4]) + '">' + pc(r[4]) + '</span></td></tr>';
+  }).join('');
+  return '<details class="esp-ev"><summary>🔬 Por qué esta estrategia y no las señales de 1 hora</summary><div class="esp-ev-b">' +
+    '<p><b>1. Elegida entre 259.</b> En velas diarias se probaron 259 estrategias (tendencia, osciladores, volumen, on-chain, sentimiento, calendario), cada una con 3 parámetros, diseñando en 2017–2022 y validando en 2023–2026. Para BTC, la ruptura con volumen, y para ETH, la SuperTrend con EMA 20, fueron las que mejoraron a la vez ganancia y caída en los dos períodos, y con parámetros vecinos también buenos (no fue suerte de un número).</p>' +
+    '<p><b>2. Retocarla no mejora.</b> Unas 490.000 variantes (otros filtros, salidas, tamaños, rotación BTC↔ETH) ganaron en el diseño y perdieron en la validación. Salir antes (24 métodos) solo baja las caídas bajando también la ganancia.</p>' +
+    '<p><b>3. Las velas cortas pierden por las comisiones.</b> 234 indicadores técnicos × 3 parámetros × 4 formas de salir (936 combinaciones) en 11 temporalidades, con BTC y ETH, 0,15 % de comisión por lado. En 1 hora operan unas 225 veces por año y el 94–96 % perdió dinero en al menos uno de los dos períodos; ninguna combinación de ninguna temporalidad le ganó a esta regla en ganancia y en caída a la vez.</p>' +
+    '<div class="tbl-wrap"><table class="esp-tbl"><thead><tr><th>Velas</th><th>Ganaron en los dos períodos (BTC · ETH)</th><th>Esta regla, 2018–2026 por año (BTC · ETH)</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p><b>4. No depende de la hora.</b> Moviendo el cierre de la vela diaria a cualquiera de las 24 horas, la regla siguió ganando en los dos períodos.</p>' +
+    '<p><b>5. Qué esperar.</b> Su ventaja es <b>caer mucho menos</b> que comprar y mantener (≈ −11 % contra −77 % de BTC), no ganar más en una suba fuerte. Pasa meses sin operar (en 2018 y 2022 no ganó ni perdió) y tuvo rachas de 6 pérdidas seguidas. Lo que pasó no garantiza lo que va a pasar.</p>' +
+    '<p class="esp-note">Estas pruebas no incluyen las 70 reglas VSA de esta app: esas se miden en la pestaña Edge con su propio laboratorio.</p></div></details>';
+}
+function espCheckAlarm() {
+  var cfg = espCfg();
+  ['BTC', 'ETH'].forEach(function (s) {
+    var st = espState(s); if (!st || !st.sigToday) return;
+    var key = s + '|' + st.lv.lastT + '|' + st.sigToday;
+    if (espSeen(key)) return;
+    espMarkSeen(key);
+    if (!cfg.alarm || typeof fireLoudAlarm !== 'function') return;
+    var buy = st.sigToday === 'BUY', lv = st.lv, sz = st.size;
+    var body = buy
+      ? s + ' cerró a ' + fpx(lv.lastC) + ' y cumplió la regla (' + (s === 'BTC' ? 'superó el máximo de 20 cierres con volumen alto' : 'SuperTrend alcista y cierre sobre la EMA 20') + ', sobre su SMA 200). Comprá hoy en la apertura' + (sz ? ': ≈ ' + espMoney(sz.invest) + ' con tu tamaño' : '') + '. Vendé cuando una vela diaria cierre bajo ' + fpx(lv.ema) + '.'
+      : s + ' cerró a ' + fpx(lv.lastC) + ', debajo de su EMA 20. Vendé hoy en la apertura y esperá en USDT.';
+    try {
+      fireLoudAlarm({ up: buy, sym: s + 'USDT', mk: 'spot', tf: '1d', tier: 'alarma', kind: 'esp', title: (buy ? '★ COMPRA confirmada · ' : '★ VENTA confirmada · ') + s + ' (estrategia validada, 1 día)', body: body,
+        ex: { que: body, sig: buy ? 'La regla diaria con evidencia (2018–2026) dio compra al cierre de las 21:00.' : 'La regla diaria con evidencia dio venta: la vela cerró bajo la EMA 20.',
+          hacer: buy ? 'Comprar en la apertura con el tamaño de la tarjeta «💰 Estrategia validada». No hace falta apurarse: la regla se evalúa una vez por día.' : 'Vender en la apertura y esperar en USDT la próxima compra.' } });
+    } catch (e) { if (window.console) console.warn('esp alarma', e); }
+  });
+}
+function espTick() {
+  var cd = document.getElementById('espCountdown'); if (cd) cd.textContent = espCountdownText();
+  if (S.demo || ESPS.busy || document.hidden) return;
+  if (!ESPS.ser.BTC) { if (Date.now() - ESPS.lastTry > 30000) espLoad(true); return; }
+  var f = ESPS.forming.BTC, now = espNow();
+  if ((!f || now >= f.T + 15000) && Date.now() - ESPS.lastTry > 15000) { espLoad(false).then(espCheckAlarm); return; }   // cerró la vela diaria
+  if (Date.now() - ESPS.at > 120000 && Date.now() - ESPS.lastTry > 60000) espLoad(false);   // precio y volumen de la vela en formación
+}
+function espWire() {
+  var el = document.getElementById('cEsp'); if (!el || ESPS.wired) return; ESPS.wired = true;
+  el.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-esp]'); if (!b || b.disabled) return;
+    var a = b.getAttribute('data-esp'), v = b.getAttribute('data-val'), cfg = espCfg();
+    if (a === 'refresh') { espLoad(true); return; }
+    if (a === 'risk' || a === 'cap') { cfg[a] = +v; espSaveCfg(); if (ESPS.bt) espRunBt(); renderEsp(); return; }
+    if (a === 'alarm') { cfg.alarm = v === 'true'; espSaveCfg(); renderEsp(); toast(cfg.alarm ? 'Alarma diaria activada: suena a las 21:00 si hay compra o venta' : 'Alarma diaria desactivada', 2600); return; }
+    if (a === 'bt') { espRunBt(); renderEsp(); return; }
+    if (a === 'btclose') { ESPS.bt = null; renderEsp(); return; }
+    if (a === 'btwin') { ESPS.btWin = v; renderEsp(); return; }
+    if (a === 'csvcopy') { copyText(espCsv(), 'CSV copiado'); return; }
+    if (a === 'csv') {
+      try {
+        var blob = new Blob(['\ufeff' + espCsv()], { type: 'text/csv;charset=utf-8' }), lk = document.createElement('a');
+        lk.href = URL.createObjectURL(blob); lk.download = 'estrategia_validada_btc_eth_' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(lk); lk.click(); setTimeout(function () { URL.revokeObjectURL(lk.href); lk.remove(); }, 2000);
+      } catch (e2) { toast('No se pudo descargar; probá «Copiar CSV»'); }
+    }
+  });
+  el.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'espCap') {
+      var v = parseNum(e.target.value), cfg = espCfg();
+      if (isNum(v) && v >= 10) { cfg.capital = Math.round(v * 100) / 100; espSaveCfg(); if (ESPS.bt) espRunBt(); renderEsp(); }
+      else { toast('Capital inválido: poné un número de 10 o más'); e.target.value = String(cfg.capital); }
+    }
+  });
+  el.addEventListener('focusout', function (e) { if (e.target && e.target.id === 'espCap' && ESPS.pendingRender) setTimeout(renderEsp, 50); });
+}
+function espInit() {
+  if (!document.getElementById('cEsp')) return;
+  espCfg(); espWire(); renderEsp();
+  if (!S.demo) espLoad(true).then(espCheckAlarm);
+  setInterval(function () { try { espTick(); } catch (e) { if (window.console) console.warn('esp', e); } }, 5000);
+}
+// Nota para el Plan operativo: qué dijo el estudio de temporalidades sobre la temporalidad elegida
+function espPlanNote(tf) {
+  var i = ESP_TF_BY_ID[tf], lab = (V.TFMAP[tf] || {}).label || tf;
+  var tail = ' La regla con ganancia probada está en la tarjeta <b>💰 Estrategia validada</b> (arriba en Radar).';
+  if (i == null) return '<div class="note esp-plan-note">📊 ' + (tf === '1M' ? 'Velas de 1 mes: no hay historia suficiente para probar reglas así.' : 'En ' + esc(lab) + ' no se probó: opera todavía más seguido que en 5 minutos, donde ganó en los dos períodos el 1 % (BTC) y el 0 % (ETH) de las combinaciones.') + tail + '</div>';
+  var r = ESP_TF_STUDY[i];
+  return '<div class="note esp-plan-note">📊 Estudio dic-2026 (234 indicadores × 3 parámetros × 4 salidas, BTC y ETH, 2018–2026, comisión 0,15 % por lado): en ' + esc(lab) + ' ganó dinero en los dos períodos el <b>' + r[1] + ' %</b> (BTC) y el <b>' + r[2] + ' %</b> (ETH) de las combinaciones' + (tf === '1d' ? ' (la temporalidad con más evidencia)' : '; en 1 día, el 84 % y el 75 %') + '. No incluye las reglas VSA de esta app.' + tail + '</div>';
+}
+XP_CARDS.cEsp = {
+  one: 'la única estrategia de la app con ganancia probada después de comisiones: qué hacer hoy con BTC y ETH, a qué precio, cuánto, y su historia desde 2018.',
+  que: 'Dos reglas de velas DIARIAS, una por moneda. <b>BTC</b> compra cuando el cierre supera el mayor de los 20 cierres anteriores con volumen alto (1,5 veces su media de 20 días o más). <b>ETH</b> compra cuando la SuperTrend (10 · 3 ATR) está alcista y el cierre supera la EMA 20. Las dos compran solo con el precio sobre su SMA 200 y BTC sobre la suya, y venden cuando una vela diaria cierra bajo la EMA 20. Se decide al cierre (21:00 hora argentina) y se opera en la apertura siguiente. Siempre en Spot, sin importar el par o la temporalidad elegidos arriba.',
+  lee: [
+    '<b>Estado:</b> 🟢 COMPRA o 🔴 VENTA = la vela de ayer dio la señal y se opera hoy en la apertura; EN POSICIÓN = mantener; FUERA = esperar en USDT; bloqueada = un filtro (SMA 200 o BTC) impide comprar.',
+    '<b>Compra si CIERRA sobre / Vende si CIERRA bajo:</b> el precio exacto que tiene que superar (o perder) la vela de HOY al cierre de las 21:00. Lo que haga durante el día no cuenta: solo el cierre.',
+    '<b>Qué hacer hoy:</b> la instrucción en palabras, con la distancia al precio de ahora.',
+    '<b>Tu tamaño:</b> cuánto comprar con tu capital si hay señal, según el riesgo y el tope por moneda que elijas.',
+    '<b>Historia real:</b> la estrategia simulada día por día con las velas de Binance desde 2018, con comisiones, contra comprar y mantener.'
+  ],
+  uso: 'Para operar BTC y ETH con una regla que ganó en los dos períodos probados y que cae mucho menos que comprar y mantener. Alcanza con mirarla una vez por día, después de las 21:00.',
+  ojo: 'En 2018–2026 ganó ≈ 12 % por año con una caída máxima de ≈ −11 % (riesgo 2 %, tope 40 %), contra ≈ 17 % por año y −77 % de comprar y mantener BTC: su ventaja es caer mucho menos, no ganar más en una suba. Pasa meses sin operar y tuvo rachas de 6 pérdidas seguidas. Lo que pasó no garantiza lo que va a pasar.'
+};
+XP_METRICS.cEsp = [
+  ['Compra si CIERRA sobre', 'Precio de compra', 'El precio que tiene que superar el CIERRE de la vela de hoy (21:00). En BTC es el mayor entre el máximo de los últimos 20 cierres y el nivel de la SMA 200, y además el volumen del día tiene que llegar al mínimo. En ETH es el mayor entre la EMA 20, el nivel de la SMA 200 y, si la SuperTrend está bajista, su línea (≈).'],
+  ['Vende si CIERRA bajo', 'Precio de venta', 'Si la vela de hoy CIERRA por debajo de este precio se vende en la apertura siguiente. Es la EMA 20 de ayer: cerrar bajo la EMA 20 de hoy es exactamente lo mismo que cerrar bajo la de ayer, por eso el número se sabe de antemano.'],
+  ['SMA 200', 'Filtro SMA 200', 'El promedio de los últimos 200 cierres diarios. La regla solo compra con el cierre arriba. El número es el cierre que la habilita hoy. En 2023–2026, sin este filtro, las caídas habrían sido de −28 % en BTC (contra −17 %) y de −41 % en ETH (contra −24 %).'],
+  ['Volumen de hoy', 'Volumen del día', 'BTC solo compra si el volumen del día llega a 1,5 veces su media de 20 días: las rupturas sin volumen fallan más seguido. El volumen se acumula durante el día; lo que cuenta es el total al cierre.'],
+  ['SuperTrend', 'SuperTrend (10 · 3)', 'Una línea que acompaña al precio a 3 veces el ATR de 10 días y cambia de lado cuando el cierre la cruza. ETH solo compra con la SuperTrend alcista. El precio de cambio es aproximado: depende del rango que haga la vela de hoy.'],
+  ['Filtro BTC', 'Filtro BTC', 'ETH solo compra si BTC está sobre su SMA 200: cuando BTC está bajista, las subas de ETH suelen durar poco.'],
+  ['Última señal', 'Última señal', 'La última compra o venta de la regla, al cierre de ese día (21:00), y cuánto se movió el precio desde entonces.'],
+  ['Si entra', 'Tamaño sugerido', 'Cuánto comprar si hay señal: lo menor entre capital × riesgo ÷ distancia de referencia y capital × tope. La distancia es 3 veces el ATR de 22 días (mínimo 2 % del precio). El riesgo de referencia es lo que perderías si el precio cae esa distancia; la venta real es el cierre bajo la EMA 20 y en un día de pánico puede ser más.'],
+  ['Ganancia anual', 'Ganancia anual', 'Cuánto habría crecido el capital por año, en promedio compuesto, después de comisiones.'],
+  ['Caída máxima', 'Caída máxima', 'La peor baja del capital desde un máximo hasta un mínimo en el período.'],
+  ['Ganancia/caída', 'Ganancia por unidad de caída', 'Ganancia anual ÷ caída máxima (ratio Calmar). Más alto = mejor relación entre lo que ganás y lo que tenés que aguantar.'],
+  ['Factor de beneficio', 'Factor de beneficio', 'Todo lo ganado en las operaciones buenas ÷ todo lo perdido en las malas. Más de 1 = gana.'],
+  ['Acierto', 'Acierto', 'Porcentaje de operaciones que terminaron en ganancia. Es bajo a propósito: las ganadoras son varias veces más grandes que las perdedoras.'],
+  ['Tiempo invertido', 'Tiempo invertido', 'Qué parte del tiempo hubo dinero en BTC o ETH. El resto espera en USDT.']
+];
+XP_NOW.cEsp = function () {
+  var a = espState('BTC'), b = espState('ETH'); if (!a || !b) return '';
+  var t = function (st) { return st.sigToday === 'BUY' ? 'COMPRA hoy en la apertura' : st.sigToday === 'SELL' ? 'VENTA hoy en la apertura' : st.inPos ? 'en posición (mantener)' : (!st.smaOk || !st.btcOk) ? 'afuera y bloqueada por los filtros' : 'afuera (esperar en USDT)'; };
+  var act = a.sigToday || b.sigToday;
+  return 'BTC está ' + t(a).replace('COMPRA', 'con COMPRA').replace('VENTA', 'con VENTA') + ' y ETH ' + t(b).replace('COMPRA', 'con COMPRA').replace('VENTA', 'con VENTA') + (act ? '.' : ': hoy no hay nada que hacer; la próxima decisión es al cierre de las 21:00.');
+};
+if (typeof window !== 'undefined' && window.VSAUI) window.VSAUI.esp = { ESP: ESP, ESPS: ESPS, espState: espState, espCheckAlarm: espCheckAlarm, espCompute: espCompute, renderEsp: renderEsp, espCfg: espCfg, espRunBt: espRunBt, espPlanNote: espPlanNote };
+
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 
