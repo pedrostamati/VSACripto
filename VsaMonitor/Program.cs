@@ -58,11 +58,30 @@ public static class Program
 
         Console.WriteLine($"[VSA & Orderflow v15.5 .NET] Mercado={cfg.Market.ToUpperInvariant()} | Pares={cfg.Symbols.Count} | Favoritas={cfg.Favorites.Count} | TFs={string.Join(",", cfg.Timeframes)} | FiltroHTF={cfg.HardRegimeFilter} | DepthWS={cfg.OrderBookAlerts}");
 
+        // v15.6: ESP_SELFTEST=1 muestra el estado de la estrategia validada BTC·ETH y termina (para probar sin Telegram)
+        if (Environment.GetEnvironmentVariable("ESP_SELFTEST") == "1")
+        {
+            var (eb, ee) = await FetchEspecialistaAsync(CancellationToken.None);
+            foreach (var es in new[] { eb, ee })
+            {
+                if (es == null) { Console.WriteLine("[Especialista] sin datos"); continue; }
+                Console.WriteLine(Especialista.StatusLine(es));
+                Console.WriteLine($"  vela {DateTimeOffset.FromUnixTimeMilliseconds(es.LastOpenTime):yyyy-MM-dd} cierre {es.LastClose} · última señal {es.LastSigType} {DateTimeOffset.FromUnixTimeMilliseconds(es.LastSigTime):yyyy-MM-dd} a {es.LastSigPrice} · EMA {es.EmaThr:F2} · SMA {es.SmaThr:F2} · máx20 {es.Dch:F2} · vol mín {es.VolThr:F0} · ST {(es.StUp ? "alcista" : "bajista")} {es.StLine:F2} · BTC SMA {es.BtcSmaThr:F2}");
+                if (es.SignalToday != null) Console.WriteLine(Especialista.SignalMessage(es, cfg.EspecialistaRiskPct, cfg.EspecialistaCapPct));
+            }
+            if (Environment.GetEnvironmentVariable("ESP_SELFTEST_MSG") == "1" && eb != null)
+            {
+                eb.SignalToday = "BUY"; Console.WriteLine("--- ejemplo de mensaje de compra ---\n" + Especialista.SignalMessage(eb, cfg.EspecialistaRiskPct, cfg.EspecialistaCapPct));
+                eb.SignalToday = "SELL"; Console.WriteLine("--- ejemplo de mensaje de venta ---\n" + Especialista.SignalMessage(eb, cfg.EspecialistaRiskPct, cfg.EspecialistaCapPct));
+            }
+            return 0;
+        }
+
         if (testNotify)
         {
             string audit = BuildPaperAuditSummary(paper);
             await SendTelegramAsync(tgToken, tgChat,
-                $"✅ VSA & Orderflow v5.0 Institutional (.NET 8 WebSockets) operativo.\nMercado: {cfg.Market.ToUpperInvariant()} · TFs: {string.Join("+", cfg.Timeframes).ToUpperInvariant()} · Favoritas: {cfg.Favorites.Count}\nWebSockets: !ticker@arr + @depth20@1000ms · Filtro HTF: {(cfg.HardRegimeFilter ? "ON" : "OFF")}\n{audit}");
+                $"✅ VSA & Orderflow v5.0 Institutional (.NET 8 WebSockets) operativo.\nMercado: {cfg.Market.ToUpperInvariant()} · TFs: {string.Join("+", cfg.Timeframes).ToUpperInvariant()} · Favoritas: {cfg.Favorites.Count}\nWebSockets: !ticker@arr + @depth20@1000ms · Filtro HTF: {(cfg.HardRegimeFilter ? "ON" : "OFF")}\n{audit}" + await EspecialistaReportAsync(cfg, CancellationToken.None));
         }
 
         using var cts = loopSeconds > 0
@@ -476,6 +495,7 @@ public static class Program
         string tgToken, string tgChat, CancellationToken ct)
     {
         await CheckDailyBriefingAsync(cfg, state, paper, tgToken, tgChat, ct);
+        await CheckEspecialistaAsync(cfg, state, tgToken, tgChat, ct);   // v15.6
         if (!cfg.SigAlertOn) return;
         string market = cfg.Market.Equals("futures", StringComparison.OrdinalIgnoreCase) ? "futures" : "spot";
         double costSide = market == "futures" ? 0.0006 : 0.0012;
@@ -554,8 +574,8 @@ public static class Program
                     string microLine = deriv.HasValue
                         ? $"\n🏛️ Derivados: Funding {deriv.Value.FundingRate * 100:+0.000;-0.000}% · OI 24h {deriv.Value.OiChange24hPct * 100:+0.0;-0.0}% · L/S {deriv.Value.LongShortRatio:0.00} ({deriv.Value.SqueezeStatus})"
                         : "";
-                    var cbPrem = await FetchCoinbasePremiumPctAsync(sym, px, ct);
-                    string cbLine = cbPrem.HasValue ? $"\n🌐 Coinbase Premium: {cbPrem.Value:+0.000;-0.000}%" : "";
+                    var cb = await FetchCoinbasePremiumAsync(sym, px, ct);
+                    string cbLine = cb.Prem.HasValue ? $"\n🌐 Coinbase Premium: {cb.Prem.Value:+0.000;-0.000}%" : (cb.Note.Length > 0 ? $"\n🌐 Coinbase: {cb.Note}" : "");
                     string ocLine = await FetchStablecoinFlowLineAsync(ct);
                     string obLine = LiveBooks.TryGetValue(sym, out var ob)
                         ? $"\n📚 Libro Top 20: OBI {ob.Obi * 100:+0.0;-0.0}% · BidWall {QuantEngine.FormatPrice(ob.BidWallPrice)} · AskWall {QuantEngine.FormatPrice(ob.AskWallPrice)}"
@@ -662,6 +682,55 @@ public static class Program
 
 
 
+
+    // ─── v15.6 · ★ Estrategia validada BTC·ETH (velas diarias) ───
+    private static async Task<(Especialista.Status? Btc, Especialista.Status? Eth)> FetchEspecialistaAsync(CancellationToken ct)
+    {
+        long nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        var btc = (await FetchHistoryAsync("spot", "BTCUSDT", "1d", 2000, ct)).Where(k => k.CloseTime < nowMs).ToList();
+        var eth = (await FetchHistoryAsync("spot", "ETHUSDT", "1d", 2000, ct)).Where(k => k.CloseTime < nowMs).ToList();
+        if (btc.Count < 230 || eth.Count < 230) return (null, null);
+        return (Especialista.Evaluate("BTC", btc, btc), Especialista.Evaluate("ETH", eth, btc));
+    }
+
+    private static async Task<string> EspecialistaReportAsync(AppConfig cfg, CancellationToken ct)
+    {
+        if (!cfg.EspecialistaOn) return "";
+        try
+        {
+            var (b, e) = await FetchEspecialistaAsync(ct);
+            if (b == null || e == null) return "";
+            return "\n💰 Estrategia validada (1D): " + Especialista.StatusLine(b) + " · " + Especialista.StatusLine(e);
+        }
+        catch { return ""; }
+    }
+
+    // Al cierre diario (00:00 UTC = 21:00 ART), una sola vez por vela: si BTC o ETH dieron compra o venta, avisa por Telegram.
+    private static async Task CheckEspecialistaAsync(AppConfig cfg, MonitorState state, string tgToken, string tgChat, CancellationToken ct)
+    {
+        if (!cfg.EspecialistaOn) return;
+        long dayMs = 86_400_000L, nowMs0 = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        if (state.EspLastDay == nowMs0 / dayMs * dayMs - dayMs) return;   // la última vela diaria cerrada ya se revisó: ni se baja nada
+        try
+        {
+            var (b, e) = await FetchEspecialistaAsync(ct);
+            if (b == null || e == null) return;
+            long lastT = b.LastOpenTime;
+            if (state.EspLastDay == lastT) return;
+            bool first = state.EspLastDay == 0;
+            state.EspLastDay = lastT;
+            long ageMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - (lastT + 86_400_000L);
+            foreach (var s in new[] { b, e })
+            {
+                if (s.SignalToday == null || s.LastOpenTime != lastT) continue;
+                if (first && ageMs > 6 * 3_600_000L) continue;   // primera corrida de esta versión: no manda una señal de hace más de 6 h
+                await SendTelegramAsync(tgToken, tgChat, Especialista.SignalMessage(s, cfg.EspecialistaRiskPct, cfg.EspecialistaCapPct));
+                Console.WriteLine($"[Especialista] {s.Sym} {s.SignalToday} enviada");
+            }
+        }
+        catch (Exception ex) { Console.Error.WriteLine($"[Especialista] {ex.Message}"); }
+    }
+
     private static async Task CheckDailyBriefingAsync(AppConfig cfg, MonitorState state, PaperState paper, string tgToken, string tgChat, CancellationToken ct)
     {
         if (!cfg.DailyReportEnabled) return;
@@ -705,9 +774,10 @@ public static class Program
         }
         catch { }
 
+        string espLine = await EspecialistaReportAsync(cfg, ct);   // v15.6
         var nextMacro = MacroEventsUtc().Where(e => e.At > nowUtc).Take(2).ToList();
         string fomcLine = nextMacro.Count > 0 ? "\n📅 Próximos eventos macro: " + string.Join(" · ", nextMacro.Select(e => $"{e.Kind} {e.At:yyyy-MM-dd HH:mm} UTC (en {(int)(e.At - nowUtc).TotalHours}h)")) : "";
-        string msg = $"☀️ REPORTE DIARIO VSA & ORDERFLOW v15.5.10 ({today}){breadthLine}{ocLine}{fomcLine}\n{BuildPaperAuditSummary(paper)}\n🎯 Recordatorio: priorizá señales en Killzone Londres/NY y respetá tu Kill Switch diario.";
+        string msg = $"☀️ REPORTE DIARIO VSA & ORDERFLOW v15.5.10 ({today}){breadthLine}{ocLine}{fomcLine}{espLine}\n{BuildPaperAuditSummary(paper)}\n🎯 Recordatorio: priorizá señales en Killzone Londres/NY y respetá tu Kill Switch diario.";
         await SendTelegramAsync(tgToken, tgChat, msg);
         state.LastDailyReportDate = today;
     }
@@ -759,25 +829,47 @@ public static class Program
         catch { return ""; }
     }
 
-    private static async Task<double?> FetchCoinbasePremiumPctAsync(string sym, double binancePx, CancellationToken ct)
+    // v15.5.24: el «price» del ticker de Coinbase es el ÚLTIMO trade. Si Coinbase no opera (mantenimiento), ese precio puede tener horas:
+    // el 19/12 quedó fijo en 47.159,99 de 16:01 a 18:13 UTC y la prima salía +0,7 %. Con más de 5 minutos sin trades se descarta y se avisa;
+    // una prima de más de ±0,6 % (lo normal es −0,1 % a +0,15 %) se marca como dudosa y tampoco se informa como dato.
+    internal static (double? Prem, string Note) CoinbasePremiumFrom(double cbPx, string? lastTradeIso, double binancePx, DateTimeOffset nowUtc)
     {
-        if (binancePx <= 0 || !sym.EndsWith("USDT", StringComparison.OrdinalIgnoreCase)) return null;
+        if (!(cbPx > 0) || !(binancePx > 0)) return (null, "");
+        double prem = (cbPx / binancePx - 1.0) * 100.0;
+        if (!string.IsNullOrEmpty(lastTradeIso))
+        {
+            // Coinbase manda 9 decimales en los segundos; se recortan a 7 (lo que admite DateTimeOffset)
+            string iso = System.Text.RegularExpressions.Regex.Replace(lastTradeIso, @"(\.\d{7})\d+", "$1");
+            if (DateTimeOffset.TryParse(iso, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var tLast))
+            {
+                double ageS = (nowUtc - tLast).TotalSeconds;
+                if (ageS > 300) return (null, $"sin operar desde las {tLast.UtcDateTime:HH:mm} UTC (último precio viejo, no se usa)");
+            }
+        }
+        if (Math.Abs(prem) > 0.6) return (null, $"{prem.ToString("+0.00;-0.00", CultureInfo.InvariantCulture)}% fuera de lo normal (dato dudoso, no se usa)");
+        return (prem, "");
+    }
+
+    private static async Task<(double? Prem, string Note)> FetchCoinbasePremiumAsync(string sym, double binancePx, CancellationToken ct)
+    {
+        if (binancePx <= 0 || !sym.EndsWith("USDT", StringComparison.OrdinalIgnoreCase)) return (null, "");
         string baseAsset = sym[..^4].ToUpperInvariant();
         try
         {
             using var req = new HttpRequestMessage(HttpMethod.Get, $"https://api.exchange.coinbase.com/products/{baseAsset}-USD/ticker");
-            req.Headers.UserAgent.ParseAdd("VsaOrderflow/15.4");
+            req.Headers.UserAgent.ParseAdd("VsaOrderflow/15.5");
             using var resp = await Http.SendAsync(req, ct);
-            if (!resp.IsSuccessStatusCode) return null;
+            if (!resp.IsSuccessStatusCode) return (null, "");
             using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync(ct));
             if (doc.RootElement.TryGetProperty("price", out var pe) &&
                 double.TryParse(pe.GetString(), NumberStyles.Float, CultureInfo.InvariantCulture, out double cbPx) && cbPx > 0)
             {
-                return (cbPx / binancePx - 1.0) * 100.0;
+                string? tIso = doc.RootElement.TryGetProperty("time", out var te) && te.ValueKind == JsonValueKind.String ? te.GetString() : null;
+                return CoinbasePremiumFrom(cbPx, tIso, binancePx, DateTimeOffset.UtcNow);
             }
         }
         catch { }
-        return null;
+        return (null, "");
     }
 
     private static bool TryOpenPaperPosition(

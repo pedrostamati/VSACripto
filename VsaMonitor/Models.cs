@@ -4,6 +4,16 @@ namespace VsaMonitor;
 
 public sealed class AppConfig
 {
+    /// <summary>v15.6: aviso por Telegram al cierre diario si la estrategia validada BTC·ETH da compra o venta.</summary>
+    [JsonPropertyName("especialistaOn")]
+    public bool EspecialistaOn { get; set; } = true;
+
+    [JsonPropertyName("especialistaRiskPct")]
+    public double EspecialistaRiskPct { get; set; } = 2.0;
+
+    [JsonPropertyName("especialistaCapPct")]
+    public double EspecialistaCapPct { get; set; } = 40.0;
+
     [JsonPropertyName("version")]
     public string Version { get; set; } = "15.5";
 
@@ -269,6 +279,10 @@ public sealed class MonitorState
 
     [JsonPropertyName("lastDailyReportDate")]
     public string LastDailyReportDate { get; set; } = "";
+
+    // v15.6: última vela diaria (hora de apertura, ms) ya evaluada por la estrategia validada BTC·ETH
+    [JsonPropertyName("espLastDay")]
+    public long EspLastDay { get; set; }
 }
 
 public sealed class PaperPosition
