@@ -1,23 +1,22 @@
 {
-  "version": "15.5",
+  "version": "6.0",
   "market": "spot",
-  "requireValidatedEdge": true,
+  "thr": "esc",
+  "rvol": "seas",
+  "edgeBook": null,
   "favorites": [
     "BTCUSDT",
     "ETHUSDT",
+    "ADAUSDT",
     "SOLUSDT",
-    "BNBUSDT",
     "XRPUSDT"
   ],
   "symbols": [
     "BTCUSDT",
     "ETHUSDT",
-    "SOLUSDT",
-    "BNBUSDT",
-    "XRPUSDT",
     "ADAUSDT",
-    "DOGEUSDT",
-    "AVAXUSDT"
+    "SOLUSDT",
+    "XRPUSDT"
   ],
   "timeframes": [
     "15m",
@@ -25,36 +24,42 @@
     "4h",
     "1d"
   ],
-  "hist": 2000,
+  "hist": 3000,
   "Kfine": 4000,
   "hardRegimeFilter": true,
   "regimeHtf": "auto",
   "strictLateral": false,
   "adaptiveTriggers": true,
-  "orderBookAlerts": true,
-  "obiAlertThreshold": 0.6,
-  "sigAlertOn": true,
-  "sigAlert": "BOTH",
   "paperTrading": {
     "enabled": true,
-    "initialCapital": 10000.0,
-    "riskPct": 1.0,
-    "leverage": 1.0,
-    "maxOpenPositions": 5,
-    "be1r": true,
-    "trailAtr": 1.5,
-    "slAtr": 1.5,
-    "rr": 2.0,
-    "maxBars": 24,
-    "maxDailyLossPct": 3.0,
-    "maxWeeklyLossPct": 7.0,
-    "macroGuard": false
+    "initialCapital": 10000,
+    "riskPct": 1,
+    "leverage": 2,
+    "maxOpenPositions": 5
   },
-  "priceAlerts": [],
-  "edgeBook": null,
-  "dailyReportEnabled": true,
-  "dailyReportHourUtc": 12,
-  "especialistaOn": true,
-  "especialistaRiskPct": 2.0,
-  "especialistaCapPct": 40.0
+  "sigAlertOn": true,
+  "sigAlert": "BOTH",
+  "priceAlerts": [
+    {
+      "sym": "ETHUSDT",
+      "market": "spot",
+      "dir": "down",
+      "target": 1670,
+      "repeat": true
+    },
+    {
+      "sym": "ETHUSDT",
+      "market": "spot",
+      "dir": "up",
+      "target": 1790,
+      "repeat": false
+    },
+    {
+      "sym": "BTCUSDT",
+      "market": "spot",
+      "dir": "up",
+      "target": 65000,
+      "repeat": false
+    }
+  ]
 }
